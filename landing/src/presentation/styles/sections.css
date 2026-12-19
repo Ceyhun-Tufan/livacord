@@ -222,7 +222,7 @@
   background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(29, 107, 255, 0.12), rgba(139, 44, 245, 0.14));
 }
 .cta-mascot {
-  width: 170px;
-  filter: drop-shadow(0 16px 26px rgba(139, 44, 245, 0.3));
+  width: 230px;
+  filter: drop-shadow(0 20px 32px rgba(139, 44, 245, 0.36));
   animation: floatMascot 4.5s ease-in-out infinite;
 }

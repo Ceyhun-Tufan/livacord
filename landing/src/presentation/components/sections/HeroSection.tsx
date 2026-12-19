@@ -1,6 +1,7 @@
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import type { MetricBadge } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
+import { HeroBackdrop } from '@presentation/components/sections/HeroBackdrop';
 
 interface HeroSectionProps {
   metrics: readonly MetricBadge[];
@@ -9,6 +10,7 @@ interface HeroSectionProps {
 export function HeroSection({ metrics }: HeroSectionProps) {
   return (
     <section id="top" className="hero">
+      <HeroBackdrop />
       <div className="container hero-grid">
         <div>
           <Badge tone="cyan" pulse>
@@ -55,11 +57,13 @@ export function HeroSection({ metrics }: HeroSectionProps) {
               alt="Livacord Ekran Paylaşımı Odaklı Çalışma Alanı"
             />
           </div>
-          <img
-            src="/assets/logo/livacord-maskod.png"
-            alt="Livacord Maskot"
-            className="hero-mascot-float"
-          />
+          <div className="hero-mascot-wrap">
+            <img
+              src="/assets/logo/livacord-maskod.png"
+              alt="Livacord Maskot"
+              className="hero-mascot-float"
+            />
+          </div>
         </div>
       </div>
     </section>
