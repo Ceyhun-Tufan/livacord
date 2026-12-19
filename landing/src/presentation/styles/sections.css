@@ -116,7 +116,7 @@
 .gallery-tabs {
   display: flex;
   gap: 10px;
-  overflow-x: auto;
+  overflow: visible;
   padding-bottom: 8px;
   margin-bottom: 22px;
   justify-content: center;
