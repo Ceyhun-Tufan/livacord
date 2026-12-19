@@ -10,7 +10,7 @@ const LANDING_CONTENT: LandingContent = {
   ],
   heroMetrics: [
     { label: 'WebRTC SFU Gecikme', value: '< 20 ms', tone: 'cyan' },
-    { label: 'iframe Bağımlılığı', value: '0 iframe', tone: 'magenta' },
+    { label: 'Native React SDK', value: '100%', tone: 'magenta' },
     { label: 'RBAC & JWT Token', value: 'HTTP 403', tone: 'purple' },
     { label: 'Tek Komut Kurulum', value: 'Docker', tone: 'emerald' },
   ],
@@ -36,7 +36,7 @@ const LANDING_CONTENT: LandingContent = {
     {
       id: 'native-react',
       code: 'FR-05 · FR-10',
-      title: "iframe'siz Native React & truncgil-uxigl",
+      title: 'Native React SDK & truncgil-uxigl',
       description:
         'Standart tasarım kitimiz truncgil-uxigl ve @livekit/components-react ile mevcut React projelerine ikinci login olmadan doğrudan gömülün.',
       icon: 'layers',
@@ -76,9 +76,9 @@ const LANDING_CONTENT: LandingContent = {
       badge: 'Gömülü Mod · Native React SDK',
       title: 'Mevcut React Projenize 5 Dakikada Gömün',
       subtitle:
-        'iframe kaynaklı mikrofon/ekran paylaşımı izin sorunlarına ve çift kullanıcı yönetimine son. Ev sahibi uygulamanın Auth & RBAC katmanını doğrudan enjekte edin.',
+        'Mikrofon ve ekran paylaşımı izin sorunlarına, çift kullanıcı yönetimine son. Ev sahibi uygulamanın Auth & RBAC katmanını doğrudan enjekte edin.',
       highlights: [
-        'iframe ve ikinci users tablosu yok',
+        'Tek oturumla doğrudan React bileşeni entegrasyonu',
         'Host uygulamanın aydınlık/karanlık temasına tam uyum',
         'AuthAdapter ile mevcut JWT/Sanctum oturumunu devralır',
         'Oda geçişlerinde onDisconnected ile tam medya temizliği',
@@ -139,7 +139,7 @@ docker compose up -d
     {
       id: 'embedded',
       number: '04',
-      title: "Gömülü Mod — iframe'siz Host Portal Entegrasyonu",
+      title: 'Gömülü Mod — Native Host Portal Entegrasyonu',
       requirements: 'FR-02 · FR-10',
       description:
         'Truncgil Stajyer Portalı aydınlık arayüzüne doğrudan native React bileşeni olarak yerleşen, host oturumunu ve RBAC rollerini paylaşan çalışma alanı.',

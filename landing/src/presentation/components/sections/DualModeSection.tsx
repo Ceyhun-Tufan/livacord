@@ -26,7 +26,7 @@ export function DualModeSection({ modes, copiedKey, onCopy }: DualModeSectionPro
           tone="purple"
           title="İster gömülü SDK, ister"
           highlight="bağımsız uygulama"
-          subtitle="Aynı çekirdek mimari; mevcut React portalınıza iframe olmadan gömülebilir veya kendi alan adınızda bağımsız bir Discord alternatifi olarak çalışabilir."
+          subtitle="Aynı çekirdek mimari; mevcut React portalınıza doğrudan gömülebilir veya kendi alan adınızda bağımsız bir iletişim platformu olarak çalışabilir."
         />
 
         <div className="mode-tabs" role="tablist" aria-label="Çalışma Modları">

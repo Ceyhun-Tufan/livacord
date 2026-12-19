@@ -1,6 +1,5 @@
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import type { MetricBadge } from '@domain/entities/LandingContent';
-import { Badge } from '@presentation/components/common/Badge';
 import { HeroBackdrop } from '@presentation/components/sections/HeroBackdrop';
 
 interface HeroSectionProps {
@@ -13,20 +12,14 @@ export function HeroSection({ metrics }: HeroSectionProps) {
       <HeroBackdrop />
       <div className="container hero-grid">
         <div>
-          <Badge tone="cyan" pulse>
-            Self-Hosted LiveKit WebRTC SFU · v1.0 MVP
-          </Badge>
-
-          <h1 className="hero-title">
+          <h1 className="hero-title" style={{ marginTop: 0 }}>
             Ekibinizle <span className="text-gradient">anlık bağlanın.</span>
-            <br />
-            iframe olmadan.
           </h1>
 
           <p className="hero-subtitle">
-            Mevcut React projelerinize ikinci bir kullanıcı tablosu veya iframe eklemeden RBAC
-            uyumlu entegre olabilen, ya da kendi sunucunuzda bağımsız çalışan Discord alternatifi
-            sesli/görüntülü iletişim platformu.
+            Mevcut React projelerinize ikinci bir kullanıcı tablosu kurmadan RBAC uyumlu entegre
+            olabilen, ya da kendi sunucunuzda bağımsız çalışan modern sesli/görüntülü iletişim
+            platformu.
           </p>
 
           <div className="hero-cta-row">
