@@ -1,8 +1,31 @@
-import { Check, Copy, Terminal } from 'lucide-react';
+import {
+  Atom,
+  Check,
+  Container,
+  Copy,
+  Database,
+  FileCode2,
+  Radio,
+  Server,
+  Sparkles,
+  Terminal,
+  Zap,
+} from 'lucide-react';
 import { Button } from 'truncgil-uxigl';
 import type { ArchitectureLayer, TechBadge, UiCopy } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
+
+const TECH_ICON_MAP: Record<string, typeof Radio> = {
+  'LiveKit SFU': Radio,
+  'React 19': Atom,
+  TypeScript: FileCode2,
+  'truncgil-uxigl': Sparkles,
+  'Node.js / Go': Server,
+  PostgreSQL: Database,
+  Redis: Zap,
+  'Docker Compose': Container,
+};
 
 interface ArchitectureSectionProps {
   ui: UiCopy;
@@ -58,13 +81,19 @@ export function ArchitectureSection({
           ))}
         </div>
 
-        <div className="stack-strip">
-          {techStack.map((tech) => (
-            <Badge key={tech.name} tone="cyan">
-              {tech.name}
-              <span style={{ opacity: 0.65, fontWeight: 500 }}>· {tech.category}</span>
-            </Badge>
-          ))}
+        <div className="stack-marquee" aria-label="Tech Stack">
+          <div className="stack-track">
+            {[...techStack, ...techStack].map((tech, idx) => {
+              const Icon = TECH_ICON_MAP[tech.name] ?? Radio;
+              return (
+                <Badge key={`${tech.name}-${idx}`} tone="cyan">
+                  <Icon size={14} />
+                  {tech.name}
+                  <span style={{ opacity: 0.65, fontWeight: 500 }}>· {tech.category}</span>
+                </Badge>
+              );
+            })}
+          </div>
         </div>
 
         <div className="quickstart-bar">

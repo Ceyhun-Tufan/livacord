@@ -201,12 +201,34 @@
   border: 1px solid var(--lc-border-subtle);
   color: var(--lc-text-secondary);
 }
-.stack-strip {
+.stack-marquee {
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 26px;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.stack-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 24px;
+  width: max-content;
+  gap: 12px;
+  padding: 4px 0;
+  animation: stackMarquee 26s linear infinite;
+}
+.stack-marquee:hover .stack-track {
+  animation-play-state: paused;
+}
+@keyframes stackMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
 }
 .quickstart-bar {
   display: flex;
