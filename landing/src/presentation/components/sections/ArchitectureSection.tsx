@@ -69,7 +69,7 @@ export function ArchitectureSection({
 
         <div className="quickstart-bar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Terminal size={17} color="#00e5ff" style={{ flexShrink: 0 }} />
+            <Terminal size={17} color="var(--lc-sky)" style={{ flexShrink: 0 }} />
             <code>{quickStartCommand}</code>
           </div>
           <Button

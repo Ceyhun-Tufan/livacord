@@ -20,6 +20,9 @@
   --lc-bg-elevated: #171e33;
   --lc-bg-glass: rgba(17, 22, 38, 0.72);
   --lc-bg-code: #0b0f1c;
+  --lc-code-text: #e2e8f0;
+  --lc-code-muted: #94a3b8;
+  --lc-code-border: rgba(255, 255, 255, 0.08);
 
   --lc-border-subtle: rgba(255, 255, 255, 0.08);
   --lc-border-default: rgba(255, 255, 255, 0.14);
@@ -47,7 +50,10 @@
   --lc-bg-surface: #ffffff;
   --lc-bg-elevated: #f8faff;
   --lc-bg-glass: rgba(255, 255, 255, 0.84);
-  --lc-bg-code: #0f172a;
+  --lc-bg-code: #f1f5fb;
+  --lc-code-text: #0f172a;
+  --lc-code-muted: #475569;
+  --lc-code-border: rgba(15, 23, 42, 0.1);
   --lc-grad-ambient:
     radial-gradient(ellipse 65% 45% at 15% 8%, rgba(5, 179, 250, 0.12), transparent 60%),
     radial-gradient(ellipse 55% 45% at 88% 12%, rgba(139, 44, 245, 0.09), transparent 58%);
