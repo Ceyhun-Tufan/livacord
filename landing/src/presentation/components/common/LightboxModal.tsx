@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 
 interface LightboxModalProps {
   isOpen: boolean;
@@ -25,14 +26,9 @@ export function LightboxModal({ isOpen, title, imageSrc, onClose }: LightboxModa
       <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
         <div className="lightbox-bar">
           <strong style={{ fontSize: 14 }}>{title}</strong>
-          <button
-            type="button"
-            className="lc-btn lc-btn--ghost"
-            onClick={onClose}
-            aria-label="Kapat"
-          >
-            <X size={18} />
-          </button>
+          <Button variant="glass" size="sm" pill iconOnly onClick={onClose} aria-label="Close">
+            <X size={16} />
+          </Button>
         </div>
         <img src={imageSrc} alt={title} style={{ width: '100%' }} />
       </div>

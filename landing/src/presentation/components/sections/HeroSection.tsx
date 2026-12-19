@@ -1,7 +1,9 @@
 import { ArrowRight, PlayCircle } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 import type { MetricBadge, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
 import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { HeroBackdrop } from '@presentation/components/sections/HeroBackdrop';
+import { scrollToSection } from '@presentation/utils/navigation';
 
 interface HeroSectionProps {
   ui: UiCopy;
@@ -11,6 +13,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
   const heroMockupSrc = resolveThemedMockup('/assets/mockup/02-workspace-screenshare-stage.jpg', theme);
+
   return (
     <section id="top" className="hero">
       <HeroBackdrop />
@@ -23,14 +26,25 @@ export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
           <p className="hero-subtitle">{ui.heroSubtitle}</p>
 
           <div className="hero-cta-row">
-            <a href="#modes" className="lc-btn lc-btn--primary">
+            <Button
+              variant="filled"
+              size="lg"
+              pill
+              trailingIcon={<ArrowRight size={16} />}
+              onClick={() => scrollToSection('modes')}
+            >
               {ui.heroPrimaryCta}
-              <ArrowRight size={16} />
-            </a>
-            <a href="#mockups" className="lc-btn lc-btn--secondary">
-              <PlayCircle size={16} />
+            </Button>
+
+            <Button
+              variant="glass"
+              size="lg"
+              pill
+              leadingIcon={<PlayCircle size={16} />}
+              onClick={() => scrollToSection('mockups')}
+            >
               {ui.heroSecondaryCta}
-            </a>
+            </Button>
           </div>
 
           <div className="hero-metrics">

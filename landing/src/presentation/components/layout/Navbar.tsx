@@ -1,5 +1,7 @@
 import { Github, Globe, Moon, Sun } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 import type { LocaleCode, NavLinkItem, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
+import { openExternalUrl, scrollToSection } from '@presentation/utils/navigation';
 
 interface NavbarProps {
   links: readonly NavLinkItem[];
@@ -38,41 +40,47 @@ export function Navbar({
         </nav>
 
         <div className="navbar-actions">
-          <button
-            type="button"
-            className="lc-btn lc-btn--secondary locale-btn"
+          <Button
+            variant="glass"
+            size="sm"
+            pill
+            leadingIcon={<Globe size={14} />}
             onClick={() => onSwitchLocale(nextLocale)}
             aria-label={`Switch language to ${nextLocale.toUpperCase()}`}
-            title={`Switch to ${nextLocale.toUpperCase()}`}
           >
-            <Globe size={15} />
-            <span>{locale.toUpperCase()}</span>
-          </button>
+            {locale.toUpperCase()}
+          </Button>
 
-          <button
-            type="button"
-            className="lc-btn lc-btn--ghost"
+          <Button
+            variant="glass"
+            size="sm"
+            pill
+            iconOnly
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? ui.themeToLight : ui.themeToDark}
             title={theme === 'dark' ? ui.themeToLight : ui.themeToDark}
           >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </Button>
 
-          <a
-            href="https://github.com/umitunc/livacord"
-            target="_blank"
-            rel="noreferrer"
-            className="lc-btn lc-btn--secondary"
-            style={{ padding: '9px 14px' }}
+          <Button
+            variant="glass"
+            size="sm"
+            pill
+            leadingIcon={<Github size={15} />}
+            onClick={() => openExternalUrl('https://github.com/umitunc/livacord')}
           >
-            <Github size={16} />
             GitHub
-          </a>
+          </Button>
 
-          <a href="#architecture" className="lc-btn lc-btn--primary" style={{ padding: '9px 16px' }}>
+          <Button
+            variant="filled"
+            size="sm"
+            pill
+            onClick={() => scrollToSection('architecture')}
+          >
             {ui.navQuickStart}
-          </a>
+          </Button>
         </div>
       </div>
     </header>

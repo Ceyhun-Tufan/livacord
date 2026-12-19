@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, Copy } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 import type { DeploymentModeSpec, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
 import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { Badge } from '@presentation/components/common/Badge';
@@ -34,16 +35,17 @@ export function DualModeSection({ ui, theme, modes, copiedKey, onCopy }: DualMod
 
         <div className="mode-tabs" role="tablist" aria-label={ui.modesHeading.title}>
           {modes.map((mode) => (
-            <button
+            <Button
               key={mode.id}
-              type="button"
               role="tab"
               aria-selected={mode.id === activeMode.id}
-              className={`mode-tab-btn ${mode.id === activeMode.id ? 'active' : ''}`}
+              variant={mode.id === activeMode.id ? 'filled' : 'glass'}
+              size="md"
+              pill
               onClick={() => setActiveId(mode.id)}
             >
               {mode.tabLabel}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -71,15 +73,15 @@ export function DualModeSection({ ui, theme, modes, copiedKey, onCopy }: DualMod
             <div className="code-box">
               <div className="code-box-header">
                 <span>{activeMode.codeTitle}</span>
-                <button
-                  type="button"
-                  className="lc-btn lc-btn--ghost"
-                  style={{ padding: '4px 8px', fontSize: 11.5, color: '#cbd5e1' }}
+                <Button
+                  variant="glass"
+                  size="xs"
+                  pill
+                  leadingIcon={isCopied ? <Check size={13} /> : <Copy size={13} />}
                   onClick={() => onCopy(activeMode.id, activeMode.codeSnippet)}
                 >
-                  {isCopied ? <Check size={14} /> : <Copy size={14} />}
                   {isCopied ? ui.copiedLabel : ui.copyLabel}
-                </button>
+                </Button>
               </div>
               <pre>
                 <code>{activeMode.codeSnippet}</code>

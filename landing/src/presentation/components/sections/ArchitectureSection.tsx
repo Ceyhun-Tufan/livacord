@@ -1,4 +1,5 @@
 import { Check, Copy, Terminal } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 import type { ArchitectureLayer, TechBadge, UiCopy } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
@@ -71,15 +72,15 @@ export function ArchitectureSection({
             <Terminal size={17} color="#00e5ff" style={{ flexShrink: 0 }} />
             <code>{quickStartCommand}</code>
           </div>
-          <button
-            type="button"
-            className="lc-btn lc-btn--secondary"
-            style={{ padding: '7px 12px', fontSize: 12 }}
+          <Button
+            variant="glass"
+            size="sm"
+            pill
+            leadingIcon={isCopied ? <Check size={14} /> : <Copy size={14} />}
             onClick={() => onCopy('quickstart', quickStartCommand)}
           >
-            {isCopied ? <Check size={14} /> : <Copy size={14} />}
             {isCopied ? ui.copiedLabel : ui.copyCommandLabel}
-          </button>
+          </Button>
         </div>
       </div>
     </section>

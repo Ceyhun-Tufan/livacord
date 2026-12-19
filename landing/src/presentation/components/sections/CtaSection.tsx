@@ -1,6 +1,8 @@
 import { ArrowUpRight, BookOpen } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 import type { UiCopy } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
+import { openExternalUrl } from '@presentation/utils/navigation';
 
 interface CtaSectionProps {
   ui: UiCopy;
@@ -21,24 +23,26 @@ export function CtaSection({ ui }: CtaSectionProps) {
               {ui.ctaSubtitle}
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <a
-                href="https://github.com/umitunc/livacord"
-                target="_blank"
-                rel="noreferrer"
-                className="lc-btn lc-btn--primary"
+              <Button
+                variant="filled"
+                size="lg"
+                pill
+                trailingIcon={<ArrowUpRight size={16} />}
+                onClick={() => openExternalUrl('https://github.com/umitunc/livacord')}
               >
                 {ui.ctaGithub}
-                <ArrowUpRight size={16} />
-              </a>
-              <a
-                href="https://github.com/umitunc/livacord/blob/main/docs/REQUIREMENTS.md"
-                target="_blank"
-                rel="noreferrer"
-                className="lc-btn lc-btn--secondary"
+              </Button>
+              <Button
+                variant="glass"
+                size="lg"
+                pill
+                leadingIcon={<BookOpen size={16} />}
+                onClick={() =>
+                  openExternalUrl('https://github.com/umitunc/livacord/blob/main/docs/REQUIREMENTS.md')
+                }
               >
-                <BookOpen size={16} />
                 {ui.ctaPrd}
-              </a>
+              </Button>
             </div>
           </div>
 

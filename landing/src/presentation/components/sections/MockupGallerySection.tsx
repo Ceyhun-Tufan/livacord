@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Maximize2 } from 'lucide-react';
+import { Button } from 'truncgil-uxigl';
 import type { MockupSlide, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
 import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { Badge } from '@presentation/components/common/Badge';
@@ -34,17 +35,18 @@ export function MockupGallerySection({ ui, theme, slides }: MockupGallerySection
 
         <div className="gallery-tabs" role="tablist" aria-label={ui.galleryHeading.title}>
           {slides.map((slide) => (
-            <button
+            <Button
               key={slide.id}
-              type="button"
               role="tab"
               aria-selected={slide.id === activeSlide.id}
-              className={`gallery-tab ${slide.id === activeSlide.id ? 'active' : ''}`}
+              variant={slide.id === activeSlide.id ? 'filled' : 'glass'}
+              size="sm"
+              pill
               onClick={() => setSelectedId(slide.id)}
             >
-              <span style={{ opacity: 0.65, marginRight: 6 }}>{slide.number}</span>
+              <span style={{ opacity: 0.72, marginRight: 5 }}>{slide.number}</span>
               {slide.title.split('—')[0].trim()}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -60,15 +62,15 @@ export function MockupGallerySection({ ui, theme, slides }: MockupGallerySection
               </p>
             </div>
 
-            <button
-              type="button"
-              className="lc-btn lc-btn--secondary"
-              style={{ padding: '8px 14px', fontSize: 12.5 }}
+            <Button
+              variant="glass"
+              size="sm"
+              pill
+              leadingIcon={<Maximize2 size={14} />}
               onClick={() => setLightboxOpen(true)}
             >
-              <Maximize2 size={14} />
               {ui.galleryFullscreen}
-            </button>
+            </Button>
           </div>
 
           <div

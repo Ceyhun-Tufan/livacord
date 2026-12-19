@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ThemeProvider, ToastProvider } from 'truncgil-uxigl';
+import { LiquidGlassProvider, ThemeProvider, ToastProvider } from 'truncgil-uxigl';
 import 'truncgil-uxigl/styles';
 import '@presentation/styles/tokens.css';
 import '@presentation/styles/base.css';
@@ -22,13 +22,15 @@ createRoot(document.getElementById('root')!).render(
         webglPreset: 'aurora-borealis',
         webglSpeed: 1.0,
         webglIntensity: 0.78,
-        glassIntensity: 0.85,
+        glassIntensity: 0.88,
         reducedMotion: false,
       }}
     >
-      <ToastProvider>
-        <App />
-      </ToastProvider>
+      <LiquidGlassProvider active>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </LiquidGlassProvider>
     </ThemeProvider>
   </StrictMode>,
 );
