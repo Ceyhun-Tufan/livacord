@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Livacord Mobile Optimization (<= 768px)
+   - Hero visual (logo + mockup + 3D mascot) placed first on mobile
+   - Stacked card grids converted into smooth horizontal snap carousels
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  /* Navbar: keep logo legible & actions uncluttered */
+  .navbar-inner {
+    height: 62px;
+    gap: 10px;
+  }
+  .navbar-links,
+  .navbar-github-btn {
+    display: none;
+  }
+  .navbar-logo {
+    flex-shrink: 0;
+  }
+  .navbar-logo img {
+    height: 22px;
+    width: auto;
+  }
+  .navbar-actions {
+    gap: 6px;
+  }
+
+  main {
+    padding-top: 62px;
+  }
+
+  /* Hero: Logo + Mockup + Mascot at top */
+  .hero {
+    padding: 28px 0 48px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero-visual {
+    order: -1;
+    padding-bottom: 42px;
+  }
+  .hero-brand-logo {
+    margin-bottom: 14px;
+  }
+  .hero-brand-logo img {
+    height: 36px;
+  }
+  .hero-mascot-wrap {
+    width: 176px;
+    right: -4px;
+    bottom: -36px;
+  }
+  .hero-title {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+  .hero-subtitle {
+    font-size: 14.5px;
+    margin-bottom: 22px;
+  }
+  .hero-cta-row {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  /* Horizontal Snap Carousels (hide native scrollbars) */
+  .hero-metrics,
+  .features-grid,
+  .arch-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 4px 16px 12px;
+  }
+  .hero-metrics::-webkit-scrollbar,
+  .features-grid::-webkit-scrollbar,
+  .arch-grid::-webkit-scrollbar,
+  .gallery-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .metric-box {
+    flex: 0 0 138px;
+    scroll-snap-align: start;
+    min-height: 70px;
+    padding: 12px 14px;
+  }
+
+  .feature-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    padding: 22px;
+  }
+
+  .arch-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+    padding: 20px;
+  }
+
+  /* Dual Mode & Gallery mobile polish */
+  .mode-panel {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 22px;
+  }
+  .gallery-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 4px 16px 10px;
+  }
+  .gallery-tabs > * {
+    flex-shrink: 0;
+  }
+  .gallery-stage {
+    padding: 14px;
+  }
+
+  .quickstart-bar {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: var(--lc-radius-lg);
+    padding: 14px 16px;
+  }
+
+  .cta-box {
+    grid-template-columns: 1fr;
+    padding: 26px 20px;
+    text-align: center;
+  }
+  .cta-mascot {
+    width: 170px;
+    margin: 0 auto;
+    order: -1;
+  }
+}

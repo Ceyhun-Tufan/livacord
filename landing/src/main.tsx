@@ -7,6 +7,7 @@ import '@presentation/styles/base.css';
 import '@presentation/styles/layout.css';
 import '@presentation/styles/sections.css';
 import '@presentation/styles/hero-fx.css';
+import '@presentation/styles/mobile.css';
 import { LIVACORD_PALETTE, LIVACORD_PALETTE_ID } from '@infrastructure/theme/livacordPalette';
 import { App } from './App';
 

@@ -63,15 +63,17 @@ export function Navbar({
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </Button>
 
-          <Button
-            variant="glass"
-            size="sm"
-            pill
-            leadingIcon={<Github size={15} />}
-            onClick={() => openExternalUrl('https://github.com/umitunc/livacord')}
-          >
-            GitHub
-          </Button>
+          <span className="navbar-github-btn">
+            <Button
+              variant="glass"
+              size="sm"
+              pill
+              leadingIcon={<Github size={15} />}
+              onClick={() => openExternalUrl('https://github.com/umitunc/livacord')}
+            >
+              GitHub
+            </Button>
+          </span>
 
           <Button
             variant="filled"
