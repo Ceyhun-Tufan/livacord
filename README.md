@@ -102,17 +102,17 @@ docker compose up -d
 
 ---
 
-## UI Mockups
+## UI Mockups (Dark & Light Mode)
 
-High-resolution UI mockups designed with the Livacord brand palette and 3D mascot live in [docs/mockup/](docs/mockup/README.md):
+High-resolution Dark & Light mode UI mockups designed with the Livacord brand palette and 3D mascot live in [docs/mockup/](docs/mockup/README.md):
 
-| Screen | Preview |
-| :--- | :---: |
-| **01 · Standalone Login & Welcome** (`FR-10`) | ![Standalone Login](docs/mockup/01-login-standalone.jpg) |
-| **02 · Main Workspace — ScreenShare Spotlight** (`FR-04`–`FR-08`) | ![ScreenShare Stage](docs/mockup/02-workspace-screenshare-stage.jpg) |
-| **03 · 2×3 Voice/Video Grid, 1-1 P2P & Moderation** (`FR-09`, `FR-11`) | ![Grid & Moderation](docs/mockup/03-voice-grid-p2p-moderation.jpg) |
-| **04 · Embedded Mode — Host Portal Integration** (`FR-02`, `FR-10`) | ![Embedded Mode](docs/mockup/04-embedded-host-mode.jpg) |
-| **05 · RBAC Room Modal & HTTP 403 Forbidden** (`FR-03`, `FR-11`) | ![RBAC & 403](docs/mockup/05-rbac-modals-and-403.jpg) |
+| Screen | Dark Mode | Light Mode |
+| :--- | :---: | :---: |
+| **01 · Standalone Login & Welcome** (`FR-10`) | ![Standalone Login Dark](docs/mockup/01-login-standalone.jpg) | ![Standalone Login Light](docs/mockup/01-login-standalone-light.jpg) |
+| **02 · Main Workspace — ScreenShare Spotlight** (`FR-04`–`FR-08`) | ![ScreenShare Stage Dark](docs/mockup/02-workspace-screenshare-stage.jpg) | ![ScreenShare Stage Light](docs/mockup/02-workspace-screenshare-stage-light.jpg) |
+| **03 · 2×3 Voice/Video Grid, 1-1 P2P & Moderation** (`FR-09`, `FR-11`) | ![Grid & Moderation Dark](docs/mockup/03-voice-grid-p2p-moderation.jpg) | ![Grid & Moderation Light](docs/mockup/03-voice-grid-p2p-moderation-light.jpg) |
+| **04 · Embedded Mode — Host Portal Integration** (`FR-02`, `FR-10`) | ![Embedded Mode Dark](docs/mockup/04-embedded-host-mode-dark.jpg) | ![Embedded Mode Light](docs/mockup/04-embedded-host-mode.jpg) |
+| **05 · RBAC Room Modal & HTTP 403 Forbidden** (`FR-03`, `FR-11`) | ![RBAC & 403 Dark](docs/mockup/05-rbac-modals-and-403.jpg) | ![RBAC & 403 Light](docs/mockup/05-rbac-modals-and-403-light.jpg) |
 
 ---
 

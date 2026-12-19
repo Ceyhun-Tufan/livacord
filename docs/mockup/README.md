@@ -1,8 +1,8 @@
-# Livacord — UI/UX Mockup Tasarımları
+# Livacord — UI/UX Mockup Tasarımları (Dark & Light Mode)
 
-Bu klasör, [docs/REQUIREMENTS.md](../REQUIREMENTS.md) gereksinim kılavuzu ve [docs/logo/](../logo/) altındaki kurumsal marka varlıkları (`livacord-colored.png`, `livacord-amblem.png`, `livacord-maskod.png`) baz alınarak **Nano Banana** ile üretilmiş yüksek çözünürlüklü ekran tasarımlarını içerir.
+Bu klasör, [docs/REQUIREMENTS.md](../REQUIREMENTS.md) gereksinim kılavuzu ve [docs/logo/](../logo/) altındaki kurumsal marka varlıkları (`livacord-colored.png`, `livacord-amblem.png`, `livacord-maskod.png`) baz alınarak **Nano Banana** ile hem **Dark Mode** hem **Light Mode** olarak üretilmiş 10 yüksek çözünürlüklü ekran tasarımını içerir.
 
-Tüm ekranlar, geliştirme sürecinde standart tasarım kitimiz **`truncgil-uxigl`** (`https://uxigl.truncgil.com`) ve `@livekit/components-react` ile `iframe` kullanmadan uygulanacak şekilde kurgulanmıştır.
+Tüm ekranlar, geliştirme sürecinde standart tasarım kitimiz **`truncgil-uxigl`** (`https://uxigl.truncgil.com`) ve `@livekit/components-react` ile native React bileşenleri olarak uygulanacak şekilde kurgulanmıştır.
 
 ---
 
@@ -14,58 +14,52 @@ Tüm ekranlar, geliştirme sürecinde standart tasarım kitimiz **`truncgil-uxig
 | **Vivid Royal Blue** | `#1D6BFF` | Marka gradyan geçişi, aktif kanal ve odak durumları |
 | **Hot Magenta** | `#FF2E7E` | `CANLI` (Live) göstergesi, ekran paylaşımı/uyarı rozetleri |
 | **Electric Violet** | `#8B2CF5` | Gizli Oda (`RBAC`), `roomAdmin` moderasyon rozetleri |
-| **Dark Obsidian** | `#0A0D16` / `#111626` | Standalone varsayılan karanlık tema yüzeyleri |
-| **Crisp Cool White** | `#F3F6FC` / `#FFFFFF` | Gömülü Mod (Embedded) aydınlık tema yüzeyleri |
+| **Dark Obsidian** | `#0A0D16` / `#111626` | Karanlık tema yüzeyleri |
+| **Crisp Cool White** | `#F3F6FC` / `#FFFFFF` | Aydınlık tema yüzeyleri |
 
 ---
 
-## Ekran Kataloğu ve PRD Eşleşmesi
+## Ekran Kataloğu (Dark & Light Çiftleri)
 
-### 1. Standalone Giriş & Karşılama Ekranı
-- **Dosya:** [01-login-standalone.jpg](./01-login-standalone.jpg)
-- **İlgili Gereksinimler:** `FR-10` (Standalone Mod & `StandaloneAuthAdapter`)
-- **Öne Çıkanlar:** Livacord renkli logo ve 3B robot maskot, LiveKit SFU & RBAC özellik kartları, glassmorphic giriş formu, Truncgil SSO / GitHub Auth ve davet bağlantısıyla hızlı katılım alanı.
+### 1. Standalone Giriş & Karşılama Ekranı (`FR-10`)
+- **Dark:** [01-login-standalone.jpg](./01-login-standalone.jpg) · **Light:** [01-login-standalone-light.jpg](./01-login-standalone-light.jpg)
 
-![Standalone Giriş & Karşılama](./01-login-standalone.jpg)
-
----
-
-### 2. Ana Çalışma Alanı — Ekran Paylaşımı Odaklı Görüşme Sahnesi
-- **Dosya:** [02-workspace-screenshare-stage.jpg](./02-workspace-screenshare-stage.jpg)
-- **İlgili Gereksinimler:** `FR-03`, `FR-04`, `FR-05`, `FR-06`, `FR-08`
-- **Öne Çıkanlar:**
-  - Sol çalışma alanı şeridi (`livacord-amblem.png`) ve kanal paneli (`livacord-colored.png`).
-  - Odaya girmeden aktif katılımcı önizlemesi (`RoomServiceClient.listParticipants`).
-  - Public & Gizli (RBAC kilitli) odalar + 1-1 Özel Görüşmeler.
-  - `Track.Source.ScreenShare` spotlight sahnesi, 4 katılımcılı video şeridi, alt medya kontrol çubuğu ve açılır/kapanır **Sohbet & Sabitlenmiş Çalışma Notu** çekmecesi.
-
-![Ana Çalışma Alanı — Ekran Paylaşımı Sahnesi](./02-workspace-screenshare-stage.jpg)
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Standalone Giriş Dark](./01-login-standalone.jpg) | ![Standalone Giriş Light](./01-login-standalone-light.jpg) |
 
 ---
 
-### 3. Sesli/Görüntülü Grid Sahnesi, 1-1 P2P & Moderasyon
-- **Dosya:** [03-voice-grid-p2p-moderation.jpg](./03-voice-grid-p2p-moderation.jpg)
-- **İlgili Gereksinimler:** `FR-05`, `FR-09`, `FR-11`
-- **Öne Çıkanlar:** Ekran paylaşımı kapalıyken 2×3 katılımcı video/avatar ızgarası, konuşan kullanıcıda cyan parlayan çerçeve, `roomAdmin` moderasyon menüsü (*Katılımcıyı Sustur*, *Kamerayı Kapat*, *Odayı Kilitle*, *Odadan Çıkar*), 1-1 P2P çağrı listesi ve sağda **Cihaz & Ses Ayarları** paneli.
+### 2. Ana Çalışma Alanı — Ekran Paylaşımı Sahnesi (`FR-03`, `FR-04`, `FR-05`, `FR-06`, `FR-08`)
+- **Dark:** [02-workspace-screenshare-stage.jpg](./02-workspace-screenshare-stage.jpg) · **Light:** [02-workspace-screenshare-stage-light.jpg](./02-workspace-screenshare-stage-light.jpg)
 
-![Sesli/Görüntülü Grid Sahnesi & Moderasyon](./03-voice-grid-p2p-moderation.jpg)
-
----
-
-### 4. Gömülü Mod (Embedded React SDK — `iframe`'siz)
-- **Dosya:** [04-embedded-host-mode.jpg](./04-embedded-host-mode.jpg)
-- **İlgili Gereksinimler:** `FR-02`, `FR-10`
-- **Öne Çıkanlar:** Mevcut bir ev sahibi uygulamaya (*Truncgil Stajyer Portalı*) `iframe` ve ikinci kullanıcı girişi olmadan doğrudan native `<LiveKitWorkspace>` bileşeni olarak gömülen, host uygulamanın aydınlık temasına ve RBAC oturumuna tam uyumlu görünüm.
-
-![Gömülü Mod — Truncgil Stajyer Portalı](./04-embedded-host-mode.jpg)
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Ana Çalışma Alanı Dark](./02-workspace-screenshare-stage.jpg) | ![Ana Çalışma Alanı Light](./02-workspace-screenshare-stage-light.jpg) |
 
 ---
 
-### 5. RBAC Oda Oluşturma Modalı & HTTP 403 Yetkisiz Erişim Ekranı
-- **Dosya:** [05-rbac-modals-and-403.jpg](./05-rbac-modals-and-403.jpg)
-- **İlgili Gereksinimler:** `FR-03`, `FR-11`
-- **Öne Çıkanlar:**
-  - **Sol:** Public / Gizli (`RBAC`) görünürlük seçimi, oda türü (`Ses & Görüntü`, `Metin`, `1-1 P2P`) ve yetkili rol seçicisi içeren *Yeni Oda Oluştur* modalı.
-  - **Sağ:** Yetkisiz gizli oda erişiminde backend'in JWT token üretmeden döndüğü `HTTP 403 Forbidden` ekranı (Livacord maskotlu).
+### 3. Sesli/Görüntülü Grid, 1-1 P2P & Moderasyon (`FR-05`, `FR-09`, `FR-11`)
+- **Dark:** [03-voice-grid-p2p-moderation.jpg](./03-voice-grid-p2p-moderation.jpg) · **Light:** [03-voice-grid-p2p-moderation-light.jpg](./03-voice-grid-p2p-moderation-light.jpg)
 
-![RBAC Modallar ve 403 Ekranı](./05-rbac-modals-and-403.jpg)
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Grid ve Moderasyon Dark](./03-voice-grid-p2p-moderation.jpg) | ![Grid ve Moderasyon Light](./03-voice-grid-p2p-moderation-light.jpg) |
+
+---
+
+### 4. Gömülü Mod — Native Host Portal Entegrasyonu (`FR-02`, `FR-10`)
+- **Dark:** [04-embedded-host-mode-dark.jpg](./04-embedded-host-mode-dark.jpg) · **Light:** [04-embedded-host-mode.jpg](./04-embedded-host-mode.jpg)
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Gömülü Mod Dark](./04-embedded-host-mode-dark.jpg) | ![Gömülü Mod Light](./04-embedded-host-mode.jpg) |
+
+---
+
+### 5. RBAC Oda Oluşturma Modalı & HTTP 403 Ekranı (`FR-03`, `FR-11`)
+- **Dark:** [05-rbac-modals-and-403.jpg](./05-rbac-modals-and-403.jpg) · **Light:** [05-rbac-modals-and-403-light.jpg](./05-rbac-modals-and-403-light.jpg)
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![RBAC ve 403 Dark](./05-rbac-modals-and-403.jpg) | ![RBAC ve 403 Light](./05-rbac-modals-and-403-light.jpg) |
