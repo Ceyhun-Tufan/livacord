@@ -1,6 +1,5 @@
 import { Layers, Monitor, PhoneCall, Radio, ShieldCheck, Users } from 'lucide-react';
 import type { FeatureIconKey, FeatureItem, SectionHeading } from '@domain/entities/LandingContent';
-import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface FeaturesSectionProps {
@@ -38,7 +37,6 @@ export function FeaturesSection({ heading, features }: FeaturesSectionProps) {
                   <div className="feature-icon-box">
                     <Icon size={21} />
                   </div>
-                  <Badge tone={feature.tone}>{feature.code}</Badge>
                 </div>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>

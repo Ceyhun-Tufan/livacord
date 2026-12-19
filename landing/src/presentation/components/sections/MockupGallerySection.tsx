@@ -3,7 +3,6 @@ import { Maximize2 } from 'lucide-react';
 import { Button } from 'truncgil-uxigl';
 import type { MockupSlide, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
 import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
-import { Badge } from '@presentation/components/common/Badge';
 import { LightboxModal } from '@presentation/components/common/LightboxModal';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
@@ -53,10 +52,7 @@ export function MockupGallerySection({ ui, theme, slides }: MockupGallerySection
         <div className="glass-card gallery-stage">
           <div className="gallery-stage-head">
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <h3 style={{ margin: 0, fontSize: 19 }}>{activeSlide.title}</h3>
-                <Badge tone={activeSlide.tone}>{activeSlide.requirements}</Badge>
-              </div>
+              <h3 style={{ margin: 0, fontSize: 19 }}>{activeSlide.title}</h3>
               <p style={{ margin: '6px 0 0', fontSize: 14, color: 'var(--lc-text-secondary)' }}>
                 {activeSlide.description}
               </p>
