@@ -99,10 +99,11 @@
   .hero-metrics,
   .features-grid,
   .arch-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: visible;
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 16px;
     overscroll-behavior-x: contain;
@@ -122,23 +123,19 @@
   }
 
   .metric-box {
-    flex: 0 0 144px;
+    flex: 0 0 144px !important;
+    flex-shrink: 0 !important;
     scroll-snap-align: start;
     min-height: 70px;
     padding: 12px 14px;
   }
 
-  .feature-card {
-    flex: 0 0 min(300px, 84vw);
-    min-width: 260px;
-    scroll-snap-align: start;
-    padding: 22px;
-    overflow-wrap: anywhere;
-  }
-
+  .feature-card,
   .arch-card {
-    flex: 0 0 min(290px, 82vw);
-    min-width: 250px;
+    flex: 0 0 82vw !important;
+    max-width: 310px !important;
+    min-width: 260px !important;
+    flex-shrink: 0 !important;
     scroll-snap-align: start;
     padding: 20px;
     overflow-wrap: anywhere;
