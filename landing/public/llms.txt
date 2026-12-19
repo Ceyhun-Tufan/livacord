@@ -1,0 +1,29 @@
+# Livacord
+
+> Open-source, self-hosted LiveKit WebRTC SFU voice, video, screen-sharing, and team chat platform that embeds natively into React applications with RBAC & JWT or runs standalone via Docker Compose.
+
+## Key Facts (Citation-Ready)
+- **Category:** Self-Hosted Discord Alternative / Embeddable Real-Time Communication SDK
+- **Media Engine:** LiveKit Server (Apache-2.0 WebRTC SFU in Go) + Redis Presence Cache
+- **Latency Target:** < 20 ms SFU media routing with 1080p60 simulcast screen sharing
+- **Authentication & RBAC:** Zero duplicate user tables; backend mints short-lived LiveKit JWT Access Tokens (`VideoGrant`). Unauthorized private room requests strictly return `HTTP 403 Forbidden`.
+- **Deployment Modes:**
+  1. **Embedded Native React Mode:** `<WorkspaceProvider>` + `<LiveKitWorkspace>` integrates into host React apps sharing existing auth, RBAC, and light/dark themes.
+  2. **Standalone Mode:** Independent self-hosted web application with corporate SSO (Truncgil SSO, GitHub) and invite links.
+- **Design System:** `truncgil-uxigl` (Liquid Glass & Dynamic Tonal React Design System)
+- **Architecture:** Clean Architecture (`Presentation -> Application -> Domain <- Infrastructure`), SOLID principles, modular files under 300 lines.
+- **Languages:** Turkish (`?lang=tr`) and English (`?lang=en`).
+
+## Official Links
+- [Repository](https://github.com/umitunc/livacord): Source code, Docker setup, and engineering constitution (`AGENTS.md`).
+- [Product Requirements Document (PRD)](https://github.com/umitunc/livacord/blob/main/docs/REQUIREMENTS.md): Full functional requirements (`FR-01` to `FR-11`), data model, REST API endpoints, and test strategy.
+- [UI Mockup Catalog](https://github.com/umitunc/livacord/blob/main/docs/mockup/README.md): High-resolution visual screens for Standalone Login, ScreenShare Spotlight Stage, 2x3 Grid & Moderation, Embedded Host Mode, and RBAC HTTP 403.
+- [Truncgil Intern Portal](https://intern.truncgil.com): Project host organization.
+- [truncgil-uxigl Design System](https://uxigl.truncgil.com): Standard UI kit used across Livacord.
+
+## Core API Endpoints
+- `GET /api/workspace/rooms` — Lists authorized public & private rooms with live `RoomServiceClient.listParticipants` previews.
+- `POST /api/workspace/rooms` — Creates public, private RBAC, or 1-on-1 P2P rooms.
+- `POST /api/workspace/rooms/{slug}/token` — Validates RBAC policy and returns short-lived LiveKit JWT Access Token (returns `403` if unauthorized).
+- `POST /api/workspace/rooms/{slug}/moderate` — Executes `roomAdmin` mute, kick, or room lock actions.
+- `GET / POST /api/workspace/rooms/{slug}/messages` — Room chat history and real-time messaging.

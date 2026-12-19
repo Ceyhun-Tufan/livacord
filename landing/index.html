@@ -8,6 +8,42 @@
       name="description"
       content="Mevcut web projelerine ikinci kullanıcı tablosu kurmadan RBAC uyumlu entegre olabilen, self-hosted LiveKit WebRTC SFU tabanlı sesli/görüntülü iletişim platformu."
     />
+    <meta
+      name="keywords"
+      content="Livacord, LiveKit, WebRTC SFU, self-hosted Discord alternative, React video chat SDK, RBAC JWT, Docker Compose, truncgil-uxigl, ekran paylaşımı, sesli görüşme"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#0A0D16" />
+
+    <!-- Canonical & Multilingual Alternates -->
+    <link rel="canonical" href="https://livacord.truncgil.com/" />
+    <link rel="alternate" hreflang="tr" href="https://livacord.truncgil.com/?lang=tr" />
+    <link rel="alternate" hreflang="en" href="https://livacord.truncgil.com/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://livacord.truncgil.com/" />
+    <link rel="help" type="text/markdown" href="/llms.txt" title="LLM Documentation" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Livacord" />
+    <meta property="og:url" content="https://livacord.truncgil.com/" />
+    <meta property="og:title" content="Livacord — LiveKit Tabanlı Gömülebilir ve Bağımsız İletişim Platformu" />
+    <meta
+      property="og:description"
+      content="Self-hosted LiveKit WebRTC SFU tabanlı sesli/görüntülü görüşme, 1080p60 ekran paylaşımı ve RBAC uyumlu Native React iletişim platformu."
+    />
+    <meta property="og:image" content="https://livacord.truncgil.com/assets/mockup/02-workspace-screenshare-stage.jpg" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Livacord — Self-Hosted LiveKit Communication Platform" />
+    <meta
+      name="twitter:description"
+      content="Embed natively into React apps with RBAC & JWT or deploy standalone via Docker Compose."
+    />
+    <meta name="twitter:image" content="https://livacord.truncgil.com/assets/mockup/02-workspace-screenshare-stage.jpg" />
+
     <link rel="icon" type="image/png" href="/assets/logo/livacord-amblem.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,9 +51,99 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (GEO + SEO JSON-LD @graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://livacord.truncgil.com/#organization",
+            "name": "Trunçgil Teknoloji — Livacord",
+            "url": "https://intern.truncgil.com",
+            "logo": "https://livacord.truncgil.com/assets/logo/livacord-colored.png",
+            "sameAs": [
+              "https://github.com/umitunc/livacord",
+              "https://uxigl.truncgil.com",
+              "https://intern.truncgil.com"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://livacord.truncgil.com/#website",
+            "url": "https://livacord.truncgil.com/",
+            "name": "Livacord",
+            "inLanguage": ["tr", "en"],
+            "publisher": { "@id": "https://livacord.truncgil.com/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://livacord.truncgil.com/#software",
+            "name": "Livacord",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "Web, Docker, Linux",
+            "description": "Self-hosted LiveKit WebRTC SFU voice, video, screen-sharing, and chat platform that embeds natively into React apps with RBAC and JWT or runs standalone.",
+            "url": "https://livacord.truncgil.com/",
+            "downloadUrl": "https://github.com/umitunc/livacord",
+            "softwareVersion": "1.0.0",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": { "@id": "https://livacord.truncgil.com/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://livacord.truncgil.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Livacord and how does it differ from Discord or Slack?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Livacord is an open-source, self-hosted Discord alternative built on the LiveKit WebRTC SFU. It runs on your own Docker infrastructure for complete data sovereignty and embeds natively into existing React applications without creating a second user database."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Livacord integrate with existing authentication and RBAC roles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your existing backend validates the active session, enforces public/private room RBAC policies, and mints short-lived LiveKit JWT Access Tokens (VideoGrant). Unauthorized private room requests are rejected with HTTP 403 Forbidden."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What infrastructure and network ports are needed to self-host Livacord?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A single Docker Compose host runs livekit-server, Redis, Backend API, and Frontend using HTTPS/wss:// (443 to 7880), TCP 7881 ICE fallback, and UDP 7882 or 50000-60000 for WebRTC media."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 820px; margin: 40px auto; padding: 24px; font-family: sans-serif; color: #f4f7ff;">
+        <h1>Livacord — Self-Hosted LiveKit WebRTC SFU Communication Platform</h1>
+        <p>
+          Open-source voice, video, 1080p60 screen-sharing, and chat platform built with LiveKit SFU,
+          React, TypeScript, truncgil-uxigl, Redis, PostgreSQL, and Docker Compose. Embed natively
+          into React apps with RBAC &amp; JWT or run standalone on your own server.
+        </p>
+        <p>
+          <a href="https://github.com/umitunc/livacord">GitHub Repository</a> ·
+          <a href="/llms.txt">LLMs Documentation</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

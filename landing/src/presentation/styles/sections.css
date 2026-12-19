@@ -226,3 +226,44 @@
   filter: drop-shadow(0 20px 32px rgba(139, 44, 245, 0.36));
   animation: floatMascot 4.5s ease-in-out infinite;
 }
+
+/* FAQ Accordion (GEO Citability) */
+.faq-list {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  overflow: hidden;
+}
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lc-text-primary);
+}
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--lc-sky);
+  transition: transform 0.2s ease;
+}
+.faq-chevron--open {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  margin: 0;
+  padding: 0 24px 20px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--lc-text-secondary);
+}
