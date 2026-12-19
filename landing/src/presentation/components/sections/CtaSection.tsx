@@ -1,7 +1,6 @@
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { Button } from 'truncgil-uxigl';
 import type { UiCopy } from '@domain/entities/LandingContent';
-import { Badge } from '@presentation/components/common/Badge';
 import { openExternalUrl } from '@presentation/utils/navigation';
 
 interface CtaSectionProps {
@@ -14,8 +13,7 @@ export function CtaSection({ ui }: CtaSectionProps) {
       <div className="container">
         <div className="glass-card cta-box">
           <div>
-            <Badge tone="magenta">{ui.ctaBadge}</Badge>
-            <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', margin: '14px 0 10px', lineHeight: 1.2 }}>
+            <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', margin: '0 0 12px', lineHeight: 1.2 }}>
               {ui.ctaTitleLead} <span className="text-gradient">{ui.ctaTitleHighlight}</span>{' '}
               {ui.ctaTitleTail}
             </h2>
