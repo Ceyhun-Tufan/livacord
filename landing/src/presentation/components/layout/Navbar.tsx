@@ -28,7 +28,20 @@ export function Navbar({
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="navbar-logo" aria-label="Livacord">
-          <img src={headerLogoSrc} alt="Livacord" width={148} height={26} />
+          <img
+            src={headerLogoSrc}
+            alt="Livacord"
+            className="navbar-logo-desktop"
+            width={148}
+            height={26}
+          />
+          <img
+            src="/assets/logo/livacord-amblem-trimmed.png"
+            alt="Livacord"
+            className="navbar-logo-mobile"
+            width={45}
+            height={28}
+          />
         </a>
 
         <nav className="navbar-links" aria-label="Primary Navigation">
