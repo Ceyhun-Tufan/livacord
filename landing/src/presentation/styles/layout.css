@@ -143,9 +143,9 @@
 }
 .hero-mascot-wrap {
   position: absolute;
-  right: -46px;
-  bottom: -66px;
-  width: clamp(290px, 28vw, 375px);
+  right: -52px;
+  bottom: -74px;
+  width: clamp(320px, 30vw, 420px);
   pointer-events: none;
   z-index: 4;
 }
