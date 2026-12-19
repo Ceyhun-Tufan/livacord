@@ -72,7 +72,7 @@ export const CONTENT_TR: LandingContent = {
     ctaGithub: 'GitHub Deposuna Git',
     ctaPrd: 'PRD Dokümanını Oku',
     footerTagline: '· LiveKit WebRTC SFU Tabanlı İletişim Platformu',
-    footerPortal: 'Truncgil Stajyer Portalı',
+    footerPortal: 'Truncgil Teknoloji',
     footerRepo: 'GitHub Deposu',
   },
   navLinks: [

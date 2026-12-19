@@ -72,7 +72,7 @@ export const CONTENT_EN: LandingContent = {
     ctaGithub: 'Open GitHub Repository',
     ctaPrd: 'Read Technical PRD',
     footerTagline: '· LiveKit WebRTC SFU Communication Platform',
-    footerPortal: 'Truncgil Intern Portal',
+    footerPortal: 'Truncgil Technology',
     footerRepo: 'GitHub Repository',
   },
   navLinks: [

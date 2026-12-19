@@ -25,7 +25,7 @@ export function Footer({ ui }: FooterProps) {
           <a href="/llms.txt" target="_blank" rel="noreferrer">
             llms.txt
           </a>
-          <a href="https://intern.truncgil.com" target="_blank" rel="noreferrer">
+          <a href="https://www.truncgil.com" target="_blank" rel="noreferrer">
             {ui.footerPortal}
           </a>
           <a href="https://uxigl.truncgil.com" target="_blank" rel="noreferrer">
