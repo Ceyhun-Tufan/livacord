@@ -4,7 +4,7 @@
    - Stacked card grids converted into smooth horizontal snap carousels
    ========================================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   html,
   body,
   main {
@@ -100,14 +100,19 @@
   .features-grid,
   .arch-grid {
     display: flex;
+    flex-wrap: nowrap;
     overflow-x: auto;
+    overflow-y: visible;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 12px;
     margin-left: -16px;
     margin-right: -16px;
-    padding: 4px 16px 12px;
+    padding: 4px 16px 14px;
   }
   .hero-metrics::-webkit-scrollbar,
   .features-grid::-webkit-scrollbar,
@@ -117,22 +122,26 @@
   }
 
   .metric-box {
-    flex: 0 0 138px;
+    flex: 0 0 144px;
     scroll-snap-align: start;
     min-height: 70px;
     padding: 12px 14px;
   }
 
   .feature-card {
-    flex: 0 0 82%;
+    flex: 0 0 min(300px, 84vw);
+    min-width: 260px;
     scroll-snap-align: start;
     padding: 22px;
+    overflow-wrap: anywhere;
   }
 
   .arch-card {
-    flex: 0 0 80%;
+    flex: 0 0 min(290px, 82vw);
+    min-width: 250px;
     scroll-snap-align: start;
     padding: 20px;
+    overflow-wrap: anywhere;
   }
 
   /* Dual Mode & Gallery mobile polish */
