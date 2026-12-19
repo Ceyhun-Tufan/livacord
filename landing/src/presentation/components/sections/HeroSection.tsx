@@ -1,13 +1,16 @@
 import { ArrowRight, PlayCircle } from 'lucide-react';
-import type { MetricBadge, UiCopy } from '@domain/entities/LandingContent';
+import type { MetricBadge, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
+import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { HeroBackdrop } from '@presentation/components/sections/HeroBackdrop';
 
 interface HeroSectionProps {
   ui: UiCopy;
+  theme: ThemeMode;
   metrics: readonly MetricBadge[];
 }
 
-export function HeroSection({ ui, metrics }: HeroSectionProps) {
+export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
+  const heroMockupSrc = resolveThemedMockup('/assets/mockup/02-workspace-screenshare-stage.jpg', theme);
   return (
     <section id="top" className="hero">
       <HeroBackdrop />
@@ -43,7 +46,7 @@ export function HeroSection({ ui, metrics }: HeroSectionProps) {
         <div className="hero-visual">
           <div className="hero-mockup-frame">
             <img
-              src="/assets/mockup/02-workspace-screenshare-stage.jpg"
+              src={heroMockupSrc}
               alt="Livacord ScreenShare Workspace"
               fetchPriority="high"
               decoding="async"

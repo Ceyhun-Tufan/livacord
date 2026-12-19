@@ -31,15 +31,16 @@ export function LandingPage() {
         onSwitchLocale={switchLocale}
       />
       <main>
-        <HeroSection ui={content.ui} metrics={content.heroMetrics} />
+        <HeroSection ui={content.ui} theme={theme} metrics={content.heroMetrics} />
         <FeaturesSection heading={content.ui.featuresHeading} features={content.features} />
         <DualModeSection
           ui={content.ui}
+          theme={theme}
           modes={content.deploymentModes}
           copiedKey={copiedKey}
           onCopy={copyText}
         />
-        <MockupGallerySection ui={content.ui} slides={content.mockupSlides} />
+        <MockupGallerySection ui={content.ui} theme={theme} slides={content.mockupSlides} />
         <ArchitectureSection
           ui={content.ui}
           layers={content.architectureLayers}

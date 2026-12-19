@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, Copy } from 'lucide-react';
-import type { DeploymentModeSpec, UiCopy } from '@domain/entities/LandingContent';
+import type { DeploymentModeSpec, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
+import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface DualModeSectionProps {
   ui: UiCopy;
+  theme: ThemeMode;
   modes: readonly DeploymentModeSpec[];
   copiedKey: string | null;
   onCopy: (key: string, text: string) => void;
 }
 
-export function DualModeSection({ ui, modes, copiedKey, onCopy }: DualModeSectionProps) {
+export function DualModeSection({ ui, theme, modes, copiedKey, onCopy }: DualModeSectionProps) {
   const [activeId, setActiveId] = useState<DeploymentModeSpec['id']>(modes[0]?.id ?? 'embedded');
   const activeMode = modes.find((mode) => mode.id === activeId) ?? modes[0];
 
@@ -87,7 +89,7 @@ export function DualModeSection({ ui, modes, copiedKey, onCopy }: DualModeSectio
 
           <div className="hero-mockup-frame">
             <img
-              src={activeMode.imageSrc}
+              src={resolveThemedMockup(activeMode.imageSrc, theme)}
               alt={activeMode.imageAlt}
               loading="lazy"
               decoding="async"

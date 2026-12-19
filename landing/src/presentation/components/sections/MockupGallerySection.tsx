@@ -1,21 +1,25 @@
 import { useState } from 'react';
 import { Maximize2 } from 'lucide-react';
-import type { MockupSlide, UiCopy } from '@domain/entities/LandingContent';
+import type { MockupSlide, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
+import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { Badge } from '@presentation/components/common/Badge';
 import { LightboxModal } from '@presentation/components/common/LightboxModal';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface MockupGallerySectionProps {
   ui: UiCopy;
+  theme: ThemeMode;
   slides: readonly MockupSlide[];
 }
 
-export function MockupGallerySection({ ui, slides }: MockupGallerySectionProps) {
+export function MockupGallerySection({ ui, theme, slides }: MockupGallerySectionProps) {
   const [selectedId, setSelectedId] = useState<string>(slides[0]?.id ?? '');
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const activeSlide = slides.find((slide) => slide.id === selectedId) ?? slides[0];
   if (!activeSlide) return null;
+
+  const themedSrc = resolveThemedMockup(activeSlide.imageSrc, theme);
 
   return (
     <section id="mockups" className="section">
@@ -77,7 +81,7 @@ export function MockupGallerySection({ ui, slides }: MockupGallerySectionProps) 
             }}
           >
             <img
-              src={activeSlide.imageSrc}
+              src={themedSrc}
               alt={activeSlide.title}
               loading="lazy"
               decoding="async"
@@ -89,7 +93,7 @@ export function MockupGallerySection({ ui, slides }: MockupGallerySectionProps) 
       <LightboxModal
         isOpen={lightboxOpen}
         title={activeSlide.title}
-        imageSrc={activeSlide.imageSrc}
+        imageSrc={themedSrc}
         onClose={() => setLightboxOpen(false)}
       />
     </section>
