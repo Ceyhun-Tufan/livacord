@@ -58,6 +58,15 @@ export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
         </div>
 
         <div className="hero-visual">
+          <div className="hero-brand-logo">
+            <img
+              src="/assets/logo/livacord-colored.png"
+              alt="Livacord"
+              width={230}
+              height={46}
+              decoding="async"
+            />
+          </div>
           <div className="hero-mockup-frame">
             <img
               src={heroMockupSrc}

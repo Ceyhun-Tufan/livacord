@@ -111,7 +111,17 @@
 }
 .hero-visual {
   position: relative;
-  padding-bottom: 34px;
+  padding-bottom: 58px;
+}
+.hero-brand-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.hero-brand-logo img {
+  height: 44px;
+  width: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 229, 255, 0.25));
 }
 .hero-mockup-frame {
   border-radius: var(--lc-radius-xl);
@@ -126,9 +136,9 @@
 }
 .hero-mascot-wrap {
   position: absolute;
-  right: -34px;
-  bottom: -44px;
-  width: clamp(220px, 22vw, 290px);
+  right: -46px;
+  bottom: -66px;
+  width: clamp(290px, 28vw, 375px);
   pointer-events: none;
   z-index: 4;
 }
@@ -223,9 +233,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero-mascot-wrap {
-    width: 190px;
-    right: -8px;
-    bottom: -32px;
+    width: 240px;
+    right: -12px;
+    bottom: -40px;
   }
 }
 
