@@ -1,9 +1,10 @@
 import { Check, Copy, Terminal } from 'lucide-react';
-import type { ArchitectureLayer, TechBadge } from '@domain/entities/LandingContent';
+import type { ArchitectureLayer, TechBadge, UiCopy } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface ArchitectureSectionProps {
+  ui: UiCopy;
   layers: readonly ArchitectureLayer[];
   techStack: readonly TechBadge[];
   quickStartCommand: string;
@@ -12,6 +13,7 @@ interface ArchitectureSectionProps {
 }
 
 export function ArchitectureSection({
+  ui,
   layers,
   techStack,
   quickStartCommand,
@@ -24,11 +26,11 @@ export function ArchitectureSection({
     <section id="architecture" className="section">
       <div className="container">
         <SectionHeader
-          badge="SOLID & Clean Architecture · Katman Ayrımı"
+          badge={ui.archHeading.badge}
           tone="blue"
-          title="Dıştan içe bağımlılık yönüyle"
-          highlight="sürdürülebilir mimari"
-          subtitle="Presentation → Application → Domain ← Infrastructure katman ayrımı ve port/adapter soyutlaması sayesinde yüksek test edilebilirlik ve sıfır god-file."
+          title={ui.archHeading.title}
+          highlight={ui.archHeading.highlight}
+          subtitle={ui.archHeading.subtitle}
         />
 
         <div className="arch-grid">
@@ -76,7 +78,7 @@ export function ArchitectureSection({
             onClick={() => onCopy('quickstart', quickStartCommand)}
           >
             {isCopied ? <Check size={14} /> : <Copy size={14} />}
-            {isCopied ? 'Kopyalandı' : 'Komutu Kopyala'}
+            {isCopied ? ui.copiedLabel : ui.copyCommandLabel}
           </button>
         </div>
       </div>

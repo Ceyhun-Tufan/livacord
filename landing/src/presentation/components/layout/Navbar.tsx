@@ -1,21 +1,33 @@
-import { Github, Moon, Sun } from 'lucide-react';
-import type { NavLinkItem, ThemeMode } from '@domain/entities/LandingContent';
+import { Github, Globe, Moon, Sun } from 'lucide-react';
+import type { LocaleCode, NavLinkItem, ThemeMode, UiCopy } from '@domain/entities/LandingContent';
 
 interface NavbarProps {
   links: readonly NavLinkItem[];
+  ui: UiCopy;
   theme: ThemeMode;
+  locale: LocaleCode;
   onToggleTheme: () => void;
+  onSwitchLocale: (locale: LocaleCode) => void;
 }
 
-export function Navbar({ links, theme, onToggleTheme }: NavbarProps) {
+export function Navbar({
+  links,
+  ui,
+  theme,
+  locale,
+  onToggleTheme,
+  onSwitchLocale,
+}: NavbarProps) {
+  const nextLocale: LocaleCode = locale === 'tr' ? 'en' : 'tr';
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#top" className="navbar-logo" aria-label="Livacord Ana Sayfa">
-          <img src="/assets/logo/livacord-colored.png" alt="Livacord" />
+        <a href="#top" className="navbar-logo" aria-label="Livacord">
+          <img src="/assets/logo/livacord-colored.png" alt="Livacord" width={148} height={30} />
         </a>
 
-        <nav className="navbar-links" aria-label="Ana Menü">
+        <nav className="navbar-links" aria-label="Primary Navigation">
           {links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
@@ -26,10 +38,21 @@ export function Navbar({ links, theme, onToggleTheme }: NavbarProps) {
         <div className="navbar-actions">
           <button
             type="button"
+            className="lc-btn lc-btn--secondary locale-btn"
+            onClick={() => onSwitchLocale(nextLocale)}
+            aria-label={`Switch language to ${nextLocale.toUpperCase()}`}
+            title={`Switch to ${nextLocale.toUpperCase()}`}
+          >
+            <Globe size={15} />
+            <span>{locale.toUpperCase()}</span>
+          </button>
+
+          <button
+            type="button"
             className="lc-btn lc-btn--ghost"
             onClick={onToggleTheme}
-            aria-label="Tema Değiştir"
-            title={theme === 'dark' ? 'Aydınlık Tema' : 'Karanlık Tema'}
+            aria-label={theme === 'dark' ? ui.themeToLight : ui.themeToDark}
+            title={theme === 'dark' ? ui.themeToLight : ui.themeToDark}
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -46,7 +69,7 @@ export function Navbar({ links, theme, onToggleTheme }: NavbarProps) {
           </a>
 
           <a href="#architecture" className="lc-btn lc-btn--primary" style={{ padding: '9px 16px' }}>
-            Hızlı Başla
+            {ui.navQuickStart}
           </a>
         </div>
       </div>

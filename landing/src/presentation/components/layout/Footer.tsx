@@ -1,4 +1,10 @@
-export function Footer() {
+import type { UiCopy } from '@domain/entities/LandingContent';
+
+interface FooterProps {
+  ui: UiCopy;
+}
+
+export function Footer({ ui }: FooterProps) {
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -6,20 +12,27 @@ export function Footer() {
           <img
             src="/assets/logo/livacord-colored.png"
             alt="Livacord"
+            width={118}
+            height={24}
+            loading="lazy"
+            decoding="async"
             style={{ height: 24, width: 'auto' }}
           />
-          <span>· LiveKit WebRTC SFU Tabanlı İletişim Platformu</span>
+          <span>{ui.footerTagline}</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+          <a href="/llms.txt" target="_blank" rel="noreferrer">
+            llms.txt
+          </a>
           <a href="https://intern.truncgil.com" target="_blank" rel="noreferrer">
-            Truncgil Stajyer Portalı
+            {ui.footerPortal}
           </a>
           <a href="https://uxigl.truncgil.com" target="_blank" rel="noreferrer">
             truncgil-uxigl
           </a>
           <a href="https://github.com/umitunc/livacord" target="_blank" rel="noreferrer">
-            GitHub Deposu
+            {ui.footerRepo}
           </a>
         </div>
       </div>

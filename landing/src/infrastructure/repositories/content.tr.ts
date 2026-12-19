@@ -1,18 +1,92 @@
 import type { LandingContent } from '@domain/entities/LandingContent';
-import type { LandingContentRepository } from '@domain/ports/LandingContentRepository';
+import {
+  EMBEDDED_SNIPPET,
+  QUICK_START_COMMAND,
+  SHARED_TECH_STACK,
+  STANDALONE_SNIPPET,
+} from '@infrastructure/repositories/content.shared';
 
-const LANDING_CONTENT: LandingContent = {
+export const CONTENT_TR: LandingContent = {
+  locale: 'tr',
+  seo: {
+    title: 'Livacord — LiveKit Tabanlı Gömülebilir ve Bağımsız İletişim Platformu',
+    description:
+      'Mevcut web projelerine ikinci kullanıcı tablosu kurmadan RBAC uyumlu entegre olabilen, self-hosted LiveKit WebRTC SFU tabanlı sesli/görüntülü iletişim platformu.',
+  },
+  ui: {
+    navQuickStart: 'Hızlı Başla',
+    themeToLight: 'Aydınlık Tema',
+    themeToDark: 'Karanlık Tema',
+    heroTitleLead: 'Ekibinizle',
+    heroTitleHighlight: 'anlık bağlanın.',
+    heroSubtitle:
+      'Mevcut React projelerinize ikinci bir kullanıcı tablosu kurmadan RBAC uyumlu entegre olabilen, ya da kendi sunucunuzda bağımsız çalışan modern sesli/görüntülü iletişim platformu.',
+    heroPrimaryCta: 'Çalışma Modlarını İncele',
+    heroSecondaryCta: 'Ekran Tasarımlarını Gör',
+    featuresHeading: {
+      badge: 'MVP Fonksiyonel Kapsam · FR-01 — FR-11',
+      title: 'Üretim kalitesinde gerçek zamanlı',
+      highlight: 'iletişim yetenekleri',
+      subtitle:
+        'LiveKit SFU altyapısı, RBAC güvenliği ve truncgil-uxigl tasarım kitiyle ekipler için uçtan uca modern ses, görüntü ve işbirliği deneyimi.',
+    },
+    modesHeading: {
+      badge: 'Çift Çalışma Modu · FR-10',
+      title: 'İster gömülü SDK, ister',
+      highlight: 'bağımsız uygulama',
+      subtitle:
+        'Aynı çekirdek mimari; mevcut React portalınıza doğrudan gömülebilir veya kendi alan adınızda bağımsız bir iletişim platformu olarak çalışabilir.',
+    },
+    galleryHeading: {
+      badge: 'Arayüz Tasarımları · Nano Banana Mockups',
+      title: 'Her senaryo için',
+      highlight: 'tutarlı ürün deneyimi',
+      subtitle:
+        'Livacord marka kimliğiyle tasarlanan giriş, ekran paylaşımı sahnesi, 2×3 grid/moderasyon, gömülü portal ve RBAC 403 ekranlarını inceleyin.',
+    },
+    galleryFullscreen: 'Tam Ekran',
+    archHeading: {
+      badge: 'SOLID & Clean Architecture · Katman Ayrımı',
+      title: 'Dıştan içe bağımlılık yönüyle',
+      highlight: 'sürdürülebilir mimari',
+      subtitle:
+        'Presentation → Application → Domain ← Infrastructure katman ayrımı ve port/adapter soyutlaması sayesinde yüksek test edilebilirlik ve sıfır god-file.',
+    },
+    faqHeading: {
+      badge: 'Sıkça Sorulan Sorular · Teknik & Mimari',
+      title: 'Livacord hakkında',
+      highlight: 'merak edilenler',
+      subtitle:
+        'Self-hosted LiveKit SFU kurulumu, RBAC/JWT yetkilendirme, gömülü React entegrasyonu ve açık kaynak mimari hakkında doğrudan yanıtlar.',
+    },
+    copyLabel: 'Kopyala',
+    copiedLabel: 'Kopyalandı',
+    copyCommandLabel: 'Komutu Kopyala',
+    copyToastTitle: 'Panoya kopyalandı',
+    ctaBadge: 'Açık Kaynak & Self-Hosted · Truncgil Stajyer Portalı',
+    ctaTitleLead: 'Kendi sunucunuzda',
+    ctaTitleHighlight: 'Livacord',
+    ctaTitleTail: 'deneyimini başlatın.',
+    ctaSubtitle:
+      'Gereksinim kılavuzunu inceleyin, Docker Compose ile LiveKit SFU altyapısını dakikalar içinde ayağa kaldırın veya kendi React uygulamanıza gömün.',
+    ctaGithub: 'GitHub Deposuna Git',
+    ctaPrd: 'PRD Dokümanını Oku',
+    footerTagline: '· LiveKit WebRTC SFU Tabanlı İletişim Platformu',
+    footerPortal: 'Truncgil Stajyer Portalı',
+    footerRepo: 'GitHub Deposu',
+  },
   navLinks: [
     { label: 'Özellikler', href: '#features' },
     { label: 'Çalışma Modları', href: '#modes' },
     { label: 'Ekranlar', href: '#mockups' },
     { label: 'Mimari', href: '#architecture' },
+    { label: 'SSS', href: '#faq' },
   ],
   heroMetrics: [
-    { label: 'WebRTC SFU Gecikme', value: '< 20 ms', tone: 'cyan' },
-    { label: 'Native React SDK', value: '100%', tone: 'magenta' },
-    { label: 'RBAC & JWT Token', value: 'HTTP 403', tone: 'purple' },
-    { label: 'Tek Komut Kurulum', value: 'Docker', tone: 'emerald' },
+    { label: 'SFU Gecikme', value: '< 20 ms', tone: 'cyan' },
+    { label: 'Native React', value: '100% SDK', tone: 'magenta' },
+    { label: 'RBAC & JWT', value: 'HTTP 403', tone: 'purple' },
+    { label: 'Tek Komut', value: 'Docker', tone: 'emerald' },
   ],
   features: [
     {
@@ -73,6 +147,7 @@ const LANDING_CONTENT: LandingContent = {
   deploymentModes: [
     {
       id: 'embedded',
+      tabLabel: '⚡ Gömülü Mod (Embedded React)',
       badge: 'Gömülü Mod · Native React SDK',
       title: 'Mevcut React Projenize 5 Dakikada Gömün',
       subtitle:
@@ -86,24 +161,11 @@ const LANDING_CONTENT: LandingContent = {
       imageSrc: '/assets/mockup/04-embedded-host-mode.jpg',
       imageAlt: 'Livacord Gömülü Mod — Truncgil Stajyer Portalı Entegrasyonu',
       codeTitle: 'HostApp.tsx — Native React Entegrasyonu',
-      codeSnippet: `import { WorkspaceProvider, LiveKitWorkspace } from '@livacord/react';
-import { useHostAuth } from './auth/useHostAuth';
-
-export function TeamRoomsPage() {
-  const { user, getAccessToken } = useHostAuth();
-
-  return (
-    <WorkspaceProvider
-      livekitUrl={import.meta.env.VITE_LIVEKIT_URL}
-      authAdapter={{ user, getAccessToken }}
-    >
-      <LiveKitWorkspace theme="auto" />
-    </WorkspaceProvider>
-  );
-}`,
+      codeSnippet: EMBEDDED_SNIPPET,
     },
     {
       id: 'standalone',
+      tabLabel: '🚀 Bağımsız Mod (Standalone)',
       badge: 'Bağımsız Mod · Self-Hosted Discord Alternatifi',
       title: 'Kendi Alan Adınızda Tam Yetkili Ekip Alanı',
       subtitle:
@@ -117,12 +179,7 @@ export function TeamRoomsPage() {
       imageSrc: '/assets/mockup/02-workspace-screenshare-stage.jpg',
       imageAlt: 'Livacord Bağımsız Mod — Ekran Paylaşımı Sahnesi',
       codeTitle: 'docker-compose.yml — Self-Hosted Başlatma',
-      codeSnippet: `# LiveKit SFU + Redis + Backend API + Frontend
-docker compose up -d
-
-# Sinyalleşme: wss://rtc.livacord.local (TCP 443 -> 7880)
-# WebRTC Medya: UDP 7882 / 50000-60000 + Dahili TURN/TLS
-# LIVEKIT_API_SECRET yalnızca backend konteynerinde kalır`,
+      codeSnippet: STANDALONE_SNIPPET,
     },
   ],
   mockupSlides: [
@@ -183,7 +240,7 @@ docker compose up -d
       name: 'Presentation',
       direction: 'Dış Katman → Application',
       summary: 'İnce orchestrator sayfalar, modüler React bileşenleri ve custom hook katmanı.',
-      modules: ['LandingPage', 'HeroSection', 'DualModeSection', 'useTheme / useCopySnippet'],
+      modules: ['LandingPage', 'HeroSection', 'DualModeSection', 'useTheme / useLocale'],
       tone: 'cyan',
     },
     {
@@ -191,7 +248,7 @@ docker compose up -d
       name: 'Application',
       direction: 'Orkestrasyon → Domain',
       summary: 'Tek sorumluluklu UseCase sınıfları; yalnızca Domain port arayüzlerine bağımlıdır.',
-      modules: ['GetLandingContentUseCase', 'ToggleThemeUseCase', 'CopySnippetUseCase'],
+      modules: ['GetLandingContentUseCase', 'ToggleThemeUseCase', 'SwitchLocaleUseCase'],
       tone: 'blue',
     },
     {
@@ -199,7 +256,7 @@ docker compose up -d
       name: 'Domain',
       direction: 'Çekirdek (Sıfır Bağımlılık)',
       summary: 'Framework ve SDK bağımsız varlıklar (entities) ve tersine çevrilmiş port sözleşmeleri.',
-      modules: ['LandingContent', 'LandingContentRepository', 'ThemeStoragePort', 'ClipboardPort'],
+      modules: ['LandingContent', 'LandingContentRepository', 'ThemeStoragePort', 'LocaleStoragePort'],
       tone: 'purple',
     },
     {
@@ -207,25 +264,36 @@ docker compose up -d
       name: 'Infrastructure',
       direction: 'Adaptörler → Domain',
       summary: 'Somut veri depoları, tarayıcı API adaptörleri ve bağımlılık enjeksiyon konteyneri.',
-      modules: ['StaticLandingContentRepository', 'BrowserThemeStorage', 'NavigatorClipboardAdapter'],
+      modules: ['LocalizedLandingContentRepository', 'BrowserThemeStorage', 'BrowserLocaleStorage'],
       tone: 'magenta',
     },
   ],
-  techStack: [
-    { name: 'LiveKit SFU', category: 'WebRTC' },
-    { name: 'React 19', category: 'UI' },
-    { name: 'TypeScript', category: 'Strict' },
-    { name: 'truncgil-uxigl', category: 'Design Kit' },
-    { name: 'Node.js / Go', category: 'Backend' },
-    { name: 'PostgreSQL', category: 'Database' },
-    { name: 'Redis', category: 'Presence' },
-    { name: 'Docker Compose', category: 'Self-Hosted' },
+  techStack: SHARED_TECH_STACK,
+  faqItems: [
+    {
+      id: 'what-is-livacord',
+      question: 'Livacord nedir ve Discord veya Slack’ten farkı nedir?',
+      answer:
+        'Livacord, açık kaynaklı LiveKit WebRTC SFU altyapısı üzerine kurulu, kendi sunucunuzda (Docker Compose) barındırılabilen Discord alternatifi bir iletişim platformudur. Harici SaaS araçlarından farklı olarak mevcut React uygulamanıza ikinci bir kullanıcı tablosu olmadan doğrudan gömülebilir ve tam veri egemenliği sağlar.',
+    },
+    {
+      id: 'how-rbac-works',
+      question: 'Mevcut kullanıcı ve RBAC rol sistemimizle nasıl entegre olur?',
+      answer:
+        'Livacord kendi içinde ayrı bir kullanıcı tablosu zorunlu kılmaz. Backend API’niz mevcut oturumu doğrular, kullanıcının rolüne göre gizli/public oda yetkisini kontrol eder ve yalnızca yetkiliyse kısa ömürlü LiveKit JWT Access Token (VideoGrant) üretir. Yetkisiz gizli oda talepleri HTTP 403 Forbidden ile reddedilir.',
+    },
+    {
+      id: 'self-hosted-requirements',
+      question: 'Self-hosted kurulum için hangi altyapı ve portlar gerekir?',
+      answer:
+        'Tek bir sunucuda Docker Compose ile livekit-server, Redis, Backend ve Frontend ayağa kalkar. Sinyalleşme için HTTPS/wss:// (443 → 7880), yedek ICE için TCP 7881 ve düşük gecikmeli WebRTC medya akışı için UDP 7882 veya 50000–60000 portları kullanılır.',
+    },
+    {
+      id: 'dual-mode',
+      question: 'Hem bağımsız uygulama hem gömülü React bileşeni olarak çalışabilir mi?',
+      answer:
+        'Evet. Aynı çekirdek mimari hem Standalone modda kendi URL ve SSO giriş ekranıyla, hem de Embedded modda <WorkspaceProvider> ve <LiveKitWorkspace> bileşenleriyle mevcut React uygulamalarının içine doğrudan entegre edilerek çalışır.',
+    },
   ],
-  quickStartCommand: 'git clone https://github.com/umitunc/livacord && cd livacord && docker compose up -d',
+  quickStartCommand: QUICK_START_COMMAND,
 };
-
-export class StaticLandingContentRepository implements LandingContentRepository {
-  getContent(): LandingContent {
-    return LANDING_CONTENT;
-  }
-}

@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Maximize2 } from 'lucide-react';
-import type { MockupSlide } from '@domain/entities/LandingContent';
+import type { MockupSlide, UiCopy } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
 import { LightboxModal } from '@presentation/components/common/LightboxModal';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface MockupGallerySectionProps {
+  ui: UiCopy;
   slides: readonly MockupSlide[];
 }
 
-export function MockupGallerySection({ slides }: MockupGallerySectionProps) {
+export function MockupGallerySection({ ui, slides }: MockupGallerySectionProps) {
   const [selectedId, setSelectedId] = useState<string>(slides[0]?.id ?? '');
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -20,14 +21,14 @@ export function MockupGallerySection({ slides }: MockupGallerySectionProps) {
     <section id="mockups" className="section">
       <div className="container">
         <SectionHeader
-          badge="Arayüz Tasarımları · Nano Banana Mockups"
+          badge={ui.galleryHeading.badge}
           tone="magenta"
-          title="Her senaryo için"
-          highlight="tutarlı ürün deneyimi"
-          subtitle="Livacord marka kimliğiyle tasarlanan giriş, ekran paylaşımı sahnesi, 2×3 grid/moderasyon, gömülü portal ve RBAC 403 ekranlarını inceleyin."
+          title={ui.galleryHeading.title}
+          highlight={ui.galleryHeading.highlight}
+          subtitle={ui.galleryHeading.subtitle}
         />
 
-        <div className="gallery-tabs" role="tablist" aria-label="Mockup Ekranları">
+        <div className="gallery-tabs" role="tablist" aria-label={ui.galleryHeading.title}>
           {slides.map((slide) => (
             <button
               key={slide.id}
@@ -62,7 +63,7 @@ export function MockupGallerySection({ slides }: MockupGallerySectionProps) {
               onClick={() => setLightboxOpen(true)}
             >
               <Maximize2 size={14} />
-              Tam Ekran
+              {ui.galleryFullscreen}
             </button>
           </div>
 
@@ -75,7 +76,12 @@ export function MockupGallerySection({ slides }: MockupGallerySectionProps) {
               if (event.key === 'Enter' || event.key === ' ') setLightboxOpen(true);
             }}
           >
-            <img src={activeSlide.imageSrc} alt={activeSlide.title} />
+            <img
+              src={activeSlide.imageSrc}
+              alt={activeSlide.title}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import type { LandingContent } from '@domain/entities/LandingContent';
+import type { LandingContent, LocaleCode } from '@domain/entities/LandingContent';
 
 export interface LandingContentRepository {
-  getContent(): LandingContent;
+  getContent(locale: LocaleCode): LandingContent;
 }

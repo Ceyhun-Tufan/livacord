@@ -1,9 +1,10 @@
 import { Layers, Monitor, PhoneCall, Radio, ShieldCheck, Users } from 'lucide-react';
-import type { FeatureIconKey, FeatureItem } from '@domain/entities/LandingContent';
+import type { FeatureIconKey, FeatureItem, SectionHeading } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface FeaturesSectionProps {
+  heading: SectionHeading;
   features: readonly FeatureItem[];
 }
 
@@ -16,16 +17,16 @@ const ICON_MAP: Record<FeatureIconKey, typeof Radio> = {
   phoneCall: PhoneCall,
 };
 
-export function FeaturesSection({ features }: FeaturesSectionProps) {
+export function FeaturesSection({ heading, features }: FeaturesSectionProps) {
   return (
     <section id="features" className="section">
       <div className="container">
         <SectionHeader
-          badge="MVP Fonksiyonel Kapsam · FR-01 — FR-11"
+          badge={heading.badge}
           tone="cyan"
-          title="Üretim kalitesinde gerçek zamanlı"
-          highlight="iletişim yetenekleri"
-          subtitle="LiveKit SFU altyapısı, RBAC güvenliği ve truncgil-uxigl tasarım kitiyle ekipler için uçtan uca modern ses, görüntü ve işbirliği deneyimi."
+          title={heading.title}
+          highlight={heading.highlight}
+          subtitle={heading.subtitle}
         />
 
         <div className="features-grid">

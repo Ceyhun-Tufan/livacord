@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, Copy } from 'lucide-react';
-import type { DeploymentModeSpec } from '@domain/entities/LandingContent';
+import type { DeploymentModeSpec, UiCopy } from '@domain/entities/LandingContent';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
 
 interface DualModeSectionProps {
+  ui: UiCopy;
   modes: readonly DeploymentModeSpec[];
   copiedKey: string | null;
   onCopy: (key: string, text: string) => void;
 }
 
-export function DualModeSection({ modes, copiedKey, onCopy }: DualModeSectionProps) {
+export function DualModeSection({ ui, modes, copiedKey, onCopy }: DualModeSectionProps) {
   const [activeId, setActiveId] = useState<DeploymentModeSpec['id']>(modes[0]?.id ?? 'embedded');
   const activeMode = modes.find((mode) => mode.id === activeId) ?? modes[0];
 
@@ -22,14 +23,14 @@ export function DualModeSection({ modes, copiedKey, onCopy }: DualModeSectionPro
     <section id="modes" className="section">
       <div className="container">
         <SectionHeader
-          badge="Çift Çalışma Modu · FR-10"
+          badge={ui.modesHeading.badge}
           tone="purple"
-          title="İster gömülü SDK, ister"
-          highlight="bağımsız uygulama"
-          subtitle="Aynı çekirdek mimari; mevcut React portalınıza doğrudan gömülebilir veya kendi alan adınızda bağımsız bir iletişim platformu olarak çalışabilir."
+          title={ui.modesHeading.title}
+          highlight={ui.modesHeading.highlight}
+          subtitle={ui.modesHeading.subtitle}
         />
 
-        <div className="mode-tabs" role="tablist" aria-label="Çalışma Modları">
+        <div className="mode-tabs" role="tablist" aria-label={ui.modesHeading.title}>
           {modes.map((mode) => (
             <button
               key={mode.id}
@@ -39,7 +40,7 @@ export function DualModeSection({ modes, copiedKey, onCopy }: DualModeSectionPro
               className={`mode-tab-btn ${mode.id === activeMode.id ? 'active' : ''}`}
               onClick={() => setActiveId(mode.id)}
             >
-              {mode.id === 'embedded' ? '⚡ Gömülü Mod (Embedded React)' : '🚀 Bağımsız Mod (Standalone)'}
+              {mode.tabLabel}
             </button>
           ))}
         </div>
@@ -75,7 +76,7 @@ export function DualModeSection({ modes, copiedKey, onCopy }: DualModeSectionPro
                   onClick={() => onCopy(activeMode.id, activeMode.codeSnippet)}
                 >
                   {isCopied ? <Check size={14} /> : <Copy size={14} />}
-                  {isCopied ? 'Kopyalandı' : 'Kopyala'}
+                  {isCopied ? ui.copiedLabel : ui.copyLabel}
                 </button>
               </div>
               <pre>
@@ -85,7 +86,12 @@ export function DualModeSection({ modes, copiedKey, onCopy }: DualModeSectionPro
           </div>
 
           <div className="hero-mockup-frame">
-            <img src={activeMode.imageSrc} alt={activeMode.imageAlt} />
+            <img
+              src={activeMode.imageSrc}
+              alt={activeMode.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
       </div>
