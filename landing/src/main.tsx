@@ -17,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
       defaultPalette={LIVACORD_PALETTE_ID}
       extraPalettes={[LIVACORD_PALETTE]}
       initialPreferences={{
+        radiusScale: 'pill',
         webglEnabled: true,
         webglPreset: 'aurora-borealis',
         webglSpeed: 1.0,

@@ -116,8 +116,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
-  border-radius: var(--lc-radius-sm);
+  padding: 12px 24px;
+  border-radius: var(--lc-radius-pill);
   border: 1px solid transparent;
   font-size: 14px;
   font-weight: 700;
@@ -145,7 +145,8 @@ button {
 .lc-btn--ghost {
   background: transparent;
   color: var(--lc-text-secondary);
-  padding: 8px 12px;
+  padding: 9px 12px;
+  border-radius: var(--lc-radius-pill);
 }
 .lc-btn--ghost:hover {
   color: var(--lc-text-primary);

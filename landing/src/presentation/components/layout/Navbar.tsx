@@ -19,12 +19,14 @@ export function Navbar({
   onSwitchLocale,
 }: NavbarProps) {
   const nextLocale: LocaleCode = locale === 'tr' ? 'en' : 'tr';
+  const headerLogoSrc =
+    theme === 'dark' ? '/assets/logo/livacord-dark.svg' : '/assets/logo/livacord-light.svg';
 
   return (
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="navbar-logo" aria-label="Livacord">
-          <img src="/assets/logo/livacord-colored.png" alt="Livacord" width={148} height={30} />
+          <img src={headerLogoSrc} alt="Livacord" width={148} height={26} />
         </a>
 
         <nav className="navbar-links" aria-label="Primary Navigation">

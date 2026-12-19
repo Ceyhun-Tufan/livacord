@@ -21,7 +21,7 @@
 .feature-icon-box {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--lc-radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -123,8 +123,8 @@
   flex-wrap: wrap;
 }
 .gallery-tab {
-  padding: 9px 16px;
-  border-radius: var(--lc-radius-sm);
+  padding: 9px 18px;
+  border-radius: var(--lc-radius-pill);
   border: 1px solid var(--lc-border-subtle);
   background: var(--lc-bg-surface);
   color: var(--lc-text-secondary);
@@ -186,8 +186,8 @@
 .arch-chip {
   font-family: var(--lc-font-mono);
   font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: var(--lc-radius-pill);
   background: var(--lc-bg-elevated);
   border: 1px solid var(--lc-border-subtle);
   color: var(--lc-text-secondary);
@@ -204,8 +204,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 18px;
-  border-radius: var(--lc-radius-md);
+  padding: 12px 14px 12px 22px;
+  border-radius: var(--lc-radius-pill);
   background: var(--lc-bg-code);
   border: 1px solid var(--lc-border-accent);
   color: #e2e8f0;
