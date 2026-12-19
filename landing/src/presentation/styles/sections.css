@@ -91,6 +91,7 @@
   background: var(--lc-bg-code);
   border: 1px solid var(--lc-code-border);
   overflow: hidden;
+  max-width: 100%;
 }
 .code-box-header {
   padding: 10px 14px;
@@ -98,19 +99,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 12px;
   font-family: var(--lc-font-mono);
   color: var(--lc-code-muted);
 }
 .code-box pre {
   margin: 0;
-  padding: 16px;
+  padding: 14px 16px;
   overflow-x: auto;
+  max-width: 100%;
   font-family: var(--lc-font-mono);
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--lc-code-text);
+  scrollbar-width: thin;
 }
+.syn-kw { color: var(--syn-kw); font-weight: 600; }
+.syn-str { color: var(--syn-str); }
+.syn-tag { color: var(--syn-tag); font-weight: 600; }
+.syn-fn { color: var(--syn-fn); }
+.syn-cm { color: var(--syn-cm); font-style: italic; }
 
 /* Mockup Gallery */
 .gallery-tabs {

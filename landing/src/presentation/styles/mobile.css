@@ -147,8 +147,12 @@
   /* Dual Mode & Gallery mobile polish */
   .mode-panel {
     grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 22px;
+    padding: 18px;
+    gap: 20px;
+  }
+  .code-box pre {
+    font-size: 11.5px;
+    padding: 12px 14px;
   }
   .gallery-tabs {
     flex-wrap: nowrap;

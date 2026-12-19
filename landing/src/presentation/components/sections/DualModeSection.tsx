@@ -5,6 +5,7 @@ import type { DeploymentModeSpec, ThemeMode, UiCopy } from '@domain/entities/Lan
 import { resolveThemedMockup } from '@domain/utils/resolveThemedMockup';
 import { Badge } from '@presentation/components/common/Badge';
 import { SectionHeader } from '@presentation/components/common/SectionHeader';
+import { highlightCode } from '@presentation/utils/highlightCode';
 
 interface DualModeSectionProps {
   ui: UiCopy;
@@ -84,7 +85,7 @@ export function DualModeSection({ ui, theme, modes, copiedKey, onCopy }: DualMod
                 </Button>
               </div>
               <pre>
-                <code>{activeMode.codeSnippet}</code>
+                <code>{highlightCode(activeMode.codeSnippet)}</code>
               </pre>
             </div>
           </div>
