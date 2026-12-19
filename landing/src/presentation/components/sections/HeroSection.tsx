@@ -49,7 +49,7 @@ export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
 
           <div className="hero-metrics">
             {metrics.map((metric) => (
-              <div key={metric.label} className={`metric-box metric-box--${metric.tone}`}>
+              <div key={metric.label} className="metric-box">
                 <strong>{metric.value}</strong>
                 <span>{metric.label}</span>
               </div>

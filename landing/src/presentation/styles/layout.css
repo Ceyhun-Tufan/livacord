@@ -78,11 +78,10 @@
   align-items: stretch;
 }
 .metric-box {
-  padding: 14px 12px;
-  border-radius: var(--lc-radius-md);
+  padding: 14px 16px;
+  border-radius: var(--lc-radius-lg);
   background: var(--lc-bg-glass);
   border: 1px solid var(--lc-border-subtle);
-  border-top: 2px solid var(--lc-border-default);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -93,11 +92,8 @@
 }
 .metric-box:hover {
   transform: translateY(-2px);
+  border-color: var(--lc-border-default);
 }
-.metric-box--cyan { border-top-color: var(--lc-cyan); }
-.metric-box--magenta { border-top-color: var(--lc-magenta); }
-.metric-box--purple { border-top-color: var(--lc-purple); }
-.metric-box--emerald { border-top-color: var(--lc-emerald); }
 .metric-box strong {
   display: block;
   font-size: 15.5px;
