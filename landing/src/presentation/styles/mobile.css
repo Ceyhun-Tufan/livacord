@@ -5,8 +5,24 @@
    ========================================================================== */
 
 @media (max-width: 768px) {
+  html,
+  body,
+  main {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
   .container {
     padding: 0 16px;
+    max-width: 100%;
+  }
+
+  .hero-grid > *,
+  .mode-panel > *,
+  .cta-box > *,
+  .code-box {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .section {
@@ -53,12 +69,14 @@
     margin-bottom: 14px;
   }
   .hero-brand-logo img {
-    height: 36px;
+    height: 32px;
+    max-width: 70%;
+    object-fit: contain;
   }
   .hero-mascot-wrap {
-    width: 176px;
-    right: -4px;
-    bottom: -36px;
+    width: 152px;
+    right: -2px;
+    bottom: -28px;
   }
   .hero-title {
     font-size: 34px;
@@ -140,6 +158,11 @@
     align-items: stretch;
     border-radius: var(--lc-radius-lg);
     padding: 14px 16px;
+    max-width: 100%;
+  }
+  .quickstart-bar code {
+    word-break: break-all;
+    white-space: normal;
   }
 
   .cta-box {
