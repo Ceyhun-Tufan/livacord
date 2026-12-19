@@ -41,9 +41,14 @@ button {
   padding: 0 24px;
 }
 
+main {
+  padding-top: 70px;
+}
+
 .section {
   padding: 96px 0;
   position: relative;
+  scroll-margin-top: 84px;
 }
 
 .text-gradient {
