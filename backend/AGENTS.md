@@ -63,13 +63,13 @@ Tüm kod tabanında tek tip isimlendirme ve biçimlendirme uygulanır; bu kurall
 
 - **Dil:** Tüm kod tanımlayıcıları (dosya, sınıf, fonksiyon, değişken, tip, endpoint) yalnızca **İngilizce** yazılır (`odaGetir` veya `MerhabaFunc` gibi Türkçe/karışık isimlendirme yasaktır).
 - **Fonksiyonlar, Metotlar ve Değişkenler:** `camelCase` (örn. `issueRoomToken`, `activeParticipants`). Boolean değişkenler `is`/`has`/`can` öneki alır (`canPublish`, `isPrivate`).
-- **Sınıflar, Arayüzler, Tipler ve Enum'lar:** `PascalCase` (örn. `RoomAccessPolicy`, `IssueRoomTokenUseCase`, `RoomRepositoryPort`). Arayüzlerde `I` öneki kullanılmaz; port'lar `*Port`, DTO'lar `*Dto`, hatalar `*Error` soneki taşır.
+- **Sınıflar, Arayüzler, Tipler ve Enum'lar:** `PascalCase` (örn. `RoomAccessPolicy`, `IssueRoomTokenUseCase`, `RoomRepositoryPort`). Arayüzlerde `I` öneki kullanılmaz; port'lar `*Port`, DTO'lar `*Dto`, hatalar `*Error` soneki taşır. *(Not: Kök `AGENTS.md` ve `docs/REQUIREMENTS.md` içindeki `*Interface` örnekleri, Clean/Hexagonal Architecture tutarlılığı için bu dizinde `*Port` olarak adlandırılır.)*
 - **Sabitler (Constants):** Global sabitler `UPPER_SNAKE_CASE` (örn. `DEFAULT_TOKEN_TTL_SECONDS`).
 - **Dosya İsimleri:** Sınıf/arayüz/entity/port/use-case dosyaları `PascalCase.ts`, yardımcı fonksiyon/middleware/route/config dosyaları `camelCase.ts`, REST yolları `kebab-case` (örn. `/api/workspace/rooms/:slug/token`) olur.
 
 ## Temel Geliştirme Kuralları
 
 - **Maksimum 300 Satır:** Hiçbir `.ts` dosyası 300 satırı geçmemelidir.
-- **Güvenlik:** `LIVEKIT_API_KEY` ve `LIVEKIT_API_SECRET` yalnızca backend ortamında tutulur. Gizli odalara yetkisiz erişim istisnasız **HTTP `403 Forbidden`** ile reddedilir.
+- **Güvenlik:** `LIVEKIT_API_KEY` ve `LIVEKIT_API_SECRET` yalnızca backend ortamında tutulur; `infrastructure/config/env.ts` içinde `NODE_ENV=production` durumunda `devkey`/`secret` varsayılanları fail-fast reddedilmelidir. Gizli odalara yetkisiz erişim istisnasız **HTTP `403 Forbidden`** ile reddedilir.
 - **Dockerize Çalışma:** Backend konteyneri kök dizindeki `docker compose up` akışıyla sıfır manuel kurulum gerektirecek şekilde (otomatik migration ve güvenli varsayılan env değerleriyle) ayağa kalkabilmelidir.
 - **PR Bölüşümü:** Yeni özellikler `feature/<konu>` dallarında geliştirilir; her modül kendi use-case, port ve controller dosyalarında ayrıştırıldığı için ekip içi çakışmalar minimumda kalır.

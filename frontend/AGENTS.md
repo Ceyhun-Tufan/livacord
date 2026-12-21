@@ -26,6 +26,7 @@ frontend/
 │   ├── infrastructure/          # Dış dünya adaptörleri ve DI konteyneri
 │   │   ├── api/                 # Express backend istemci adaptörü (WorkspaceApiPort)
 │   │   ├── auth/                # StandaloneAuthAdapter ve HostAuthAdapter (Embedded köprüsü)
+│   │   ├── clipboard/           # NavigatorClipboardAdapter (ClipboardPort implementasyonu)
 │   │   ├── livekit/             # LiveKit istemci yardımcı ayarları (yalnızca VITE_LIVEKIT_URL)
 │   │   ├── storage/             # BrowserThemeStorage ve oturum depolama adaptörleri
 │   │   └── di/                  # container.ts (Composition Root)

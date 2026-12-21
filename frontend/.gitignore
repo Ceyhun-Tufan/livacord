@@ -2,10 +2,9 @@ node_modules
 dist
 coverage
 .env
-.env.local
-.env.*.local
-.DS_Store
 *.local
+.DS_Store
+*.log
 *.tsbuildinfo
 playwright-report
 test-results
