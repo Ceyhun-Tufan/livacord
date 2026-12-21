@@ -22,6 +22,7 @@ Her madde ayrı bir küçük PR'dır (hedef < 400 satır); branch adı ve öneri
 - [ ] `docs/implementation-plan` — Bu plan (`docs(backend): add implementation plan`)
 - [ ] `feature/backend-bootstrap` — `package.json`, `tsconfig.json` (`@domain/*`, `@application/*`, `@infrastructure/*`, `@presentation/*`), Express uygulaması, `ApiResponse` zarfı + hata middleware'i, `GET /api/health`
   - `chore(backend): scaffold express typescript app` · `feat(api): add ApiResponse envelope and error middleware`
+  - Express 5 ile `@types/express@^5`, `cors` ve `express-rate-limit` sürüm uyumluluğu bu adımda doğrulanır.
 - [ ] `feature/backend-config` — `infrastructure/config/env.ts` Zod doğrulaması; `NODE_ENV=production` iken `devkey`/`secret` varsayılanlarının fail-fast reddi
   - `feat(config): validate env with zod and reject dev secrets in production`
 - [ ] `feature/constitution-checks` — ESLint (`@typescript-eslint/naming-convention`), Prettier, dependency-cruiser katman kuralları, 300 satır sınırı, CI hızlı kapı
@@ -35,9 +36,9 @@ Her madde ayrı bir küçük PR'dır (hedef < 400 satır); branch adı ve öneri
   - `feat(db): add rooms and room_members schema` · `feat(db): add messages and bans schema` · `chore(db): add seed data`
 - [ ] `feature/room-access` — `domain/` varlıkları (`Room`, `RoomMember`, `RoomMessage`, `AuthenticatedUser`), `RoomAccessPolicy`, `GET /api/workspace/rooms`
   - `feat(rbac): add RoomAccessPolicy` · `feat(rooms): list accessible rooms` · `test(rbac): add private room 403 cases`
-- [ ] `feature/token-service` — `RoomGrantCalculator` (`VideoGrantSpec` rol matrisi), `LiveKitSdkGateway` ve `POST /api/workspace/rooms/:slug/token` (yetkisiz gizli oda = `403`, TTL `LIVEKIT_TOKEN_TTL_SECONDS`)
+- [ ] `feature/token-service` — `RoomGrantCalculator` (`VideoGrantSpec` rol matrisi), `LiveKitTokenGenerator` ve `POST /api/workspace/rooms/:slug/token` (yetkisiz gizli oda = `403`, TTL `LIVEKIT_TOKEN_TTL_SECONDS`)
   - `feat(token): add RoomGrantCalculator role matrix` · `feat(token): issue livekit access token` · `test(token): add VideoGrant role matrix unit tests`
-- [ ] `feature/auth-resolver` — `AuthResolverPort` + `StandaloneAuthAdapter` (token ucu kimlik gerektirdiği için erken gelir; Host JWT adaptörü Faz 4'te)
+- [ ] `feature/auth-resolver` — `AuthResolverPort` + `StandaloneAuthAdapter` (HttpOnly oturum cookie'si, `POST /api/auth/login`, `GET /api/auth/me`, argon2id) (token ucu kimlik gerektirdiği için erken gelir; Host JWT adaptörü Faz 4'te)
   - `feat(auth): add AuthResolverPort` · `feat(auth): add standalone auth adapter`
 - **Bitti sayılır:** Geçerli JWT dönüyor; gizli odada yetkisiz kullanıcıya token üretilmiyor ve `403` dönüyor; domain testleri ≥ %80.
 
@@ -126,7 +127,10 @@ backend/
 │   │   ├── config/              env.ts (Zod), limits.ts
 │   │   ├── database/migrations/ rooms, room_members, room_messages, room_bans, users
 │   │   ├── repositories/        RoomRepository, MessageRepository (port implementasyonları)
-│   │   ├── livekit/             LiveKitSdkGateway (AccessToken + RoomServiceClient + WebhookReceiver)
+│   │   ├── livekit/             LiveKitTokenGenerator      (TokenGeneratorPort — AccessToken)
+│   │   │                        LiveKitRoomService         (ParticipantListerPort, ParticipantModeratorPort,
+│   │   │                                                    RealtimePublisherPort — RoomServiceClient)
+│   │   │                        LiveKitWebhookVerifier     (WebhookReceiver imza doğrulaması)
 │   │   ├── cache/               RedisPresenceCache
 │   │   ├── auth/                StandaloneAuthAdapter, JwtHostAuthAdapter
 │   │   └── di/                  container.ts (Composition Root)
@@ -143,7 +147,7 @@ backend/
 **SOLID'in somut karşılıkları:**
 - **SRP:** Token üretimi (`IssueRoomToken`), erişim kararı (`RoomAccessPolicy`) ve presence (`RedisPresenceCache`) ayrı sınıflar.
 - **OCP / LSP:** Yeni kimlik sağlayıcısı = yeni `AuthResolverPort` implementasyonu; çekirdek değişmez.
-- **ISP:** Token üreticisi yalnızca `TokenGeneratorPort`'a, önizleme yalnızca `ParticipantListerPort`'a bağımlı; tek bir `LiveKitManager` arayüzü yazılmaz.
+- **ISP:** Token üreticisi yalnızca `TokenGeneratorPort`'a, önizleme yalnızca `ParticipantListerPort`'a bağımlı; tek bir `LiveKitManager` arayüzü yazılmaz. Altyapı tarafında da tek bir dev gateway yerine her biri tek sorumlu ve 300 satırın çok altında kalan üç küçük adaptör (`LiveKitTokenGenerator`, `LiveKitRoomService`, `LiveKitWebhookVerifier`) bulunur.
 - **DIP:** `domain/` ve `application/` asla `livekit-server-sdk`, Prisma, Express veya Redis import etmez (dependency-cruiser ile CI'da denetlenir).
 
 ## 6. Veri Modeli
@@ -156,12 +160,13 @@ backend/
 | `room_bans` | `id`, `room_id`, `external_user_id`, `banned_by`, `created_at` | **Öneri:** çıkarılan kullanıcının hemen yeni token almasını engeller |
 | `users` | `id`, `email`, `display_name`, `password_hash`, `roles`, `created_at` | **Yalnızca Standalone mod.** Embedded modda kullanılmaz |
 
+- **Kullanıcı referans kolonları (`external_user_id`, `created_by`, `sender_id`, `banned_by`) `users` tablosuna foreign key ile bağlanmaz;** her iki modda da düz string kimlik tutar. Embedded modda `users` tablosu boş kalacağı için FK tanımlanırsa Embedded mod çalışmaz.
 - Tüm kompozit indeksler `room_id` ile başlar; listeler sayfalanır (cursor), N+1 sorgu yok.
 - 1-1 oda slug'ı deterministiktir: iki kullanıcı kimliği sıralanıp hash'lenir (`p2p_<hash>`). Aynı iki kişi her seferinde aynı gizli odaya düşer.
 
 ## 7. API Uçları
 
-Önek `/api`; kimlik `Authorization: Bearer <token>` ile çözülür. **Tek yetkili sözleşme [API_REFERENCE.md](./API_REFERENCE.md)'dir**; aşağıdaki tablo plan özetidir, "öneri" işaretli uçlar onaylanırsa aynı PR içinde `API_REFERENCE.md`'ye eklenir. Tüm yanıtlar aynı zarfla döner: `{ success, data, message, errors }`. Arayüz Türkçe/İngilizce olduğu için her hata ayrıca sabit bir `code` anahtarı taşır (ör. `ROOM_FORBIDDEN`, `ROOM_LOCKED`); frontend metni bu anahtardan çevirir.
+Önek `/api`. Kimlik moda göre çözülür: **Standalone** modda `HttpOnly; Secure; SameSite=Lax` oturum cookie'si, **Embedded** modda host uygulamanın verdiği `Authorization: Bearer <token>`. İki token birbirinden ayrıdır: oturum token'ı kullanıcının girişini temsil eder, LiveKit token'ı ise yalnızca tek bir odaya bağlanmak için kısa ömürlüdür. **Tek yetkili sözleşme [API_REFERENCE.md](./API_REFERENCE.md)'dir**; aşağıdaki tablo plan özetidir, "öneri" işaretli uçlar onaylanırsa aynı PR içinde `API_REFERENCE.md`'ye eklenir. Tüm yanıtlar aynı zarfla döner: `{ success, data, message, errors }`. Arayüz Türkçe/İngilizce olduğu için her hata ayrıca sabit bir `code` anahtarı taşır (ör. `ROOM_FORBIDDEN`, `ROOM_LOCKED`); frontend metni bu anahtardan çevirir.
 
 | Metot | Uç | Açıklama | Başarı / Hata |
 | :--- | :--- | :--- | :--- |
@@ -173,9 +178,10 @@ backend/
 | `GET` | `/workspace/rooms/:slug/messages` | Mesaj geçmişi (cursor) | 200 / 403 |
 | `POST` | `/workspace/rooms/:slug/messages` | Mesaj gönderme | 201 / 403 / 422 / 429 |
 | `PATCH` | `/workspace/rooms/:slug/messages/:id/pin` | Sabitleme (öneri; alternatif: `POST` gövdesinde `is_pinned`) | 200 / 403 |
-| `POST` | `/workspace/rooms/:slug/moderate` | `mute` / `remove` / `lock` (`ban` öneri) | 202 / 403 / 404 |
+| `POST` | `/workspace/rooms/:slug/moderate` | `mute` / `remove` / `lock` (`ban` öneri); LiveKit çağrıları senkron olduğu için `200` | 200 / 403 / 404 |
 | `POST` | `/livekit/webhook` | LiveKit olayları, imza doğrulamalı (öneri) | 200 / 401 |
-| `POST` | `/auth/login`, `/auth/logout` | Yalnızca Standalone (öneri) | 200 / 401 / 429 |
+| `POST` | `/auth/login`, `/auth/logout` | Yalnızca Standalone; oturum cookie'sini yazar/siler (öneri) | 200 / 401 / 429 |
+| `GET` | `/auth/me` | Yalnızca Standalone; sayfa yenilendiğinde (F5) oturumu cookie'den geri yükler (öneri) | 200 / 401 |
 | `GET` | `/health` | Servis, PostgreSQL, Redis ve LiveKit durumu (Docker `healthcheck`) | 200 |
 
 ## 8. Kritik Akışlar
@@ -201,6 +207,8 @@ backend/
 - IDOR: her mesaj/moderasyon/token isteği oda üyeliği ve rol ile yeniden doğrulanır; slug bilmek yetki sayılmaz.
 - XSS: mesaj içeriği düz metin olarak saklanır, HTML render edilmez; uzunluk sınırı config'te.
 - SQLi: yalnızca Prisma parametreli sorgular.
+- Parolalar (`users.password_hash`, yalnızca Standalone) **argon2id** ile hash'lenir; düz parola asla saklanmaz ve loglanmaz.
+- Oturum cookie'si `HttpOnly` olduğu için JavaScript ile okunamaz (XSS'e karşı); `SameSite=Lax` ve `CORS_ORIGIN` izin listesi CSRF riskini azaltır.
 - Rate limit: login, token ve mesaj uçlarında (`429`).
 - Webhook uç noktası yalnızca geçerli LiveKit imzasıyla kabul edilir.
 - Sihirli sayı yok: token TTL `.env`'de (`LIVEKIT_TOKEN_TTL_SECONDS`); mesaj uzunluğu ve rate limit değerleri `infrastructure/config/limits.ts`'te.
