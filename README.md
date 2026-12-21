@@ -155,6 +155,8 @@ npm run build    # TypeScript check + optimized Vite production bundle
 livacord/
 ├── AGENTS.md                 # Engineering & commit constitution (SOLID, Clean Arch, <=300 lines)
 ├── README.md                 # Project documentation (EN + TR)
+├── backend/                  # Node.js + Express + TS Clean Architecture API (RBAC, LiveKit JWT, presence)
+├── frontend/                 # React 19 + TS + truncgil-uxigl workspace & Embedded SDK
 ├── docs/
 │   ├── REQUIREMENTS.md       # Full Product Requirements Document (PRD)
 │   ├── logo/                 # Brand logos, emblem, SVGs, and 3D mascot
