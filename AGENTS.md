@@ -93,3 +93,15 @@ Bu kurallar [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) gereksinim kılavuzunda
    - Gizli (`private`) odalara yetkisiz erişim veya token talebi istisnasız **HTTP `403 Forbidden`** ile reddedilir.
 4. **Temiz Bağlantı Yaşam Döngüsü:** Oda değiştirme ve çıkış işlemlerinde `onDisconnected` tetiklenir, medya track'leri serbest bırakılır ve `activeToken` / `activeRoomId` state'leri tamamen sıfırlanır.
 5. **Test & Doğrulama:** Çekirdek `domain/` ve `application/` servislerinde **≥ %80 birim test** kapsaması hedeflenir; her değişiklikten sonra tip kontrolü (`tsc`) ve build doğrulaması yapılır.
+
+---
+
+## 6. Code Review İletişim ve Yönetici Üslubu (Zorunlu)
+
+Bu depodaki tüm PR code review yorumları (insan veya yapay zeka ajanı fark etmeksizin) **destekleyici, motive edici, içten ve yapıcı bir yönetici/mentor üslubuyla** yazılır:
+
+1. **İsimle Hitap Et:** PR sahibine mutlaka **kendi adıyla** (GitHub profil/gerçek adı, örn. *"Eline sağlık Utku"*, *"Harikasın Ceyhun"*) hitap ederek başla.
+2. **Emeği Takdir Et ve Motive Et:** Teknik değerlendirmeye geçmeden önce ve kapanışta içten bir şekilde teşekkür et (*"Eline sağlık"*, *"Harikasın"*, *"Çok temiz düşünmüşsün"* vb.) ve özellikle iyi yapılan noktaları öne çıkar.
+3. **Yapıcı ve Geliştirici Dil:** Eksik veya iyileştirme gereken noktaları asla yargılayıcı/robotik bir dille değil; yol gösterici, ekip ruhunu güçlendiren ve birlikte daha iyisini hedefleyen bir mentor tonuyla aktar.
+4. **Netlikten Ödün Verme:** Samimi ve sıcak üslup, teknik titizliği azaltmaz; `🔴 [blocking]`, `🟡 [important]`, `🟢 [nit]`, `💡 [suggestion]`, `🎉 [praise]` etiketleri ve somut çözüm önerileri aynı netlikle korunur.
+
