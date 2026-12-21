@@ -48,10 +48,10 @@ Her madde ayrı bir küçük PR'dır (hedef < 400 satır); branch adı ve öneri
 - **Bitti sayılır:** Paylaşım ana sahnede; mesajlar anlık; moderasyon ve 403 akışı mockup'larla uyumlu.
 
 ### Faz 3 — Çift Mod (Standalone & Embedded), Docker & E2E (Sprint 4)
-- [ ] `feature/standalone-login` — `StandaloneAuthAdapter` ve login ekranı (mockup 01)
+- [ ] `feature/standalone-login` — `StandaloneAuthAdapter`, login ekranı ve F5 sonrası `GET /api/auth/me` ile oturum geri yükleme (mockup 01)
   - `feat(auth): add standalone login page`
 - [ ] `feature/embedded-sdk` — `src/sdk/` dışa aktarımı (`<WorkspaceProvider>`, `<LiveKitWorkspace>`) ve örnek host uygulaması (mockup 04)
-  - `feat(sdk): export WorkspaceProvider and LiveKitWorkspace` · `feat(examples): add embedded host app`
+  - `feat(sdk): export WorkspaceProvider and LiveKitWorkspace` · `feat(examples): add embedded host app` · `docs: sync embedded usage example in readme`
 - [ ] `chore/frontend-docker` — Multi-stage `frontend/Dockerfile` (Vite build + Nginx SPA `try_files`) ve `dist/` içinde sıfır secret doğrulaması
   - `chore(docker): add frontend nginx multi-stage image` · `ci: scan dist for livekit secrets`
 - [ ] `test/e2e-browser` — Playwright çoklu kullanıcı senaryoları (TC-E2E-001…007)
@@ -148,19 +148,27 @@ frontend/
 **Embedded mod (FR-10):** Host uygulama kendi oturumunu `AuthAdapter` ile verir:
 
 ```tsx
-<WorkspaceProvider authAdapter={hostAuthAdapter} theme="dark" locale="tr">
-  <LiveKitWorkspace />
+<WorkspaceProvider
+  livekitUrl={hostConfig.livekitUrl}
+  apiBaseUrl={hostConfig.apiBaseUrl}
+  authAdapter={hostAuthAdapter}
+  locale="tr"
+>
+  <LiveKitWorkspace theme="auto" />
 </WorkspaceProvider>
 ```
 
-Login ekranı, ikinci kullanıcı tablosu ve `iframe` yoktur. Demo için `frontend/examples/host-app` altında küçük bir örnek host uygulaması bulunur (iskelete ekleme önerisi).
+Gömülü paket host uygulamanın `.env` dosyasına güvenemeyeceği için `livekitUrl` ve `apiBaseUrl` adreslerini host'tan prop olarak alır; `VITE_*` değişkenleri yalnızca Standalone modda kullanılır. Örnek kök `README.md` ile senkron tutulur. Login ekranı, ikinci kullanıcı tablosu ve `iframe` yoktur. Demo için `frontend/examples/host-app` altında küçük bir örnek host uygulaması bulunur (iskelete ekleme önerisi).
 
 ## 7. Güvenlik
 
 - `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` frontend'e hiç girmez; CI `dist/` içinde bu adları ve değer kalıplarını tarar.
 - Mesajlar düz metin olarak render edilir; `dangerouslySetInnerHTML` yasaktır (lint kuralı).
 - Gizli oda slug'ı bilinse bile arayüz backend'in `403` kararına uyar; yetki kontrolü istemcide yapılmaz.
-- Token yalnızca bellekte tutulur, `localStorage`'a yazılmaz.
+- İki token birbirinden ayrı tutulur:
+  - **LiveKit token'ı** yalnızca bellekte tutulur; odaya her girişte yeniden alınır, `localStorage`'a yazılmaz.
+  - **Standalone oturumu** backend'in yazdığı `HttpOnly; SameSite=Lax` cookie'de durur; JavaScript ona erişemez. Sayfa yenilendiğinde (F5) `GET /api/auth/me` ile oturum geri yüklenir, kullanıcı login ekranına düşmez.
+  - **Embedded modda** oturum host uygulamaya aittir; `AuthAdapterPort.getAccessToken()` ile istenir.
 
 ## 8. Test Stratejisi ve CI (Test Piramidi)
 
