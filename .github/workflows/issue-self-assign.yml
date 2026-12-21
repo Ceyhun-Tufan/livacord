@@ -1,0 +1,110 @@
+name: Issue Self-Assign
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  handle-command:
+    if: |
+      !github.event.issue.pull_request &&
+      github.event.sender.type != 'Bot' &&
+      (
+        startsWith(github.event.comment.body, '/assign') ||
+        startsWith(github.event.comment.body, '/claim') ||
+        startsWith(github.event.comment.body, '/unassign')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Process /assign or /unassign command
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const MAX_ACTIVE_ISSUES = 2;
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const commenter = context.payload.comment.user.login;
+            const firstToken = context.payload.comment.body.trim().split(/\s+/)[0].toLowerCase();
+
+            const reply = (body) =>
+              github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issue.number,
+                body,
+              });
+
+            const currentAssignees = (issue.assignees || []).map((a) => a.login);
+
+            if (firstToken === '/assign' || firstToken === '/claim') {
+              if (issue.state !== 'open') {
+                await reply(`@${commenter} This issue is already closed and cannot be assigned.`);
+                return;
+              }
+
+              if (currentAssignees.includes(commenter)) {
+                await reply(`@${commenter} You are already assigned to this issue.`);
+                return;
+              }
+
+              if (currentAssignees.length > 0) {
+                const list = currentAssignees.map((u) => `@${u}`).join(', ');
+                await reply(
+                  `@${commenter} This issue is currently assigned to ${list}. Please pick another open issue from the [Kanban Board](https://github.com/users/umitunc/projects/2).`
+                );
+                return;
+              }
+
+              const openAssigned = await github.rest.issues.listForRepo({
+                owner,
+                repo,
+                state: 'open',
+                assignee: commenter,
+                per_page: MAX_ACTIVE_ISSUES + 1,
+              });
+              const activeIssues = openAssigned.data.filter((item) => !item.pull_request);
+
+              if (activeIssues.length >= MAX_ACTIVE_ISSUES) {
+                const links = activeIssues.map((item) => `#${item.number}`).join(', ');
+                await reply(
+                  `@${commenter} You already have ${activeIssues.length} active issue(s) assigned (${links}). Please complete or \`/unassign\` one before claiming a new issue.`
+                );
+                return;
+              }
+
+              await github.rest.issues.addAssignees({
+                owner,
+                repo,
+                issue_number: issue.number,
+                assignees: [commenter],
+              });
+
+              await reply(
+                `Assigned to @${commenter}! Thanks for picking this up.\n\n` +
+                  `- Follow [CONTRIBUTING.md](https://github.com/${owner}/${repo}/blob/main/CONTRIBUTING.md) and [AGENTS.md](https://github.com/${owner}/${repo}/blob/main/AGENTS.md).\n` +
+                  `- Reference \`Closes #${issue.number}\` in your Pull Request description so the Kanban board moves it automatically.\n` +
+                  `- If you can no longer work on this issue, comment \`/unassign\` to release it.`
+              );
+              return;
+            }
+
+            if (firstToken === '/unassign') {
+              if (!currentAssignees.includes(commenter)) {
+                await reply(`@${commenter} You are not currently assigned to this issue.`);
+                return;
+              }
+
+              await github.rest.issues.removeAssignees({
+                owner,
+                repo,
+                issue_number: issue.number,
+                assignees: [commenter],
+              });
+
+              await reply(
+                `Unassigned @${commenter}. This issue is now available for others to claim with \`/assign\`.`
+              );
+            }
