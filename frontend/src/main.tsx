@@ -1,0 +1,18 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import 'truncgil-uxigl/styles';
+import '@presentation/styles/tokens.css';
+import '@presentation/styles/base.css';
+import '@presentation/styles/layout.css';
+import '@presentation/styles/workspace.css';
+import '@presentation/styles/mobile.css';
+import { WorkspaceProvider } from '@presentation/providers/WorkspaceProvider';
+import { App } from './App';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <WorkspaceProvider>
+      <App />
+    </WorkspaceProvider>
+  </StrictMode>,
+);

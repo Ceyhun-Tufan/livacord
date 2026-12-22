@@ -27,12 +27,15 @@ frontend/
 │   │   ├── api/                 # Express backend istemci adaptörü (WorkspaceApiPort)
 │   │   ├── auth/                # StandaloneAuthAdapter ve HostAuthAdapter (Embedded köprüsü)
 │   │   ├── clipboard/           # NavigatorClipboardAdapter (ClipboardPort implementasyonu)
+│   │   ├── i18n/                # Özellik bazlı TR/EN sözlükleri ve LocalizedTranslationRepository
 │   │   ├── livekit/             # LiveKit istemci yardımcı ayarları (yalnızca VITE_LIVEKIT_URL)
-│   │   ├── storage/             # BrowserThemeStorage ve oturum depolama adaptörleri
+│   │   ├── storage/             # BrowserThemeStorage ve BrowserLocaleStorage adaptörleri
+│   │   ├── theme/               # livacordPalette (truncgil-uxigl marka renk paleti)
 │   │   └── di/                  # container.ts (Composition Root)
 │   │
 │   ├── presentation/            # React UI, hook'lar ve modüler stiller (truncgil-uxigl)
-│   │   ├── providers/           # WorkspaceProvider (ThemeProvider, ToastProvider, DI context)
+│   │   ├── providers/           # WorkspaceProvider (ThemeProvider, ToastProvider, i18n/tema context)
+│   │   ├── hooks/               # Paylaşılan hook'lar (useTheme, useLocale, useTranslation)
 │   │   ├── pages/               # İnce sayfa orchestrator'ları (~40–150 satır: Login, Workspace, 403)
 │   │   ├── components/
 │   │   │   ├── common/          # truncgil-uxigl tabanlı paylaşılan ortak bileşenler
@@ -75,4 +78,5 @@ Tüm kod tabanında tek tip isimlendirme ve biçimlendirme uygulanır; bu kurall
 - **Sıfır İstemci Sırrı:** `LIVEKIT_API_KEY` ve `LIVEKIT_API_SECRET` frontend ortamına ve derlemesine (`dist/`) kesinlikle eklenmez.
 - **Bağlantı Temizliği:** Oda geçişi ve çıkışta `onDisconnected` ile medya track'leri kapatılır, `activeToken` ve `activeRoomId` sıfırlanır (`<LiveKitRoom key={activeRoomId}>`).
 - **Dockerize Çalışma:** Frontend, multi-stage Docker build (Vite build + Nginx statik sunum, `VITE_*` build argümanları ve SPA `try_files` yönlendirmesi) ile kök dizindeki `docker compose up` akışında tek komutla çalışabilmelidir.
+- **Atomik Commit Ayrımı (Zorunlu):** `chore` (bağımlılık/konfigürasyon), `docs` (dokümantasyon/`AGENTS.md`), `feat` (yeni özellik), `fix` (hata düzeltmesi), `refactor` ve `test` adımları asla tek commit içinde birleştirilmez; her mantıksal adım kendi tipinde (`<type>(<scope>): ...`), tek başına derlenebilir (`tsc` / `build` yeşil) ayrı bir atomik commit olarak gönderilir.
 - **Maksimum 300 Satır:** Hiçbir `.ts`, `.tsx` veya `.css` dosyası 300 satırı aşmamalıdır.

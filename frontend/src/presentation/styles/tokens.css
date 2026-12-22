@@ -1,0 +1,123 @@
+:root,
+[data-theme='dark'] {
+  /* Livacord Brand Spectrum */
+  --lc-cyan: #00e5ff;
+  --lc-sky: #05b3fa;
+  --lc-blue: #1d6bff;
+  --lc-violet: #8b2cf5;
+  --lc-magenta: #ff2e7e;
+  --lc-emerald: #10b981;
+  --lc-danger: #ef4444;
+  --lc-amber: #f59e0b;
+
+  /* Brand Gradients */
+  --lc-grad-brand: linear-gradient(135deg, #00e5ff 0%, #1d6bff 38%, #ff2e7e 74%, #8b2cf5 100%);
+  --lc-grad-spotlight: linear-gradient(90deg, #00e5ff 0%, #1d6bff 48%, #8b2cf5 100%);
+  --lc-grad-pinned-border: linear-gradient(135deg, #00e5ff 0%, #1d6bff 48%, #8b2cf5 100%);
+  --lc-grad-ambient:
+    radial-gradient(ellipse 55% 38% at 22% 4%, rgba(0, 229, 255, 0.05), transparent 60%),
+    radial-gradient(ellipse 48% 36% at 86% 6%, rgba(139, 44, 245, 0.06), transparent 58%);
+
+  /* Dark Obsidian Surface Hierarchy (Mockup 02) */
+  --lc-bg-rail: #090c14;
+  --lc-bg-sidebar: #101422;
+  --lc-bg-app: #0c101b;
+  --lc-bg-stage: #0d111c;
+  --lc-bg-surface: #14192a;
+  --lc-bg-elevated: #1a2136;
+  --lc-bg-channel-active: #1c2338;
+  --lc-bg-glass: rgba(16, 20, 34, 0.88);
+  --lc-bg-glass-strong: rgba(16, 20, 34, 0.96);
+  --lc-bg-dock: rgba(20, 25, 42, 0.92);
+  --lc-bg-hover: rgba(255, 255, 255, 0.05);
+  --lc-bg-active: rgba(5, 179, 250, 0.14);
+  --lc-pinned-bg: #171730;
+
+  /* Crisp Hairline Borders */
+  --lc-border-subtle: rgba(255, 255, 255, 0.07);
+  --lc-border-default: rgba(255, 255, 255, 0.12);
+  --lc-border-accent: rgba(0, 229, 255, 0.48);
+
+  /* Typography Colors */
+  --lc-text-primary: #f4f7ff;
+  --lc-text-secondary: #a4b2d0;
+  --lc-text-muted: #6e7c9e;
+
+  /* Semantic Badges */
+  --lc-badge-live-bg: #ff2e7e;
+  --lc-badge-live-fg: #ffffff;
+  --lc-badge-violet-bg: rgba(139, 44, 245, 0.18);
+  --lc-badge-violet-fg: #c084fc;
+  --lc-badge-violet-border: rgba(139, 44, 245, 0.42);
+  --lc-badge-emerald-fg: #34d399;
+
+  /* Presence & Speaking */
+  --lc-speaking-border: #00e5ff;
+  --lc-speaking-glow: 0 0 0 2px #00e5ff, 0 0 20px rgba(0, 229, 255, 0.36);
+
+  /* Elevation & Shape */
+  --lc-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --lc-shadow-floating: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --lc-radius-xs: 6px;
+  --lc-radius-sm: 10px;
+  --lc-radius-md: 14px;
+  --lc-radius-lg: 20px;
+  --lc-radius-pill: 9999px;
+
+  /* Layout Dimensions */
+  --lc-rail-width: 64px;
+  --lc-sidebar-width: 264px;
+  --lc-drawer-width: 316px;
+  --lc-header-height: 60px;
+
+  /* Typography */
+  --lc-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --lc-font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Z-index Scale */
+  --lc-z-header: 20;
+  --lc-z-backdrop: 40;
+  --lc-z-overlay: 50;
+}
+
+[data-theme='light'] {
+  /* Crisp Cool White Surface Hierarchy (Mockup 02 Light) */
+  --lc-bg-rail: #eef3fb;
+  --lc-bg-sidebar: #f6f9fe;
+  --lc-bg-app: #ffffff;
+  --lc-bg-stage: #ffffff;
+  --lc-bg-surface: #ffffff;
+  --lc-bg-elevated: #f1f5fc;
+  --lc-bg-channel-active: #e6eef9;
+  --lc-bg-glass: rgba(255, 255, 255, 0.9);
+  --lc-bg-glass-strong: rgba(255, 255, 255, 0.98);
+  --lc-bg-dock: rgba(255, 255, 255, 0.94);
+  --lc-bg-hover: rgba(15, 23, 42, 0.05);
+  --lc-bg-active: rgba(29, 107, 255, 0.1);
+  --lc-pinned-bg: #f4f1ff;
+
+  --lc-grad-ambient:
+    radial-gradient(ellipse 55% 38% at 22% 4%, rgba(5, 179, 250, 0.06), transparent 60%),
+    radial-gradient(ellipse 48% 36% at 86% 6%, rgba(139, 44, 245, 0.05), transparent 58%);
+
+  --lc-border-subtle: rgba(15, 23, 42, 0.08);
+  --lc-border-default: rgba(15, 23, 42, 0.13);
+  --lc-border-accent: rgba(5, 179, 250, 0.52);
+
+  --lc-text-primary: #0f172a;
+  --lc-text-secondary: #475569;
+  --lc-text-muted: #64748b;
+
+  --lc-badge-live-bg: #ff2e7e;
+  --lc-badge-live-fg: #ffffff;
+  --lc-badge-violet-bg: rgba(139, 44, 245, 0.12);
+  --lc-badge-violet-fg: #7c3aed;
+  --lc-badge-violet-border: rgba(139, 44, 245, 0.34);
+  --lc-badge-emerald-fg: #059669;
+
+  --lc-speaking-border: #05b3fa;
+  --lc-speaking-glow: 0 0 0 2px #05b3fa, 0 0 16px rgba(5, 179, 250, 0.28);
+
+  --lc-shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --lc-shadow-floating: 0 14px 36px rgba(15, 23, 42, 0.12);
+}
