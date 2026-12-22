@@ -1,6 +1,6 @@
 import { MicOff, Shield } from 'lucide-react';
 import { Avatar, type ComponentSize, type SemanticTone } from 'truncgil-uxigl/core';
-import type { PresenceStatus } from '@domain/entities/Preferences';
+import type { PresenceStatus, TranslationKey } from '@domain/entities/Preferences';
 import { useTranslation } from '@presentation/hooks/useTranslation';
 
 export interface AvatarWithPresenceProps {
@@ -16,6 +16,13 @@ export interface AvatarWithPresenceProps {
   readonly className?: string;
 }
 
+const STATUS_KEYS: Record<PresenceStatus, TranslationKey> = {
+  online: 'common.status.online',
+  busy: 'common.status.busy',
+  away: 'common.status.away',
+  offline: 'common.status.offline',
+};
+
 export function AvatarWithPresence({
   name,
   src,
@@ -29,6 +36,8 @@ export function AvatarWithPresence({
   className,
 }: AvatarWithPresenceProps) {
   const { t } = useTranslation();
+  const statusLabel = t(STATUS_KEYS[status]);
+  const presenceLabel = `${name} — ${statusLabel}`;
 
   const wrapperClasses = [
     'lc-avatar-presence',
@@ -39,7 +48,7 @@ export function AvatarWithPresence({
     .join(' ');
 
   return (
-    <span className={wrapperClasses}>
+    <span className={wrapperClasses} title={presenceLabel} aria-label={presenceLabel}>
       <Avatar name={name} alt={name} src={src} status={status} size={size} shape={shape} tone={tone} />
 
       {isMuted ? (

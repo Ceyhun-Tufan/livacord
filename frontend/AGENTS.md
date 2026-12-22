@@ -27,12 +27,15 @@ frontend/
 │   │   ├── api/                 # Express backend istemci adaptörü (WorkspaceApiPort)
 │   │   ├── auth/                # StandaloneAuthAdapter ve HostAuthAdapter (Embedded köprüsü)
 │   │   ├── clipboard/           # NavigatorClipboardAdapter (ClipboardPort implementasyonu)
+│   │   ├── i18n/                # Özellik bazlı TR/EN sözlükleri ve LocalizedTranslationRepository
 │   │   ├── livekit/             # LiveKit istemci yardımcı ayarları (yalnızca VITE_LIVEKIT_URL)
-│   │   ├── storage/             # BrowserThemeStorage ve oturum depolama adaptörleri
+│   │   ├── storage/             # BrowserThemeStorage ve BrowserLocaleStorage adaptörleri
+│   │   ├── theme/               # livacordPalette (truncgil-uxigl marka renk paleti)
 │   │   └── di/                  # container.ts (Composition Root)
 │   │
 │   ├── presentation/            # React UI, hook'lar ve modüler stiller (truncgil-uxigl)
-│   │   ├── providers/           # WorkspaceProvider (ThemeProvider, ToastProvider, DI context)
+│   │   ├── providers/           # WorkspaceProvider (ThemeProvider, ToastProvider, i18n/tema context)
+│   │   ├── hooks/               # Paylaşılan hook'lar (useTheme, useLocale, useTranslation)
 │   │   ├── pages/               # İnce sayfa orchestrator'ları (~40–150 satır: Login, Workspace, 403)
 │   │   ├── components/
 │   │   │   ├── common/          # truncgil-uxigl tabanlı paylaşılan ortak bileşenler

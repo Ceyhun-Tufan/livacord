@@ -16,6 +16,7 @@ export type StatusBadgeVariant =
 
 export interface TranslationDictionary {
   readonly 'common.brandName': string;
+  readonly 'common.pageTitle': string;
   readonly 'common.theme.toLight': string;
   readonly 'common.theme.toDark': string;
   readonly 'common.locale.switchToEn': string;
@@ -59,6 +60,10 @@ export interface TranslationDictionary {
   readonly 'workspace.preview.avatarsTitle': string;
   readonly 'workspace.preview.badgesTitle': string;
   readonly 'workspace.preview.tokensTitle': string;
+  readonly 'workspace.preview.micAction': string;
+  readonly 'workspace.preview.cameraAction': string;
+  readonly 'workspace.preview.screenShareAction': string;
+  readonly 'workspace.preview.moderationAction': string;
   readonly 'workspace.preview.leaveAction': string;
   readonly 'workspace.preview.mutedLabel': string;
   readonly 'workspace.preview.channelPublic': string;

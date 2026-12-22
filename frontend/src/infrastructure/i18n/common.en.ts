@@ -1,5 +1,6 @@
 export const commonMessagesEn = {
   'common.brandName': 'Livacord',
+  'common.pageTitle': 'Livacord — Real-Time Workspace',
   'common.theme.toLight': 'Switch to light theme',
   'common.theme.toDark': 'Switch to dark theme',
   'common.locale.switchToEn': 'Switch language to English (EN)',

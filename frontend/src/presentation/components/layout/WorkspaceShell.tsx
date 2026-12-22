@@ -20,6 +20,8 @@ export interface WorkspaceShellProps {
   readonly className?: string;
 }
 
+const OVERLAY_DRAWER_BREAKPOINT = 1024;
+
 export function WorkspaceShell({
   rail,
   sidebarHeader,
@@ -41,13 +43,25 @@ export function WorkspaceShell({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isMobileSidebarOpen) {
+      if (event.key !== 'Escape') {
+        return;
+      }
+      if (isMobileSidebarOpen) {
         setIsMobileSidebarOpen(false);
+        return;
+      }
+      if (
+        drawer &&
+        isDrawerOpen &&
+        onToggleDrawer &&
+        window.innerWidth <= OVERLAY_DRAWER_BREAKPOINT
+      ) {
+        onToggleDrawer();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileSidebarOpen]);
+  }, [isMobileSidebarOpen, drawer, isDrawerOpen, onToggleDrawer]);
 
   const shellClasses = ['lc-shell', isEmbedded ? 'lc-shell--embedded' : '', className ?? '']
     .filter(Boolean)
@@ -86,7 +100,7 @@ export function WorkspaceShell({
 
       <div className="lc-shell__center">
         <header className="lc-shell__col-header lc-shell__header">
-          <div className="lc-shell__header-left" style={{ flex: 1 }}>
+          <div className="lc-shell__header-left">
             <span className="lc-shell__mobile-trigger">
               <Button
                 variant="glass"

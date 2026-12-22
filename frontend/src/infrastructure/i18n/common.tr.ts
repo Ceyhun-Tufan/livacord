@@ -1,5 +1,6 @@
 export const commonMessagesTr = {
   'common.brandName': 'Livacord',
+  'common.pageTitle': 'Livacord — Gerçek Zamanlı Çalışma Alanı',
   'common.theme.toLight': 'Aydınlık temaya geç',
   'common.theme.toDark': 'Karanlık temaya geç',
   'common.locale.switchToEn': 'Dili İngilizce (EN) yap',

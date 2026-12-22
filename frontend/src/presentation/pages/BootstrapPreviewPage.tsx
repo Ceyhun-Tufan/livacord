@@ -14,19 +14,22 @@ import {
 } from './BootstrapSidebarPreview';
 
 const BRAND_TOKENS = ['#00E5FF', '#1D6BFF', '#FF2E7E', '#8B2CF5', '#0A0D16', '#F3F6FC'] as const;
+const DESKTOP_DRAWER_BREAKPOINT = 1024;
 
 export function BootstrapPreviewPage() {
   const { t } = useTranslation();
   const { notify } = useToast();
-  const [isDrawerOpen, setIsDrawerOpen] = useState(true);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(
+    () => typeof window === 'undefined' || window.innerWidth > DESKTOP_DRAWER_BREAKPOINT,
+  );
 
   const headerSlot = (
     <div className="lc-between">
       <div className="lc-row">
         <Volume2 size={17} aria-hidden="true" />
         <div>
-          <div style={{ fontWeight: 700, fontSize: 15, lineHeight: 1.2 }}>{t('workspace.preview.stageTitle')}</div>
-          <div style={{ fontSize: 11, color: 'var(--lc-text-muted)' }}>{t('workspace.preview.stageSubtitle')}</div>
+          <div className="lc-stage-title">{t('workspace.preview.stageTitle')}</div>
+          <div className="lc-stage-subtitle">{t('workspace.preview.stageSubtitle')}</div>
         </div>
       </div>
       <div className="lc-row">
@@ -42,8 +45,8 @@ export function BootstrapPreviewPage() {
       <section className="lc-surface-card lc-preview-box lc-speaking-frame">
         <div className="lc-between">
           <div>
-            <h1 style={{ margin: 0, fontSize: 20 }} className="lc-text-gradient">{t('workspace.preview.title')}</h1>
-            <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--lc-text-secondary)' }}>{t('workspace.preview.subtitle')}</p>
+            <h1 className="lc-hero-title lc-text-gradient">{t('workspace.preview.title')}</h1>
+            <p className="lc-hero-subtitle">{t('workspace.preview.subtitle')}</p>
           </div>
           <BrandLogo variant="mascot" height={56} />
         </div>
@@ -64,7 +67,7 @@ export function BootstrapPreviewPage() {
           <h2 className="lc-section-label">{t('workspace.preview.avatarsTitle')}</h2>
           <div className="lc-row">
             <AvatarWithPresence name="Ahmet Yilmaz" status="online" size="md" isSpeaking />
-            <AvatarWithPresence name="Elif Kaya" status="online" size="md" isAdmin tone="secondary" />
+            <AvatarWithPresence name="Elif Kaya" status="busy" size="md" isAdmin tone="secondary" />
             <AvatarWithPresence name="Can Demir" status="away" size="md" isMuted tone="warning" />
             <AvatarWithPresence name="Selin Arslan" status="offline" size="md" tone="neutral" />
           </div>
@@ -85,10 +88,10 @@ export function BootstrapPreviewPage() {
 
   const controlBarSlot = (
     <>
-      <Button variant="glass" size="sm" pill iconOnly aria-label={t('workspace.preview.mutedLabel')}><Mic size={16} aria-hidden="true" /></Button>
-      <Button variant="glass" size="sm" pill iconOnly aria-label={t('common.status.spotlight')}><Video size={16} aria-hidden="true" /></Button>
-      <Button variant="filled" size="sm" pill iconOnly aria-label={t('common.status.spotlight')}><MonitorUp size={16} aria-hidden="true" /></Button>
-      <Button variant="glass" size="sm" pill iconOnly aria-label={t('common.status.admin')}><Shield size={16} aria-hidden="true" /></Button>
+      <Button variant="glass" size="sm" pill iconOnly aria-label={t('workspace.preview.micAction')}><Mic size={16} aria-hidden="true" /></Button>
+      <Button variant="glass" size="sm" pill iconOnly aria-label={t('workspace.preview.cameraAction')}><Video size={16} aria-hidden="true" /></Button>
+      <Button variant="filled" size="sm" pill iconOnly aria-label={t('workspace.preview.screenShareAction')}><MonitorUp size={16} aria-hidden="true" /></Button>
+      <Button variant="glass" size="sm" pill iconOnly aria-label={t('workspace.preview.moderationAction')}><Shield size={16} aria-hidden="true" /></Button>
       <Button
         variant="glass"
         size="sm"
@@ -107,16 +110,16 @@ export function BootstrapPreviewPage() {
   const drawerSlot = (
     <>
       <div className="lc-pinned-card">
-        <div className="lc-row" style={{ gap: 6, fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
+        <div className="lc-pinned-card__title">
           <Pin size={14} aria-hidden="true" />
           <span>{t('workspace.preview.pinnedTitle')}</span>
         </div>
-        <div style={{ fontSize: 12, color: 'var(--lc-text-secondary)', lineHeight: 1.6 }}>
+        <div className="lc-pinned-card__list">
           <div>• {t('workspace.preview.pinnedLine1')}</div>
           <div>• {t('workspace.preview.pinnedLine2')}</div>
         </div>
       </div>
-      <p style={{ margin: 0, fontSize: 13, color: 'var(--lc-text-muted)' }}>{t('workspace.preview.drawerHint')}</p>
+      <p className="lc-drawer-hint">{t('workspace.preview.drawerHint')}</p>
     </>
   );
 
@@ -129,7 +132,7 @@ export function BootstrapPreviewPage() {
       header={headerSlot}
       stage={stageSlot}
       controlBar={controlBarSlot}
-      drawerHeader={<strong style={{ fontSize: 15 }}>{t('workspace.preview.drawerTitle')}</strong>}
+      drawerHeader={<strong className="lc-drawer-title">{t('workspace.preview.drawerTitle')}</strong>}
       drawer={drawerSlot}
       drawerFooter={
         <div className="lc-composer-placeholder">

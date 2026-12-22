@@ -88,7 +88,14 @@
   z-index: var(--lc-z-header);
 }
 
-.lc-shell__header-left,
+.lc-shell__header-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .lc-shell__header-right {
   display: flex;
   align-items: center;
@@ -160,4 +167,60 @@
 
 .lc-shell__backdrop {
   display: none;
+}
+
+/* Workspace Rail Items */
+.lc-rail-divider {
+  width: 28px;
+  height: 1px;
+  background: var(--lc-border-subtle);
+  flex-shrink: 0;
+}
+
+.lc-rail-item {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lc-bg-surface);
+  border: 1px solid var(--lc-border-subtle);
+  color: var(--lc-text-secondary);
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.lc-rail-item--active {
+  background: var(--lc-bg-elevated);
+  border-color: var(--lc-border-accent);
+  color: var(--lc-cyan);
+}
+
+.lc-rail-item--active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  width: 3px;
+  height: 22px;
+  border-radius: 0 3px 3px 0;
+  background: var(--lc-text-primary);
+}
+
+.lc-rail-item__dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--lc-bg-rail);
+}
+
+.lc-rail-item__dot--magenta {
+  background: var(--lc-magenta);
+}
+
+.lc-rail-item__dot--cyan {
+  background: var(--lc-sky);
 }

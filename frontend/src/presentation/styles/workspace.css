@@ -148,3 +148,57 @@
   color: var(--lc-text-muted);
   font-size: 13px;
 }
+
+.lc-stage-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.lc-stage-subtitle {
+  font-size: 11px;
+  color: var(--lc-text-muted);
+}
+
+.lc-hero-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.lc-hero-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--lc-text-secondary);
+}
+
+.lc-pinned-card__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.lc-pinned-card__list {
+  font-size: 12px;
+  color: var(--lc-text-secondary);
+  line-height: 1.6;
+}
+
+.lc-drawer-title {
+  font-size: 15px;
+}
+
+.lc-drawer-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lc-text-muted);
+}
+
+.lc-icon-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lc-text-secondary);
+}

@@ -102,10 +102,10 @@ export function BootstrapSidebarFooter() {
             <div className="lc-user-bar__tag">#0024</div>
           </div>
         </div>
-        <div className="lc-row" style={{ gap: 6 }}>
-          <Mic size={15} aria-hidden="true" />
-          <Headphones size={15} aria-hidden="true" />
-          <Settings size={15} aria-hidden="true" />
+        <div className="lc-icon-cluster" aria-hidden="true">
+          <Mic size={15} />
+          <Headphones size={15} />
+          <Settings size={15} />
         </div>
       </div>
     </>

@@ -44,6 +44,19 @@ function WorkspaceStateBridge({
   );
 
   useEffect(() => {
+    const resolved = resolveThemePreference(defaultTheme);
+    if (resolved) {
+      setThemeState(resolved);
+    }
+  }, [defaultTheme]);
+
+  useEffect(() => {
+    if (defaultLocale) {
+      setLocaleState(defaultLocale);
+    }
+  }, [defaultLocale]);
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
@@ -54,9 +67,15 @@ function WorkspaceStateBridge({
     }
   }, [theme]);
 
+  const dictionary = useMemo(
+    () => appContainer.translationRepository.getDictionary(locale),
+    [locale],
+  );
+
   useEffect(() => {
     document.documentElement.lang = locale;
-  }, [locale]);
+    document.title = dictionary['common.pageTitle'];
+  }, [locale, dictionary]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(appContainer.toggleThemeUseCase.setTheme(next));
@@ -73,11 +92,6 @@ function WorkspaceStateBridge({
   const toggleLocale = useCallback(() => {
     setLocaleState((prev) => appContainer.switchLocaleUseCase.toggle(prev));
   }, []);
-
-  const dictionary = useMemo(
-    () => appContainer.translationRepository.getDictionary(locale),
-    [locale],
-  );
 
   const t = useCallback((key: TranslationKey) => dictionary[key], [dictionary]);
 
@@ -118,8 +132,8 @@ export function WorkspaceProvider({
   livekitUrl,
   apiBaseUrl,
 }: WorkspaceProviderProps) {
-  const initialMode = appContainer.toggleThemeUseCase.getInitialTheme(
-    resolveThemePreference(defaultTheme),
+  const [initialMode] = useState<ThemeMode>(() =>
+    appContainer.toggleThemeUseCase.getInitialTheme(resolveThemePreference(defaultTheme)),
   );
 
   return (

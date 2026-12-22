@@ -93,69 +93,7 @@ button {
   overflow: hidden;
 }
 
-/* Workspace Rail Items */
-.lc-rail-divider {
-  width: 28px;
-  height: 1px;
-  background: var(--lc-border-subtle);
-  flex-shrink: 0;
-}
-
-.lc-rail-item {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--lc-bg-surface);
-  border: 1px solid var(--lc-border-subtle);
-  color: var(--lc-text-secondary);
-  cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
-}
-
-.lc-rail-item:hover {
-  border-color: var(--lc-border-accent);
-  color: var(--lc-text-primary);
-}
-
-.lc-rail-item--active {
-  background: var(--lc-bg-elevated);
-  border-color: var(--lc-border-accent);
-  color: var(--lc-cyan);
-}
-
-.lc-rail-item--active::before {
-  content: '';
-  position: absolute;
-  left: -12px;
-  width: 3px;
-  height: 22px;
-  border-radius: 0 3px 3px 0;
-  background: var(--lc-text-primary);
-}
-
-.lc-rail-item__dot {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 2px solid var(--lc-bg-rail);
-}
-
-.lc-rail-item__dot--magenta {
-  background: var(--lc-magenta);
-}
-
-.lc-rail-item__dot--cyan {
-  background: var(--lc-sky);
-}
-
-/* Status Badge Variants (Mockup 02 Exact Styling) */
+/* Status Badge Variants (Mockup 02 Exact Styling, zero !important) */
 .lc-status-badge {
   display: inline-flex;
   align-items: center;
@@ -165,27 +103,31 @@ button {
   white-space: nowrap;
 }
 
-.lc-status-badge--live {
-  background: var(--lc-badge-live-bg) !important;
-  color: var(--lc-badge-live-fg) !important;
-  border: none !important;
-  font-size: 11px !important;
-  padding: 2px 8px !important;
+.uxu-badge.lc-status-badge--live,
+.lc-status-badge.lc-status-badge--live {
+  background: var(--lc-badge-live-bg);
+  color: var(--lc-badge-live-fg);
+  border: none;
+  font-size: 11px;
+  padding: 2px 8px;
   letter-spacing: 0.04em;
 }
 
-.lc-status-badge--spotlight {
-  background: var(--lc-grad-spotlight) !important;
-  color: #ffffff !important;
-  border: none !important;
+.uxu-badge.lc-status-badge--spotlight,
+.lc-status-badge.lc-status-badge--spotlight {
+  background: var(--lc-grad-spotlight);
+  color: #ffffff;
+  border: none;
   box-shadow: 0 4px 18px rgba(29, 107, 255, 0.34);
 }
 
-.lc-status-badge--private,
-.lc-status-badge--admin {
-  background: var(--lc-badge-violet-bg) !important;
-  color: var(--lc-badge-violet-fg) !important;
-  border: 1px solid var(--lc-badge-violet-border) !important;
+.uxu-badge.lc-status-badge--private,
+.uxu-badge.lc-status-badge--admin,
+.lc-status-badge.lc-status-badge--private,
+.lc-status-badge.lc-status-badge--admin {
+  background: var(--lc-badge-violet-bg);
+  color: var(--lc-badge-violet-fg);
+  border: 1px solid var(--lc-badge-violet-border);
 }
 
 .lc-status-inline {
