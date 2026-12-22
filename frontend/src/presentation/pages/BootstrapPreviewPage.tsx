@@ -24,16 +24,16 @@ export function BootstrapPreviewPage() {
   );
 
   const headerSlot = (
-    <div className="lc-between">
-      <div className="lc-row">
-        <Volume2 size={17} aria-hidden="true" />
-        <div>
+    <div className="lc-header-bar">
+      <div className="lc-header-title-group">
+        <Volume2 size={17} className="lc-stage-icon" aria-hidden="true" />
+        <div className="lc-stage-heading">
           <div className="lc-stage-title">{t('workspace.preview.stageTitle')}</div>
           <div className="lc-stage-subtitle">{t('workspace.preview.stageSubtitle')}</div>
         </div>
       </div>
-      <div className="lc-row">
-        <StatusBadge variant="spotlight" size="sm" />
+      <div className="lc-header-actions">
+        <StatusBadge variant="spotlight" size="sm" className="lc-header-spotlight" />
         <LocaleToggle size="xs" />
         <ThemeToggle size="xs" />
       </div>

@@ -35,13 +35,13 @@
 
 /* Shared 60px Column Header Bar (aligned across all 3 columns) */
 .lc-shell__col-header {
-  height: var(--lc-header-height);
+  min-height: var(--lc-header-height);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 0 16px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--lc-border-subtle);
 }
 

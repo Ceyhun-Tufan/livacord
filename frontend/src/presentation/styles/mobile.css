@@ -76,21 +76,46 @@
   }
 
   .lc-shell__col-header {
-    padding: 0 12px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .lc-header-spotlight {
+    display: none;
+  }
+
+  .lc-header-actions {
+    gap: 6px;
   }
 
   .lc-shell__stage {
     padding: 12px;
   }
 
+  .lc-shell__control-wrap {
+    padding: 4px 10px 12px;
+  }
+
   .lc-shell__control-dock {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
     padding: 6px 10px;
-    gap: 8px;
+    gap: 6px;
+    border-radius: 16px;
   }
 }
 
-/* Small Mobile (<= 420px) */
-@media (max-width: 420px) {
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .lc-stage-icon {
+    display: none;
+  }
+
+  .lc-stage-title {
+    font-size: 14px;
+  }
+
   .lc-stage-grid {
     grid-template-columns: 1fr;
   }
