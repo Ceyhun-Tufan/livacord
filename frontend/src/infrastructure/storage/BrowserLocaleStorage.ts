@@ -12,16 +12,25 @@ export class BrowserLocaleStorage implements LocaleStoragePort {
     if (urlLang === 'tr' || urlLang === 'en') {
       return urlLang;
     }
-    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored === 'tr' || stored === 'en') {
-      return stored;
+    try {
+      const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (stored === 'tr' || stored === 'en') {
+        return stored;
+      }
+    } catch {
+      // Fall back to browser language when storage access is restricted (e.g. SecurityError).
     }
     return window.navigator.language.toLowerCase().startsWith('en') ? 'en' : 'tr';
   }
 
   saveLocale(locale: LocaleCode): void {
-    if (typeof window !== 'undefined') {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // Ignore storage write errors in restricted browsing contexts.
     }
   }
 }

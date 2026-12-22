@@ -2,7 +2,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { ThemeProvider, ToastProvider, useOptionalTheme } from 'truncgil-uxigl/core';
 import type { TranslationKey } from '@application/dtos/TranslationDictionary';
 import type { LocaleCode, ThemeMode, ThemePreference } from '@domain/entities/Preferences';
-import { appContainer } from '@infrastructure/di/container';
+import { type AppContainer, appContainer } from '@infrastructure/di/container';
 import { LIVACORD_PALETTE, LIVACORD_PALETTE_ID } from '@infrastructure/theme/livacordPalette';
 import { WorkspaceContext, type WorkspaceContextValue } from './WorkspaceContext';
 
@@ -12,6 +12,12 @@ export interface WorkspaceProviderProps {
   readonly defaultLocale?: LocaleCode;
   readonly livekitUrl?: string;
   readonly apiBaseUrl?: string;
+  readonly container?: AppContainer;
+}
+
+interface WorkspaceStateBridgeProps extends WorkspaceProviderProps {
+  readonly initialTheme: ThemeMode;
+  readonly resolvedContainer: AppContainer;
 }
 
 function resolveThemePreference(preference?: ThemePreference): ThemeMode | undefined {
@@ -27,16 +33,16 @@ function WorkspaceStateBridge({
   defaultLocale,
   livekitUrl,
   apiBaseUrl,
-}: WorkspaceProviderProps) {
+  initialTheme,
+  resolvedContainer,
+}: WorkspaceStateBridgeProps) {
   const uxiglTheme = useOptionalTheme();
   const uxiRef = useRef(uxiglTheme);
   uxiRef.current = uxiglTheme;
 
-  const [theme, setThemeState] = useState<ThemeMode>(() =>
-    appContainer.toggleThemeUseCase.getInitialTheme(resolveThemePreference(defaultTheme)),
-  );
+  const [theme, setThemeState] = useState<ThemeMode>(initialTheme);
   const [locale, setLocaleState] = useState<LocaleCode>(() =>
-    appContainer.switchLocaleUseCase.getInitialLocale(defaultLocale),
+    resolvedContainer.switchLocaleUseCase.getInitialLocale(defaultLocale),
   );
 
   useEffect(() => {
@@ -64,8 +70,8 @@ function WorkspaceStateBridge({
   }, [theme]);
 
   const dictionary = useMemo(
-    () => appContainer.translationRepository.getDictionary(locale),
-    [locale],
+    () => resolvedContainer.translationRepository.getDictionary(locale),
+    [resolvedContainer, locale],
   );
 
   useEffect(() => {
@@ -73,21 +79,27 @@ function WorkspaceStateBridge({
     document.title = dictionary['common.pageTitle'];
   }, [locale, dictionary]);
 
-  const setTheme = useCallback((next: ThemeMode) => {
-    setThemeState(appContainer.toggleThemeUseCase.setTheme(next));
-  }, []);
+  const setTheme = useCallback(
+    (next: ThemeMode) => {
+      setThemeState(resolvedContainer.toggleThemeUseCase.setTheme(next));
+    },
+    [resolvedContainer],
+  );
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => appContainer.toggleThemeUseCase.toggle(prev));
-  }, []);
+    setThemeState((prev) => resolvedContainer.toggleThemeUseCase.toggle(prev));
+  }, [resolvedContainer]);
 
-  const switchLocale = useCallback((next: LocaleCode) => {
-    setLocaleState(appContainer.switchLocaleUseCase.switchTo(next));
-  }, []);
+  const switchLocale = useCallback(
+    (next: LocaleCode) => {
+      setLocaleState(resolvedContainer.switchLocaleUseCase.switchTo(next));
+    },
+    [resolvedContainer],
+  );
 
   const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => appContainer.switchLocaleUseCase.toggle(prev));
-  }, []);
+    setLocaleState((prev) => resolvedContainer.switchLocaleUseCase.toggle(prev));
+  }, [resolvedContainer]);
 
   const t = useCallback((key: TranslationKey) => dictionary[key], [dictionary]);
 
@@ -127,14 +139,16 @@ export function WorkspaceProvider({
   defaultLocale,
   livekitUrl,
   apiBaseUrl,
+  container,
 }: WorkspaceProviderProps) {
-  const [initialMode] = useState<ThemeMode>(() =>
-    appContainer.toggleThemeUseCase.getInitialTheme(resolveThemePreference(defaultTheme)),
+  const resolvedContainer = container ?? appContainer;
+  const [initialTheme] = useState<ThemeMode>(() =>
+    resolvedContainer.toggleThemeUseCase.getInitialTheme(resolveThemePreference(defaultTheme)),
   );
 
   return (
     <ThemeProvider
-      defaultMode={initialMode}
+      defaultMode={initialTheme}
       defaultPalette={LIVACORD_PALETTE_ID}
       extraPalettes={[LIVACORD_PALETTE]}
       initialPreferences={{
@@ -150,6 +164,8 @@ export function WorkspaceProvider({
           defaultLocale={defaultLocale}
           livekitUrl={livekitUrl}
           apiBaseUrl={apiBaseUrl}
+          initialTheme={initialTheme}
+          resolvedContainer={resolvedContainer}
         >
           {children}
         </WorkspaceStateBridge>

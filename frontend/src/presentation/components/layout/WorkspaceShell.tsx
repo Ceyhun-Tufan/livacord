@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { ChevronLeft, Menu, PanelRightOpen, X } from 'lucide-react';
+import { ChevronRight, Menu, PanelRightOpen, X } from 'lucide-react';
 import { Button } from 'truncgil-uxigl/core';
 import { useTranslation } from '@presentation/hooks/useTranslation';
 
@@ -173,7 +173,7 @@ export function WorkspaceShell({
                   onClick={onToggleDrawer}
                   aria-label={t('common.actions.closeDrawer')}
                 >
-                  <ChevronLeft size={16} aria-hidden="true" />
+                  <ChevronRight size={16} aria-hidden="true" />
                 </Button>
               ) : null}
             </div>

@@ -92,7 +92,7 @@ export function BootstrapSidebarFooter() {
     <>
       <div className="lc-connection-strip">
         <StatusBadge variant="connected" />
-        <span>· {t('workspace.preview.sfuLatency')}</span>
+        <span className="lc-connection-strip__meta">{t('workspace.preview.sfuLatency')}</span>
       </div>
       <div className="lc-user-bar">
         <div className="lc-user-bar__meta">

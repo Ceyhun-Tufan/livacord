@@ -54,11 +54,16 @@
 .lc-connection-strip {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 9px 14px;
   border-bottom: 1px solid var(--lc-border-subtle);
   font-size: 12px;
   color: var(--lc-text-muted);
+}
+
+.lc-connection-strip__meta {
+  border-left: 1px solid var(--lc-border-default);
+  padding-left: 8px;
 }
 
 .lc-user-bar {
