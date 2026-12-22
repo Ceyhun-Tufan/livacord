@@ -5,6 +5,7 @@ import '@presentation/styles/tokens.css';
 import '@presentation/styles/base.css';
 import '@presentation/styles/layout.css';
 import '@presentation/styles/workspace.css';
+import '@presentation/styles/auth.css';
 import '@presentation/styles/mobile.css';
 import { WorkspaceProvider } from '@presentation/providers/WorkspaceProvider';
 import { App } from './App';
