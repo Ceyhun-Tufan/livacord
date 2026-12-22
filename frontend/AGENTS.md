@@ -78,4 +78,5 @@ Tüm kod tabanında tek tip isimlendirme ve biçimlendirme uygulanır; bu kurall
 - **Sıfır İstemci Sırrı:** `LIVEKIT_API_KEY` ve `LIVEKIT_API_SECRET` frontend ortamına ve derlemesine (`dist/`) kesinlikle eklenmez.
 - **Bağlantı Temizliği:** Oda geçişi ve çıkışta `onDisconnected` ile medya track'leri kapatılır, `activeToken` ve `activeRoomId` sıfırlanır (`<LiveKitRoom key={activeRoomId}>`).
 - **Dockerize Çalışma:** Frontend, multi-stage Docker build (Vite build + Nginx statik sunum, `VITE_*` build argümanları ve SPA `try_files` yönlendirmesi) ile kök dizindeki `docker compose up` akışında tek komutla çalışabilmelidir.
+- **Atomik Commit Ayrımı (Zorunlu):** `chore` (bağımlılık/konfigürasyon), `docs` (dokümantasyon/`AGENTS.md`), `feat` (yeni özellik), `fix` (hata düzeltmesi), `refactor` ve `test` adımları asla tek commit içinde birleştirilmez; her mantıksal adım kendi tipinde (`<type>(<scope>): ...`), tek başına derlenebilir (`tsc` / `build` yeşil) ayrı bir atomik commit olarak gönderilir.
 - **Maksimum 300 Satır:** Hiçbir `.ts`, `.tsx` veya `.css` dosyası 300 satırı aşmamalıdır.
