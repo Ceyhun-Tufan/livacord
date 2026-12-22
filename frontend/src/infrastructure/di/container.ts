@@ -1,3 +1,4 @@
+import type { TranslationDictionary } from '@application/dtos/TranslationDictionary';
 import { SwitchLocaleUseCase } from '@application/useCases/SwitchLocaleUseCase';
 import { ToggleThemeUseCase } from '@application/useCases/ToggleThemeUseCase';
 import type { TranslationRepositoryPort } from '@domain/ports/TranslationRepositoryPort';
@@ -8,7 +9,7 @@ import { BrowserThemeStorage } from '@infrastructure/storage/BrowserThemeStorage
 export interface AppContainer {
   readonly toggleThemeUseCase: ToggleThemeUseCase;
   readonly switchLocaleUseCase: SwitchLocaleUseCase;
-  readonly translationRepository: TranslationRepositoryPort;
+  readonly translationRepository: TranslationRepositoryPort<TranslationDictionary>;
 }
 
 const themeStorage = new BrowserThemeStorage();

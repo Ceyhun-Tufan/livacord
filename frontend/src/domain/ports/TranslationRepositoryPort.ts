@@ -1,5 +1,5 @@
-import type { LocaleCode, TranslationDictionary } from '@domain/entities/Preferences';
+import type { LocaleCode } from '@domain/entities/Preferences';
 
-export interface TranslationRepositoryPort {
-  getDictionary(locale: LocaleCode): TranslationDictionary;
+export interface TranslationRepositoryPort<TDictionary> {
+  getDictionary(locale: LocaleCode): TDictionary;
 }

@@ -1,6 +1,7 @@
 import { MicOff, Shield } from 'lucide-react';
 import { Avatar, type ComponentSize, type SemanticTone } from 'truncgil-uxigl/core';
-import type { PresenceStatus, TranslationKey } from '@domain/entities/Preferences';
+import type { TranslationKey } from '@application/dtos/TranslationDictionary';
+import type { PresenceStatus } from '@domain/entities/Preferences';
 import { useTranslation } from '@presentation/hooks/useTranslation';
 
 export interface AvatarWithPresenceProps {

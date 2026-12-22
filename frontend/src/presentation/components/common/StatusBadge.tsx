@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Lock, Monitor, Radio, ShieldCheck } from 'lucide-react';
 import { Badge, type ComponentSize, type SemanticTone } from 'truncgil-uxigl/core';
-import type { StatusBadgeVariant, TranslationKey } from '@domain/entities/Preferences';
+import type { TranslationKey } from '@application/dtos/TranslationDictionary';
+import type { StatusBadgeVariant } from '@domain/entities/Preferences';
 import { useTranslation } from '@presentation/hooks/useTranslation';
 
 export interface StatusBadgeProps {

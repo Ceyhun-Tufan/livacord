@@ -1,10 +1,9 @@
 import { createContext } from 'react';
 import type {
-  LocaleCode,
-  ThemeMode,
   TranslationDictionary,
   TranslationKey,
-} from '@domain/entities/Preferences';
+} from '@application/dtos/TranslationDictionary';
+import type { LocaleCode, ThemeMode } from '@domain/entities/Preferences';
 
 export interface WorkspaceContextValue {
   readonly theme: ThemeMode;

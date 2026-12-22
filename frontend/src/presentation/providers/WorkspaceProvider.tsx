@@ -1,11 +1,7 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ThemeProvider, ToastProvider, useOptionalTheme } from 'truncgil-uxigl/core';
-import type {
-  LocaleCode,
-  ThemeMode,
-  ThemePreference,
-  TranslationKey,
-} from '@domain/entities/Preferences';
+import type { TranslationKey } from '@application/dtos/TranslationDictionary';
+import type { LocaleCode, ThemeMode, ThemePreference } from '@domain/entities/Preferences';
 import { appContainer } from '@infrastructure/di/container';
 import { LIVACORD_PALETTE, LIVACORD_PALETTE_ID } from '@infrastructure/theme/livacordPalette';
 import { WorkspaceContext, type WorkspaceContextValue } from './WorkspaceContext';
