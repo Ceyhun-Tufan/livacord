@@ -115,6 +115,7 @@ function WorkspaceStateBridge({
       t,
       livekitUrl,
       apiBaseUrl,
+      container: resolvedContainer,
     }),
     [
       theme,
@@ -127,6 +128,7 @@ function WorkspaceStateBridge({
       t,
       livekitUrl,
       apiBaseUrl,
+      resolvedContainer,
     ],
   );
 

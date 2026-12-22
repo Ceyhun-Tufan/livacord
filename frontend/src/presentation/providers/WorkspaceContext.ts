@@ -4,6 +4,7 @@ import type {
   TranslationKey,
 } from '@application/dtos/TranslationDictionary';
 import type { LocaleCode, ThemeMode } from '@domain/entities/Preferences';
+import type { AppContainer } from '@infrastructure/di/container';
 
 export interface WorkspaceContextValue {
   readonly theme: ThemeMode;
@@ -16,6 +17,7 @@ export interface WorkspaceContextValue {
   readonly t: (key: TranslationKey) => string;
   readonly livekitUrl?: string;
   readonly apiBaseUrl?: string;
+  readonly container: AppContainer;
 }
 
 export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
