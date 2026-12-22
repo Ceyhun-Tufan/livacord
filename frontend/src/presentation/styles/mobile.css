@@ -1,0 +1,105 @@
+/* Tablet Breakpoint (<= 1024px): Right drawer slides over stage */
+@media (max-width: 1024px) {
+  .lc-shell__drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(var(--lc-drawer-width), 88vw);
+    z-index: var(--lc-z-overlay);
+    box-shadow: var(--lc-shadow-floating);
+    background: var(--lc-bg-glass-strong);
+    backdrop-filter: blur(18px);
+  }
+
+  .lc-shell--embedded .lc-shell__drawer {
+    position: absolute;
+  }
+
+  .lc-shell__backdrop--drawer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 16, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: var(--lc-z-backdrop);
+  }
+
+  .lc-shell--embedded .lc-shell__backdrop--drawer {
+    position: absolute;
+  }
+}
+
+/* Mobile Breakpoint (<= 768px): Sidebar becomes slide-in overlay */
+@media (max-width: 768px) {
+  .lc-shell__rail {
+    display: none;
+  }
+
+  .lc-shell__mobile-trigger {
+    display: inline-flex;
+  }
+
+  .lc-shell__sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(var(--lc-sidebar-width), 86vw);
+    z-index: var(--lc-z-overlay);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: var(--lc-shadow-floating);
+    background: var(--lc-bg-glass-strong);
+    backdrop-filter: blur(18px);
+  }
+
+  .lc-shell--embedded .lc-shell__sidebar {
+    position: absolute;
+  }
+
+  .lc-shell__sidebar--open {
+    transform: translateX(0);
+  }
+
+  .lc-shell__backdrop--sidebar {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 16, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: var(--lc-z-backdrop);
+  }
+
+  .lc-shell--embedded .lc-shell__backdrop--sidebar {
+    position: absolute;
+  }
+
+  .lc-shell__col-header {
+    padding: 0 12px;
+  }
+
+  .lc-shell__stage {
+    padding: 12px;
+  }
+
+  .lc-shell__control-dock {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+}
+
+/* Small Mobile (<= 420px) */
+@media (max-width: 420px) {
+  .lc-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-shell__sidebar,
+  .lc-avatar-presence,
+  .lc-rail-item {
+    transition: none;
+  }
+}
