@@ -19,6 +19,7 @@
   --lc-bg-surface: #111626;
   --lc-bg-elevated: #171e33;
   --lc-bg-glass: rgba(17, 22, 38, 0.72);
+  --glass-tint: #000000;
   --lc-bg-code: #0b0f1c;
   --lc-code-text: #e2e8f0;
   --lc-code-muted: #94a3b8;
@@ -55,6 +56,7 @@
   --lc-bg-surface: #ffffff;
   --lc-bg-elevated: #f8faff;
   --lc-bg-glass: rgba(255, 255, 255, 0.84);
+  --glass-tint: #ffffff;
   --lc-bg-code: #f1f5fb;
   --lc-code-text: #0f172a;
   --lc-code-muted: #475569;

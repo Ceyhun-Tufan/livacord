@@ -17,6 +17,20 @@ export function useTheme() {
     if (uxiRef.current && uxiRef.current.resolvedMode !== theme) {
       uxiRef.current.setMode(theme);
     }
+
+    const remeasureGlass = () => {
+      document.querySelectorAll<HTMLElement>('[data-glass-host]').forEach((host) => {
+        host.dispatchEvent(new Event('glass-measure'));
+      });
+    };
+
+    const frameId = requestAnimationFrame(remeasureGlass);
+    const timerId = window.setTimeout(remeasureGlass, 360);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.clearTimeout(timerId);
+    };
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

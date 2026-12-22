@@ -8,13 +8,17 @@ import '@presentation/styles/layout.css';
 import '@presentation/styles/sections.css';
 import '@presentation/styles/hero-fx.css';
 import '@presentation/styles/mobile.css';
+import { appContainer } from '@infrastructure/di/container';
 import { LIVACORD_PALETTE, LIVACORD_PALETTE_ID } from '@infrastructure/theme/livacordPalette';
 import { App } from './App';
+
+const initialTheme = appContainer.toggleThemeUseCase.getInitialTheme();
+document.documentElement.setAttribute('data-theme', initialTheme);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider
-      defaultMode="dark"
+      defaultMode={initialTheme}
       defaultPalette={LIVACORD_PALETTE_ID}
       extraPalettes={[LIVACORD_PALETTE]}
       initialPreferences={{
