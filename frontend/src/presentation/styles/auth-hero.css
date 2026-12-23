@@ -1,4 +1,4 @@
-/* Standalone Login (Mockup 01) */
+/* Auth pages: shared page shell & hero (Mockup 01) */
 .lc-auth-page {
   position: relative;
   min-height: 100%;
@@ -124,108 +124,6 @@
   font-size: 0.82rem;
 }
 
-/* Login Card */
-.lc-auth-main {
-  display: flex;
-  justify-content: center;
-}
-
-.lc-auth-card {
-  width: 100%;
-  max-width: 460px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: clamp(24px, 4vw, 40px);
-  border: 1px solid var(--lc-border-accent);
-  border-radius: var(--lc-radius-lg);
-  background: var(--lc-bg-glass-strong);
-  box-shadow: var(--lc-shadow-floating);
-}
-
-.lc-auth-card__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.lc-auth-card__title {
-  margin: 8px 0 0;
-  font-size: 1.6rem;
-  font-weight: 800;
-}
-
-.lc-auth-card__subtitle {
-  margin: 0;
-  color: var(--lc-text-secondary);
-}
-
-.lc-auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.lc-auth-form input:focus-visible {
-  outline: none;
-}
-
-.lc-auth-form__error {
-  margin: 0;
-  padding: 10px 14px;
-  border: 1px solid rgba(239, 68, 68, 0.45);
-  border-radius: var(--lc-radius-sm);
-  background: rgba(239, 68, 68, 0.1);
-  color: var(--lc-danger);
-  font-size: 0.88rem;
-}
-
-.lc-auth-submit.uxu-button,
-.lc-auth-submit {
-  background: var(--lc-grad-spotlight);
-  border: none;
-  color: #ffffff;
-  box-shadow: 0 10px 28px rgba(139, 44, 245, 0.32);
-}
-
-/* Alternative Providers */
-.lc-auth-providers {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.lc-auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--lc-text-muted);
-  font-size: 0.85rem;
-}
-
-.lc-auth-divider::before,
-.lc-auth-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--lc-border-default);
-}
-
-.lc-auth-providers__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.lc-auth-invite.uxu-button,
-.lc-auth-invite {
-  border: 1px dashed var(--lc-border-accent);
-  background: var(--lc-bg-active);
-  color: var(--lc-sky);
-}
-
 /* Responsive */
 @media (max-width: 1024px) {
   .lc-auth-page {
@@ -255,9 +153,5 @@
 @media (max-width: 480px) {
   .lc-auth-page {
     padding: 72px 16px 24px;
-  }
-
-  .lc-auth-providers__row {
-    grid-template-columns: 1fr;
   }
 }
