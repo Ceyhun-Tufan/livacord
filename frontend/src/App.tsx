@@ -3,9 +3,9 @@ import type { UserSession } from '@domain/entities/UserSession';
 import { AuthGuard } from '@presentation/features/auth/components/AuthGuard';
 import { useAuthSession } from '@presentation/features/auth/hooks/useAuthSession';
 import { useAppRoute } from '@presentation/hooks/useAppRoute';
-import { BootstrapPreviewPage } from '@presentation/pages/BootstrapPreviewPage';
 import { LoginPage } from '@presentation/pages/LoginPage';
 import { RegisterPage } from '@presentation/pages/RegisterPage';
+import { WorkspacePage } from '@presentation/pages/WorkspacePage';
 import { requiresAuthentication } from '@presentation/routing/appRoutes';
 
 export function App() {
@@ -25,7 +25,7 @@ export function App() {
   if (requiresAuthentication(route)) {
     return (
       <AuthGuard isAuthenticated={isAuthenticated} onUnauthenticated={goToLogin}>
-        <BootstrapPreviewPage />
+        <WorkspacePage />
       </AuthGuard>
     );
   }

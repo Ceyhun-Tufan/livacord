@@ -247,3 +247,25 @@
   gap: 6px;
   color: var(--lc-text-secondary);
 }
+
+/* Workspace Drawer Placeholder (replaced by #13 ChatDrawer) */
+.lc-drawer-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.lc-drawer-placeholder__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lc-text-primary);
+}
+
+.lc-drawer-placeholder__body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lc-text-secondary);
+}
