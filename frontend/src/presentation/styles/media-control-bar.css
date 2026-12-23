@@ -7,6 +7,11 @@
   gap: 8px;
 }
 
+/* uxigl toggleable buttons inject a status dot that pushes icon-only glyphs off-center. */
+.lc-media-control-bar .uxu-btn__status-dot {
+  display: none;
+}
+
 .lc-device-popover {
   display: flex;
   flex-direction: column;
