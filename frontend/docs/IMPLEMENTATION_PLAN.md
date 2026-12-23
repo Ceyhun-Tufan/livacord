@@ -32,7 +32,7 @@ Her madde ayrı bir küçük PR'dır (hedef < 400 satır); branch adı ve öneri
 ### Faz 1 — Çekirdek Katmanlar & 3 Bölgeli Discord Kabuğu (Sprint 2)
 - [ ] `feature/frontend-core` — `domain/` varlıkları, port'ları (`AuthAdapterPort`, `WorkspaceApiPort`, `ThemeStoragePort`, `ClipboardPort`) ve saf yardımcılar; `infrastructure/api/` istemcisi (`API_REFERENCE.md` sözleşmesine göre) ve DI konteyneri. Backend uçları hazır olana kadar `WorkspaceApiPort` ve `AuthAdapterPort`'un sahte (mock) implementasyonları kullanılır.
   - `feat(api): add http workspace api client` · `feat(di): add composition root with mock adapters`
-- [ ] `feature/workspace-shell` — `WorkspaceProvider` (`truncgil-uxigl` `ThemeProvider`/`ToastProvider`), sol/orta/alt 3 bölgeli yerleşim, oda listesi + public/gizli rozetleri + aktif katılımcı önizlemesi (mockup 02)
+- [x] `feature/workspace-shell` — `WorkspaceProvider` (`truncgil-uxigl` `ThemeProvider`/`ToastProvider`), sol/orta/alt 3 bölgeli yerleşim, oda listesi + public/gizli rozetleri + aktif katılımcı önizlemesi (mockup 02)
   - `feat(workspace): add three-region discord layout` · `feat(workspace): add room sidebar with visibility badges and participant previews`
 - [ ] `feature/room-connection` — `<LiveKitRoom key={activeRoomId}>`, `RoomAudioRenderer`, `onDisconnected` ile kesin track/state temizliği (`FR-07`), alt medya kontrol çubuğu
   - `feat(workspace): add useRoomConnection hook` · `feat(workspace): reset state on disconnect and room switch` · `feat(controls): add media control bar` · `test(workspace): add connection cleanup tests`
