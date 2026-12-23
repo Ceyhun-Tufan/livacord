@@ -9,6 +9,7 @@ import {
 describe('resolveAppRoute', () => {
   it('resolves every known hash to its route', () => {
     expect(resolveAppRoute(APP_ROUTE_HASHES.login)).toBe('login');
+    expect(resolveAppRoute(APP_ROUTE_HASHES.register)).toBe('register');
     expect(resolveAppRoute(APP_ROUTE_HASHES.workspace)).toBe('workspace');
   });
 
@@ -29,7 +30,8 @@ describe('requiresAuthentication', () => {
     expect(requiresAuthentication('workspace')).toBe(true);
   });
 
-  it('keeps the login route public', () => {
+  it('keeps the login and register routes public', () => {
     expect(requiresAuthentication('login')).toBe(false);
+    expect(requiresAuthentication('register')).toBe(false);
   });
 });

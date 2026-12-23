@@ -11,7 +11,7 @@ const SESSION: UserSession = {
 };
 
 function createAdapterMock(signIn: AuthAdapterPort['signIn']): AuthAdapterPort {
-  return { signIn: vi.fn(signIn) };
+  return { signIn: vi.fn(signIn), register: vi.fn() };
 }
 
 describe('SignInUseCase', () => {

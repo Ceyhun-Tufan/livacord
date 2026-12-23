@@ -1,4 +1,5 @@
 import type { TranslationDictionary } from '@application/dtos/TranslationDictionary';
+import { RegisterUseCase } from '@application/useCases/RegisterUseCase';
 import { SignInUseCase } from '@application/useCases/SignInUseCase';
 import { SwitchLocaleUseCase } from '@application/useCases/SwitchLocaleUseCase';
 import { ToggleThemeUseCase } from '@application/useCases/ToggleThemeUseCase';
@@ -13,6 +14,7 @@ export interface AppContainer {
   readonly switchLocaleUseCase: SwitchLocaleUseCase;
   readonly translationRepository: TranslationRepositoryPort<TranslationDictionary>;
   readonly signInUseCase: SignInUseCase;
+  readonly registerUseCase: RegisterUseCase;
 }
 
 const themeStorage = new BrowserThemeStorage();
@@ -25,4 +27,5 @@ export const appContainer: AppContainer = {
   switchLocaleUseCase: new SwitchLocaleUseCase(localeStorage),
   translationRepository,
   signInUseCase: new SignInUseCase(authAdapter),
+  registerUseCase: new RegisterUseCase(authAdapter),
 };

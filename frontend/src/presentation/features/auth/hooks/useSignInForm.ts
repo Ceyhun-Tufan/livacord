@@ -1,27 +1,12 @@
 import { type FormEvent, useCallback, useState } from 'react';
 import type { TranslationKey } from '@application/dtos/TranslationDictionary';
-import type { SignInErrorCode } from '@domain/entities/SignInError';
 import type { UserSession } from '@domain/entities/UserSession';
-import type {
-  EmailValidationError,
-  PasswordValidationError,
-} from '@domain/utils/validateSignInCredentials';
 import { useWorkspaceContext } from '@presentation/hooks/useWorkspaceContext';
-
-const EMAIL_ERROR_KEYS: Record<EmailValidationError, TranslationKey> = {
-  emailRequired: 'auth.error.emailRequired',
-  emailInvalid: 'auth.error.emailInvalid',
-};
-
-const PASSWORD_ERROR_KEYS: Record<PasswordValidationError, TranslationKey> = {
-  passwordRequired: 'auth.error.passwordRequired',
-  passwordTooShort: 'auth.error.passwordTooShort',
-};
-
-const REJECTION_KEYS: Record<SignInErrorCode, TranslationKey> = {
-  invalidCredentials: 'auth.error.invalidCredentials',
-  unknown: 'auth.error.unknown',
-};
+import {
+  EMAIL_ERROR_KEYS,
+  PASSWORD_ERROR_KEYS,
+  SIGN_IN_REJECTION_KEYS as REJECTION_KEYS,
+} from '../utils/authErrorKeys';
 
 export function useSignInForm(onSignedIn: (session: UserSession) => void) {
   const { container } = useWorkspaceContext();
