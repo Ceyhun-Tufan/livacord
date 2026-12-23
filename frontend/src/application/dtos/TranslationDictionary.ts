@@ -92,6 +92,26 @@ export interface TranslationDictionary {
   readonly 'auth.error.unknown': string;
   readonly 'auth.aria.hero': string;
   readonly 'auth.aria.loginForm': string;
+  readonly 'auth.register.title': string;
+  readonly 'auth.register.subtitle': string;
+  readonly 'auth.register.displayNameLabel': string;
+  readonly 'auth.register.displayNamePlaceholder': string;
+  readonly 'auth.register.passwordPlaceholder': string;
+  readonly 'auth.register.passwordConfirmationLabel': string;
+  readonly 'auth.register.passwordConfirmationPlaceholder': string;
+  readonly 'auth.register.termsLabel': string;
+  readonly 'auth.register.submit': string;
+  readonly 'auth.register.submitting': string;
+  readonly 'auth.register.haveAccount': string;
+  readonly 'auth.register.loginLink': string;
+  readonly 'auth.register.successTitle': string;
+  readonly 'auth.register.successMessage': string;
+  readonly 'auth.error.displayNameRequired': string;
+  readonly 'auth.error.displayNameLength': string;
+  readonly 'auth.error.passwordMismatch': string;
+  readonly 'auth.error.termsRequired': string;
+  readonly 'auth.error.emailTaken': string;
+  readonly 'auth.aria.registerForm': string;
 }
 
 export type TranslationKey = keyof TranslationDictionary;
