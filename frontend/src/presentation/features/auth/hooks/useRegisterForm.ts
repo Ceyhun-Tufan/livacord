@@ -45,7 +45,12 @@ export function useRegisterForm(onRegistered: (session: UserSession) => void) {
   const setField = useCallback(
     <TField extends RegistrationField>(field: TField, value: RegistrationInput[TField]) => {
       setValues((current) => ({ ...current, [field]: value }));
-      setFieldErrorKeys((current) => ({ ...current, [field]: undefined }));
+      setFieldErrorKeys((current) => ({
+        ...current,
+        [field]: undefined,
+        // Editing the password can resolve a mismatch, so clear that error too.
+        ...(field === 'password' ? { passwordConfirmation: undefined } : {}),
+      }));
       setFormErrorKey(undefined);
     },
     [],
