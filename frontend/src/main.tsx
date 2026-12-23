@@ -5,6 +5,7 @@ import '@presentation/styles/tokens.css';
 import '@presentation/styles/base.css';
 import '@presentation/styles/layout.css';
 import '@presentation/styles/workspace.css';
+import '@presentation/styles/room-sidebar.css';
 import '@presentation/styles/auth-hero.css';
 import '@presentation/styles/auth-card.css';
 import '@presentation/styles/mobile.css';

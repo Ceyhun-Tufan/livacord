@@ -1,0 +1,86 @@
+/* Room Sidebar Rows & Rail Accents (Mockup 02) */
+.lc-room-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lc-room-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.lc-room-row__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--lc-radius-sm);
+  background: transparent;
+  color: var(--lc-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.lc-room-row__button:hover {
+  background: var(--lc-bg-hover);
+  color: var(--lc-text-primary);
+}
+
+.lc-room-row__button--active {
+  background: var(--lc-bg-channel-active);
+  color: var(--lc-text-primary);
+  font-weight: 600;
+}
+
+.lc-room-row__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lc-room-row__icon {
+  flex-shrink: 0;
+  color: var(--lc-text-muted);
+}
+
+.lc-room-row__button--active .lc-room-row__icon {
+  color: var(--lc-cyan);
+}
+
+.lc-room-row__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-room-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lc-room-row__lock {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lc-badge-violet-fg);
+}
+
+.lc-member-row__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-rail-item--dashed {
+  background: transparent;
+  border-style: dashed;
+}
