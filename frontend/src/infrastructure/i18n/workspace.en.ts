@@ -11,6 +11,7 @@ export const workspaceMessagesEn = {
   'workspace.header.emptyTitle': 'No room selected',
   'workspace.header.emptySubtitle': 'Pick a room from the sidebar to continue.',
   'workspace.header.participants': '{count} Participants · LiveKit SFU',
+  'workspace.header.participantsOne': '1 Participant · LiveKit SFU',
   'workspace.stage.emptyTitle': 'Select a room',
   'workspace.stage.emptyDescription': 'Choose a room from the left panel or create a new room to join the conversation.',
   'workspace.stage.sharingNow': '{name} is sharing their screen · {resolution} {fps}',

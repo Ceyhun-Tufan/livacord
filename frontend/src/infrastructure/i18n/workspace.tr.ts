@@ -11,6 +11,7 @@ export const workspaceMessagesTr = {
   'workspace.header.emptyTitle': 'Oda seçilmedi',
   'workspace.header.emptySubtitle': 'Devam etmek için soldan bir oda seçin.',
   'workspace.header.participants': '{count} Katılımcı · LiveKit SFU',
+  'workspace.header.participantsOne': '1 Katılımcı · LiveKit SFU',
   'workspace.stage.emptyTitle': 'Bir oda seçin',
   'workspace.stage.emptyDescription': 'Görüşmeye katılmak için sol panelden bir oda seçin veya yeni bir oda oluşturun.',
   'workspace.stage.sharingNow': '{name} ekranını paylaşıyor · {resolution} {fps}',

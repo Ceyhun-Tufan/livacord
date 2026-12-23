@@ -37,6 +37,7 @@ export interface TranslationDictionary {
   readonly 'workspace.header.emptyTitle': string;
   readonly 'workspace.header.emptySubtitle': string;
   readonly 'workspace.header.participants': string;
+  readonly 'workspace.header.participantsOne': string;
   readonly 'workspace.stage.emptyTitle': string;
   readonly 'workspace.stage.emptyDescription': string;
   readonly 'workspace.stage.sharingNow': string;

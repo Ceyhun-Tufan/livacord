@@ -15,8 +15,12 @@ export function WorkspaceHeader({
 }: WorkspaceHeaderProps) {
   const { t } = useTranslation();
   const title = roomLabel ?? t('workspace.header.emptyTitle');
+  const participantsKey =
+    participantCount === 1
+      ? 'workspace.header.participantsOne'
+      : 'workspace.header.participants';
   const subtitle = roomLabel
-    ? t('workspace.header.participants', { count: participantCount })
+    ? t(participantsKey, { count: participantCount })
     : t('workspace.header.emptySubtitle');
 
   return (
