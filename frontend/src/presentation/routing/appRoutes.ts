@@ -7,6 +7,13 @@ export const APP_ROUTE_HASHES: Record<AppRoute, string> = {
   workspace: '#/workspace',
 };
 
+/** Routes that are only reachable with an active session (guarded by `AuthGuard`). */
+const PROTECTED_APP_ROUTES: ReadonlySet<AppRoute> = new Set<AppRoute>(['workspace']);
+
+export function requiresAuthentication(route: AppRoute): boolean {
+  return PROTECTED_APP_ROUTES.has(route);
+}
+
 /**
  * Minimal hash routing for M1 (no router dependency yet).
  * Unknown or empty hashes fall back to the login screen.
