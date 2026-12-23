@@ -53,22 +53,28 @@ export function useSignInForm(onSignedIn: (session: UserSession) => void) {
 
       setIsSubmitting(true);
       setFormErrorKey(undefined);
-      const result = await container.signInUseCase.execute({ email, password });
-      setIsSubmitting(false);
 
-      if (result.status === 'invalid') {
-        const { emailError, passwordError } = result.validation;
-        setEmailErrorKey(emailError ? EMAIL_ERROR_KEYS[emailError] : undefined);
-        setPasswordErrorKey(passwordError ? PASSWORD_ERROR_KEYS[passwordError] : undefined);
-        return;
+      try {
+        const result = await container.signInUseCase.execute({ email, password });
+
+        if (result.status === 'invalid') {
+          const { emailError, passwordError } = result.validation;
+          setEmailErrorKey(emailError ? EMAIL_ERROR_KEYS[emailError] : undefined);
+          setPasswordErrorKey(passwordError ? PASSWORD_ERROR_KEYS[passwordError] : undefined);
+          return;
+        }
+
+        if (result.status === 'rejected') {
+          setFormErrorKey(REJECTION_KEYS[result.reason]);
+          return;
+        }
+
+        onSignedIn(result.session);
+      } catch {
+        setFormErrorKey(REJECTION_KEYS.unknown);
+      } finally {
+        setIsSubmitting(false);
       }
-
-      if (result.status === 'rejected') {
-        setFormErrorKey(REJECTION_KEYS[result.reason]);
-        return;
-      }
-
-      onSignedIn(result.session);
     },
     [container, email, password, isSubmitting, onSignedIn],
   );
