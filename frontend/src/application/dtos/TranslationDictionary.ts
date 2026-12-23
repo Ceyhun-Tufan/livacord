@@ -33,7 +33,6 @@ export interface TranslationDictionary {
   readonly 'workspace.sidebar.sectionPublic': string;
   readonly 'workspace.sidebar.sectionPrivate': string;
   readonly 'workspace.sidebar.sectionDirect': string;
-  readonly 'workspace.sidebar.connectionMeta': string;
   readonly 'workspace.header.emptyTitle': string;
   readonly 'workspace.header.emptySubtitle': string;
   readonly 'workspace.header.participants': string;

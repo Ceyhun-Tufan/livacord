@@ -36,11 +36,6 @@
   color: var(--lc-text-muted);
 }
 
-.lc-connection-strip__meta {
-  border-left: 1px solid var(--lc-border-default);
-  padding-left: 8px;
-}
-
 .lc-user-bar {
   display: flex;
   align-items: center;
