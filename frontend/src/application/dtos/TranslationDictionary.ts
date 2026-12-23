@@ -97,6 +97,10 @@ export interface TranslationDictionary {
   readonly 'auth.register.displayNameLabel': string;
   readonly 'auth.register.displayNamePlaceholder': string;
   readonly 'auth.register.passwordPlaceholder': string;
+  readonly 'auth.register.passwordStrength.label': string;
+  readonly 'auth.register.passwordStrength.weak': string;
+  readonly 'auth.register.passwordStrength.medium': string;
+  readonly 'auth.register.passwordStrength.strong': string;
   readonly 'auth.register.passwordConfirmationLabel': string;
   readonly 'auth.register.passwordConfirmationPlaceholder': string;
   readonly 'auth.register.termsLabel': string;
