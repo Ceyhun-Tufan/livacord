@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { ChevronRight, Menu, PanelRightOpen, X } from 'lucide-react';
 import { Button } from 'truncgil-uxigl/core';
 import { useTranslation } from '@presentation/hooks/useTranslation';
@@ -16,6 +16,8 @@ export interface WorkspaceShellProps {
   readonly drawerFooter?: ReactNode;
   readonly isDrawerOpen?: boolean;
   readonly onToggleDrawer?: () => void;
+  readonly isMobileSidebarOpen?: boolean;
+  readonly onMobileSidebarOpenChange?: (open: boolean) => void;
   readonly isEmbedded?: boolean;
   readonly className?: string;
 }
@@ -35,11 +37,24 @@ export function WorkspaceShell({
   drawerFooter,
   isDrawerOpen = true,
   onToggleDrawer,
+  isMobileSidebarOpen: controlledMobileSidebarOpen,
+  onMobileSidebarOpenChange,
   isEmbedded = false,
   className,
 }: WorkspaceShellProps) {
   const { t } = useTranslation();
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [internalMobileSidebarOpen, setInternalMobileSidebarOpen] = useState(false);
+  const isMobileSidebarControlled = controlledMobileSidebarOpen !== undefined;
+  const isMobileSidebarOpen = controlledMobileSidebarOpen ?? internalMobileSidebarOpen;
+  const setMobileSidebarOpen = useCallback(
+    (next: boolean) => {
+      if (!isMobileSidebarControlled) {
+        setInternalMobileSidebarOpen(next);
+      }
+      onMobileSidebarOpenChange?.(next);
+    },
+    [isMobileSidebarControlled, onMobileSidebarOpenChange],
+  );
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -47,7 +62,7 @@ export function WorkspaceShell({
         return;
       }
       if (isMobileSidebarOpen) {
-        setIsMobileSidebarOpen(false);
+        setMobileSidebarOpen(false);
         return;
       }
       if (
@@ -61,7 +76,13 @@ export function WorkspaceShell({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileSidebarOpen, drawer, isDrawerOpen, onToggleDrawer]);
+  }, [
+    isMobileSidebarOpen,
+    setMobileSidebarOpen,
+    drawer,
+    isDrawerOpen,
+    onToggleDrawer,
+  ]);
 
   const shellClasses = ['lc-shell', isEmbedded ? 'lc-shell--embedded' : '', className ?? '']
     .filter(Boolean)
@@ -88,7 +109,7 @@ export function WorkspaceShell({
         <div
           className="lc-shell__backdrop lc-shell__backdrop--sidebar"
           aria-hidden="true"
-          onClick={() => setIsMobileSidebarOpen(false)}
+          onClick={() => setMobileSidebarOpen(false)}
         />
       ) : null}
 
@@ -107,7 +128,7 @@ export function WorkspaceShell({
                 size="sm"
                 pill
                 iconOnly
-                onClick={() => setIsMobileSidebarOpen((prev) => !prev)}
+                onClick={() => setMobileSidebarOpen(!isMobileSidebarOpen)}
                 aria-label={
                   isMobileSidebarOpen ? t('common.actions.closeMenu') : t('common.actions.openMenu')
                 }

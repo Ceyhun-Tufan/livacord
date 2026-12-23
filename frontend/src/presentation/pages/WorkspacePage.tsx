@@ -138,6 +138,8 @@ export function WorkspacePage() {
       }
       isDrawerOpen={state.isDrawerOpen}
       onToggleDrawer={isCallRoom ? state.toggleDrawer : undefined}
+      isMobileSidebarOpen={state.isMobileSidebarOpen}
+      onMobileSidebarOpenChange={state.setMobileSidebarOpen}
     />
   );
 }

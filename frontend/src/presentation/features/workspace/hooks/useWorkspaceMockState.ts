@@ -14,6 +14,8 @@ export interface WorkspaceMockState {
   readonly isCameraOn: boolean;
   readonly isScreenSharing: boolean;
   readonly isDrawerOpen: boolean;
+  readonly isMobileSidebarOpen: boolean;
+  readonly setMobileSidebarOpen: (open: boolean) => void;
   readonly selectedDevices: WorkspaceSelectedDevices;
   readonly selectRoom: (roomId: string) => void;
   readonly toggleMic: () => void;
@@ -36,6 +38,7 @@ export function useWorkspaceMockState(): WorkspaceMockState {
   const [isCameraOn, setIsCameraOn] = useState(true);
   const [isScreenSharing, setIsScreenSharing] = useState(true);
   const [isDrawerOpen, setIsDrawerOpen] = useState(resolveDesktopDrawerOpen);
+  const [isMobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [selectedDevices, setSelectedDevices] = useState<WorkspaceSelectedDevices>(
     workspaceFixtures.selectedDevices,
   );
@@ -76,9 +79,16 @@ export function useWorkspaceMockState(): WorkspaceMockState {
     ];
   }, [activeParticipants, activeRoomId, activeRoomKind, isScreenSharing]);
 
-  const selectRoom = useCallback((roomId: string) => {
-    setActiveRoomId(roomId);
-  }, []);
+  const selectRoom = useCallback(
+    (roomId: string) => {
+      if (roomId !== activeRoomId) {
+        setIsScreenSharing(false);
+      }
+      setActiveRoomId(roomId);
+      setMobileSidebarOpen(false);
+    },
+    [activeRoomId],
+  );
 
   const toggleMic = useCallback(() => setIsMicOn((prev) => !prev), []);
   const toggleCamera = useCallback(() => setIsCameraOn((prev) => !prev), []);
@@ -102,6 +112,8 @@ export function useWorkspaceMockState(): WorkspaceMockState {
     isCameraOn,
     isScreenSharing,
     isDrawerOpen,
+    isMobileSidebarOpen,
+    setMobileSidebarOpen,
     selectedDevices,
     selectRoom,
     toggleMic,
