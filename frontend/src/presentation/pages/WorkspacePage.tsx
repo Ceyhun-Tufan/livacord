@@ -122,16 +122,22 @@ export function WorkspacePage() {
           />
         ) : undefined
       }
-      drawerHeader={<strong className="lc-drawer-title">{t('workspace.drawer.title')}</strong>}
-      drawer={<WorkspaceDrawerPlaceholder />}
+      drawerHeader={
+        isCallRoom ? (
+          <strong className="lc-drawer-title">{t('workspace.drawer.title')}</strong>
+        ) : undefined
+      }
+      drawer={isCallRoom ? <WorkspaceDrawerPlaceholder /> : undefined}
       drawerFooter={
-        <div className="lc-composer-placeholder" aria-hidden="true">
-          <span>{t('workspace.drawer.composerPlaceholder')}</span>
-          <Send size={15} />
-        </div>
+        isCallRoom ? (
+          <div className="lc-composer-placeholder" aria-hidden="true">
+            <span>{t('workspace.drawer.composerPlaceholder')}</span>
+            <Send size={15} />
+          </div>
+        ) : undefined
       }
       isDrawerOpen={state.isDrawerOpen}
-      onToggleDrawer={state.toggleDrawer}
+      onToggleDrawer={isCallRoom ? state.toggleDrawer : undefined}
     />
   );
 }
