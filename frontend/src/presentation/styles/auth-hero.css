@@ -143,6 +143,10 @@
     align-items: center;
   }
 
+  .lc-auth-hero__title-lead {
+    white-space: normal;
+  }
+
   .lc-auth-hero__mascot,
   .lc-auth-features {
     display: none;
