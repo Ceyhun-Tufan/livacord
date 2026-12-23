@@ -14,6 +14,12 @@
   min-width: 220px;
 }
 
+.lc-device-popover__title {
+  color: var(--lc-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .lc-device-popover__group {
   display: flex;
   flex-direction: column;

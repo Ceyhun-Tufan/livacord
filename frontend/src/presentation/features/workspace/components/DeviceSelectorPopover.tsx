@@ -98,7 +98,7 @@ export function DeviceSelectorPopover({
         </Tooltip>
       }
       content={content}
-      title={title}
+      title={<span className="lc-device-popover__title">{title}</span>}
       open={isOpen}
       onOpenChange={setIsOpen}
       placement="top"
