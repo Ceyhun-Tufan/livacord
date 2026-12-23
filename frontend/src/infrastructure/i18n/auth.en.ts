@@ -24,6 +24,8 @@ export const authMessagesEn = {
   'auth.login.inviteLink': 'Join with invite link',
   'auth.login.providerSoonTitle': 'Coming soon',
   'auth.login.providerSoonMessage': 'This sign-in method will be available in a later release.',
+  'auth.login.noAccount': 'Don\'t have an account?',
+  'auth.login.registerLink': 'Sign up',
   'auth.login.successTitle': 'Signed in',
   'auth.login.successMessage': 'Redirecting you to your workspace.',
   'auth.error.emailRequired': 'Email is required.',

@@ -80,6 +80,8 @@ export interface TranslationDictionary {
   readonly 'auth.login.inviteLink': string;
   readonly 'auth.login.providerSoonTitle': string;
   readonly 'auth.login.providerSoonMessage': string;
+  readonly 'auth.login.noAccount': string;
+  readonly 'auth.login.registerLink': string;
   readonly 'auth.login.successTitle': string;
   readonly 'auth.login.successMessage': string;
   readonly 'auth.error.emailRequired': string;

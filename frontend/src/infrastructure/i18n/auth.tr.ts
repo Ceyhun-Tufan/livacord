@@ -24,6 +24,8 @@ export const authMessagesTr = {
   'auth.login.inviteLink': 'Davet bağlantısı ile katıl',
   'auth.login.providerSoonTitle': 'Yakında',
   'auth.login.providerSoonMessage': 'Bu giriş yöntemi sonraki sürümde aktif olacak.',
+  'auth.login.noAccount': 'Hesabınız yok mu?',
+  'auth.login.registerLink': 'Kayıt olun',
   'auth.login.successTitle': 'Giriş başarılı',
   'auth.login.successMessage': 'Çalışma alanına yönlendiriliyorsunuz.',
   'auth.error.emailRequired': 'E-posta adresi zorunludur.',

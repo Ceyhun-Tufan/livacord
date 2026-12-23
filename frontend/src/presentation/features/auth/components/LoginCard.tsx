@@ -1,5 +1,5 @@
 import { Lock, Mail } from 'lucide-react';
-import { Button, Input } from 'truncgil-uxigl/core';
+import { Button, Input, useToast } from 'truncgil-uxigl/core';
 import type { UserSession } from '@domain/entities/UserSession';
 import { BrandLogo } from '@presentation/components/common';
 import { useTranslation } from '@presentation/hooks/useTranslation';
@@ -8,11 +8,26 @@ import { AuthProviderButtons } from './AuthProviderButtons';
 
 export interface LoginCardProps {
   readonly onSignedIn: (session: UserSession) => void;
+  /** Opens the registration screen; until #11 ships it falls back to a "coming soon" toast. */
+  readonly onRequestRegister?: () => void;
 }
 
-export function LoginCard({ onSignedIn }: LoginCardProps) {
+export function LoginCard({ onSignedIn, onRequestRegister }: LoginCardProps) {
   const { t } = useTranslation();
+  const { notify } = useToast();
   const form = useSignInForm(onSignedIn);
+
+  const handleRegisterClick = () => {
+    if (onRequestRegister) {
+      onRequestRegister();
+      return;
+    }
+    notify({
+      title: t('auth.login.providerSoonTitle'),
+      description: t('auth.login.providerSoonMessage'),
+      tone: 'info',
+    });
+  };
 
   return (
     <div className="lc-auth-card">
@@ -72,6 +87,20 @@ export function LoginCard({ onSignedIn }: LoginCardProps) {
       </form>
 
       <AuthProviderButtons isDisabled={form.isSubmitting} />
+
+      <p className="lc-auth-card__footer">
+        {t('auth.login.noAccount')}
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="lc-auth-link"
+          disabled={form.isSubmitting}
+          onClick={handleRegisterClick}
+        >
+          {t('auth.login.registerLink')}
+        </Button>
+      </p>
     </div>
   );
 }
