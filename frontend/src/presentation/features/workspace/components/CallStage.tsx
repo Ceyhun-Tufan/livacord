@@ -54,9 +54,9 @@ export function CallStage({
   }
 
   if (layout.mode === 'spotlight' && spotlightSession) {
-    const presenter =
-      participants.find((participant) => participant.id === spotlightSession.participantId) ??
-      participants[0];
+    const presenter = participants.find(
+      (participant) => participant.id === spotlightSession.participantId,
+    );
 
     if (presenter) {
       return (

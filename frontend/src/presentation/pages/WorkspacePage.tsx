@@ -38,7 +38,7 @@ export function WorkspacePage() {
 
   const activeRoomKind = activeRoom?.kind ?? null;
   const isCallRoom = activeRoom !== undefined && activeRoom.kind !== 'text';
-  const canShareScreen = activeRoomKind === 'voice' || activeRoomKind === 'video';
+  const canShareScreen = isCallRoom;
   const isSpotlight = selectStageLayout(state.screenShares).mode === 'spotlight';
 
   const handleCreateRoom = useCallback(() => {

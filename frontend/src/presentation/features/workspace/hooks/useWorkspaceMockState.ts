@@ -54,7 +54,7 @@ export function useWorkspaceMockState(): WorkspaceMockState {
   }, [activeRoomId, activeRoomKind]);
 
   const screenShares = useMemo<readonly ScreenShareSession[]>(() => {
-    const supportsScreenShare = activeRoomKind === 'voice' || activeRoomKind === 'video';
+    const supportsScreenShare = activeRoomKind !== null && activeRoomKind !== 'text';
     if (!isScreenSharing || !supportsScreenShare || !activeRoomId || activeParticipants.length === 0) {
       return [];
     }
@@ -101,6 +101,8 @@ export function useWorkspaceMockState(): WorkspaceMockState {
 
   const leaveRoom = useCallback(() => {
     setActiveRoomId(null);
+    setIsMicOn(true);
+    setIsCameraOn(true);
     setIsScreenSharing(false);
   }, []);
 
