@@ -1,0 +1,187 @@
+/* ScreenShare Spotlight Surface & Participant Strip (Mockup 02) */
+.lc-screenshare {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.lc-screenshare__surface {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--lc-radius-md);
+  border: 1px solid var(--lc-border-default);
+  background: linear-gradient(135deg, var(--lc-bg-elevated), var(--lc-bg-surface));
+  box-shadow: var(--lc-shadow-card);
+}
+
+.lc-screenshare__window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--lc-border-subtle);
+  background: var(--lc-bg-glass);
+}
+
+.lc-screenshare__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.lc-screenshare__dot--magenta {
+  background: var(--lc-magenta);
+}
+
+.lc-screenshare__dot--amber {
+  background: var(--lc-amber);
+}
+
+.lc-screenshare__dot--emerald {
+  background: var(--lc-emerald);
+}
+
+.lc-screenshare__canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+  height: calc(100% - 34px);
+  padding: 54px 18px 18px;
+}
+
+.lc-screenshare__code {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--lc-radius-sm);
+  background: var(--lc-bg-glass);
+  border: 1px solid var(--lc-border-subtle);
+}
+
+.lc-screenshare__code-line {
+  height: 8px;
+  border-radius: var(--lc-radius-pill);
+  background: var(--lc-border-default);
+}
+
+.lc-screenshare__code-line:nth-child(3n + 1) {
+  width: 84%;
+  background: var(--lc-bg-active);
+}
+
+.lc-screenshare__code-line:nth-child(3n + 2) {
+  width: 58%;
+}
+
+.lc-screenshare__code-line:nth-child(3n) {
+  width: 70%;
+  background: var(--lc-bg-active);
+}
+
+.lc-screenshare__preview-panel {
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid var(--lc-border-subtle);
+  background:
+    linear-gradient(160deg, var(--lc-bg-active), transparent 55%),
+    var(--lc-bg-glass);
+}
+
+.lc-screenshare__overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  border-radius: var(--lc-radius-pill);
+  border: 1px solid var(--lc-border-subtle);
+  background: var(--lc-bg-glass-strong);
+  backdrop-filter: blur(12px);
+}
+
+.lc-screenshare__presenter {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lc-text-primary);
+}
+
+/* Participant Strip */
+.lc-screenshare-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lc-screenshare-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 104px;
+  padding: 10px 12px;
+  border-radius: var(--lc-radius-md);
+  border: 1px solid var(--lc-border-subtle);
+  background: linear-gradient(160deg, var(--lc-bg-elevated), var(--lc-bg-surface));
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lc-screenshare-card--speaking {
+  border-color: var(--lc-speaking-border);
+  box-shadow: var(--lc-speaking-glow);
+}
+
+.lc-screenshare-card__media {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lc-screenshare-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--lc-text-secondary);
+}
+
+.lc-screenshare-card__mic {
+  flex-shrink: 0;
+  color: var(--lc-text-muted);
+}
+
+.lc-screenshare-card__mic--muted {
+  color: var(--lc-magenta);
+}
+
+.lc-screenshare-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--lc-text-primary);
+}
+
+@media (max-width: 1100px) {
+  .lc-screenshare-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .lc-screenshare-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
