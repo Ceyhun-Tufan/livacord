@@ -14,14 +14,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  padding: 7px 10px;
+  padding: 7px 8px;
   border: 1px solid transparent;
   border-radius: var(--lc-radius-sm);
   background: transparent;
   color: var(--lc-text-secondary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -42,7 +42,7 @@
 .lc-room-row__main {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -64,7 +64,7 @@
 .lc-room-row__actions {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
