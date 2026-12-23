@@ -8,6 +8,7 @@ import '@presentation/styles/workspace.css';
 import '@presentation/styles/room-sidebar.css';
 import '@presentation/styles/screen-share.css';
 import '@presentation/styles/call-stage.css';
+import '@presentation/styles/media-control-bar.css';
 import '@presentation/styles/auth-hero.css';
 import '@presentation/styles/auth-card.css';
 import '@presentation/styles/mobile.css';
