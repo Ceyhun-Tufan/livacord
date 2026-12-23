@@ -37,7 +37,15 @@ export function LoginCard({ onSignedIn, onRequestRegister }: LoginCardProps) {
         <p className="lc-auth-card__subtitle">{t('auth.login.subtitle')}</p>
       </header>
 
-      <form className="lc-auth-form" aria-label={t('auth.aria.loginForm')} noValidate onSubmit={form.submit}>
+      {/* uxigl Input does not expose `autoComplete`; the form-level hint plus `name`/`type`
+          lets browsers and password managers recognise the email and current-password fields. */}
+      <form
+        className="lc-auth-form"
+        aria-label={t('auth.aria.loginForm')}
+        autoComplete="on"
+        noValidate
+        onSubmit={form.submit}
+      >
         <Input
           name="email"
           type="email"
