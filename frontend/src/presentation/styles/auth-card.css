@@ -101,6 +101,20 @@
   color: var(--lc-sky);
 }
 
+/* Register */
+.lc-auth-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lc-auth-field-error {
+  margin: 0;
+  color: var(--lc-danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 /* Footer */
 .lc-auth-card__footer {
   display: flex;
