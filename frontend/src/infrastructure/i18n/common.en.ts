@@ -11,6 +11,7 @@ export const commonMessagesEn = {
   'common.status.away': 'Away',
   'common.status.offline': 'Offline',
   'common.status.live': 'LIVE',
+  'common.status.muted': 'Muted',
   'common.status.private': 'Private Room',
   'common.status.admin': 'Room Admin',
   'common.status.connected': 'Connected',

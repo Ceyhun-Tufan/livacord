@@ -11,6 +11,7 @@ export const commonMessagesTr = {
   'common.status.away': 'Uzakta',
   'common.status.offline': 'Çevrimdışı',
   'common.status.live': 'CANLI',
+  'common.status.muted': 'Susturuldu',
   'common.status.private': 'Gizli Oda',
   'common.status.admin': 'Oda Yöneticisi',
   'common.status.connected': 'Bağlı',
