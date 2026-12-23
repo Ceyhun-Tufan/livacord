@@ -1,9 +1,10 @@
-export type AppRoute = 'login' | 'workspace';
+export type AppRoute = 'login' | 'register' | 'workspace';
 
 export const DEFAULT_APP_ROUTE: AppRoute = 'login';
 
 export const APP_ROUTE_HASHES: Record<AppRoute, string> = {
   login: '#/login',
+  register: '#/register',
   workspace: '#/workspace',
 };
 

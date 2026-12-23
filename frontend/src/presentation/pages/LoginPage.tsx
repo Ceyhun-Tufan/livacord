@@ -8,9 +8,10 @@ import { useTranslation } from '@presentation/hooks/useTranslation';
 
 export interface LoginPageProps {
   readonly onSignedIn: (session: UserSession) => void;
+  readonly onRequestRegister?: () => void;
 }
 
-export function LoginPage({ onSignedIn }: LoginPageProps) {
+export function LoginPage({ onSignedIn, onRequestRegister }: LoginPageProps) {
   const { t } = useTranslation();
   const { notify } = useToast();
 
@@ -34,7 +35,7 @@ export function LoginPage({ onSignedIn }: LoginPageProps) {
       </div>
       <AuthHero />
       <main className="lc-auth-main">
-        <LoginCard onSignedIn={handleSignedIn} />
+        <LoginCard onSignedIn={handleSignedIn} onRequestRegister={onRequestRegister} />
       </main>
     </div>
   );

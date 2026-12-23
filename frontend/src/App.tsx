@@ -5,27 +5,32 @@ import { useAuthSession } from '@presentation/features/auth/hooks/useAuthSession
 import { useAppRoute } from '@presentation/hooks/useAppRoute';
 import { BootstrapPreviewPage } from '@presentation/pages/BootstrapPreviewPage';
 import { LoginPage } from '@presentation/pages/LoginPage';
-import { requiresAuthentication } from '@presentation/routing/appRoutes';
+import { RegisterPage } from '@presentation/pages/RegisterPage';
 
 export function App() {
   const { route, navigate } = useAppRoute();
   const { isAuthenticated, startSession } = useAuthSession();
 
-  const handleSignedIn = useCallback(
+  const enterWorkspace = useCallback(
     (session: UserSession) => {
       startSession(session);
       navigate('workspace');
     },
     [navigate, startSession],
   );
-  const redirectToLogin = useCallback(() => navigate('login'), [navigate]);
+  const goToLogin = useCallback(() => navigate('login'), [navigate]);
+  const goToRegister = useCallback(() => navigate('register'), [navigate]);
 
-  if (!requiresAuthentication(route)) {
-    return <LoginPage onSignedIn={handleSignedIn} />;
+  if (route === 'login') {
+    return <LoginPage onSignedIn={enterWorkspace} onRequestRegister={goToRegister} />;
+  }
+
+  if (route === 'register') {
+    return <RegisterPage onRegistered={enterWorkspace} onRequestLogin={goToLogin} />;
   }
 
   return (
-    <AuthGuard isAuthenticated={isAuthenticated} onUnauthenticated={redirectToLogin}>
+    <AuthGuard isAuthenticated={isAuthenticated} onUnauthenticated={goToLogin}>
       <BootstrapPreviewPage />
     </AuthGuard>
   );
