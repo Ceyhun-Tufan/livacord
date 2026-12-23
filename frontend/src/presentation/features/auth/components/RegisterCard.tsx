@@ -5,6 +5,7 @@ import type { UserSession } from '@domain/entities/UserSession';
 import { BrandLogo } from '@presentation/components/common';
 import { useTranslation } from '@presentation/hooks/useTranslation';
 import { useRegisterForm } from '../hooks/useRegisterForm';
+import { PasswordStrengthMeter } from './PasswordStrengthMeter';
 
 export interface RegisterCardProps {
   readonly onRegistered: (session: UserSession) => void;
@@ -73,6 +74,7 @@ export function RegisterCard({ onRegistered, onRequestLogin }: RegisterCardProps
           revealablePassword
           required
         />
+        <PasswordStrengthMeter password={values.password} />
         <Input
           name="confirm-password"
           type="password"
