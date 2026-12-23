@@ -40,13 +40,19 @@ export function useWorkspaceMockState(): WorkspaceMockState {
     workspaceFixtures.selectedDevices,
   );
 
-  const activeParticipants = useMemo<readonly Participant[]>(
-    () => (activeRoomId ? (workspaceFixtures.participantsByRoom[activeRoomId] ?? []) : []),
-    [activeRoomId],
-  );
+  const activeRoom = workspaceFixtures.rooms.find((room) => room.id === activeRoomId);
+  const activeRoomKind = activeRoom?.kind ?? null;
+
+  const activeParticipants = useMemo<readonly Participant[]>(() => {
+    if (!activeRoomId || !activeRoomKind || activeRoomKind === 'text') {
+      return [];
+    }
+    return workspaceFixtures.participantsByRoom[activeRoomId] ?? [];
+  }, [activeRoomId, activeRoomKind]);
 
   const screenShares = useMemo<readonly ScreenShareSession[]>(() => {
-    if (!isScreenSharing || !activeRoomId || activeParticipants.length === 0) {
+    const supportsScreenShare = activeRoomKind === 'voice' || activeRoomKind === 'video';
+    if (!isScreenSharing || !supportsScreenShare || !activeRoomId || activeParticipants.length === 0) {
       return [];
     }
 
@@ -68,7 +74,7 @@ export function useWorkspaceMockState(): WorkspaceMockState {
         participantId: presenter.id,
       },
     ];
-  }, [activeParticipants, activeRoomId, isScreenSharing]);
+  }, [activeParticipants, activeRoomId, activeRoomKind, isScreenSharing]);
 
   const selectRoom = useCallback((roomId: string) => {
     setActiveRoomId(roomId);

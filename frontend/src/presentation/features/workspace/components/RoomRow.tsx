@@ -28,10 +28,11 @@ function RoomKindIcon({ kind }: { readonly kind: RoomKind }) {
 export function RoomRow({ room, label, isActive, participants, onSelect }: RoomRowProps) {
   const { t } = useTranslation();
   const isDirect = room.kind === 'p2p';
+  const isMediaRoom = room.kind === 'voice' || room.kind === 'video';
   const peer = isDirect ? participants[0] : undefined;
   const isPrivateRoom = room.visibility === 'private' && !isDirect;
-  const showLiveBadge = isActive && !isDirect;
-  const showMembers = isActive && !isDirect && participants.length > 0;
+  const showLiveBadge = isActive && isMediaRoom;
+  const showMembers = isActive && isMediaRoom && participants.length > 0;
 
   const buttonClasses = ['lc-room-row__button', isActive ? 'lc-room-row__button--active' : '']
     .filter(Boolean)

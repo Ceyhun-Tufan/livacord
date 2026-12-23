@@ -36,6 +36,9 @@ export function WorkspacePage() {
       )
     : undefined;
 
+  const activeRoomKind = activeRoom?.kind ?? null;
+  const isCallRoom = activeRoom !== undefined && activeRoom.kind !== 'text';
+  const canShareScreen = activeRoomKind === 'voice' || activeRoomKind === 'video';
   const isSpotlight = selectStageLayout(state.screenShares).mode === 'spotlight';
 
   const handleCreateRoom = useCallback(() => {
@@ -87,6 +90,7 @@ export function WorkspacePage() {
       header={
         <WorkspaceHeader
           roomLabel={roomLabel}
+          roomKind={activeRoomKind}
           participantCount={state.activeParticipants.length}
           isSpotlight={isSpotlight}
         />
@@ -94,25 +98,29 @@ export function WorkspacePage() {
       stage={
         <CallStage
           activeRoomId={state.activeRoomId}
+          activeRoomKind={activeRoomKind}
           participants={state.activeParticipants}
           screenShares={state.screenShares}
         />
       }
       controlBar={
-        <MediaControlBar
-          isMicOn={state.isMicOn}
-          isCameraOn={state.isCameraOn}
-          isScreenSharing={state.isScreenSharing}
-          isDrawerOpen={state.isDrawerOpen}
-          devices={workspaceFixtures.devices}
-          selectedDevices={state.selectedDevices}
-          onToggleMic={state.toggleMic}
-          onToggleCamera={state.toggleCamera}
-          onToggleScreenShare={state.toggleScreenShare}
-          onSelectDevice={handleSelectDevice}
-          onToggleDrawer={state.toggleDrawer}
-          onLeave={handleLeave}
-        />
+        isCallRoom ? (
+          <MediaControlBar
+            isMicOn={state.isMicOn}
+            isCameraOn={state.isCameraOn}
+            isScreenSharing={state.isScreenSharing}
+            canShareScreen={canShareScreen}
+            isDrawerOpen={state.isDrawerOpen}
+            devices={workspaceFixtures.devices}
+            selectedDevices={state.selectedDevices}
+            onToggleMic={state.toggleMic}
+            onToggleCamera={state.toggleCamera}
+            onToggleScreenShare={state.toggleScreenShare}
+            onSelectDevice={handleSelectDevice}
+            onToggleDrawer={state.toggleDrawer}
+            onLeave={handleLeave}
+          />
+        ) : undefined
       }
       drawerHeader={<strong className="lc-drawer-title">{t('workspace.drawer.title')}</strong>}
       drawer={<WorkspaceDrawerPlaceholder />}

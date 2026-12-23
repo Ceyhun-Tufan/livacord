@@ -35,6 +35,11 @@
   color: var(--lc-sky);
 }
 
+.lc-empty-stage__icon--text {
+  background: var(--lc-badge-violet-bg);
+  color: var(--lc-badge-violet-fg);
+}
+
 .lc-empty-stage__title {
   margin: 4px 0 0;
   font-size: 17px;

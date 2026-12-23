@@ -21,6 +21,7 @@ export interface MediaControlBarProps {
   readonly isMicOn: boolean;
   readonly isCameraOn: boolean;
   readonly isScreenSharing: boolean;
+  readonly canShareScreen: boolean;
   readonly isDrawerOpen: boolean;
   readonly devices: WorkspaceDevices;
   readonly selectedDevices: WorkspaceSelectedDevices;
@@ -36,6 +37,7 @@ export function MediaControlBar({
   isMicOn,
   isCameraOn,
   isScreenSharing,
+  canShareScreen,
   isDrawerOpen,
   devices,
   selectedDevices,
@@ -54,7 +56,8 @@ export function MediaControlBar({
   const cameraLabel = isCameraOn
     ? t('workspace.controls.turnOffCamera')
     : t('workspace.controls.turnOnCamera');
-  const shareLabel = isScreenSharing
+  const isShareActive = canShareScreen && isScreenSharing;
+  const shareLabel = isShareActive
     ? t('workspace.controls.stopScreenShare')
     : t('workspace.controls.startScreenShare');
   const chatLabel = isDrawerOpen
@@ -102,16 +105,17 @@ export function MediaControlBar({
       <Tooltip content={shareLabel}>
         <Button
           type="button"
-          variant={isScreenSharing ? 'filled' : 'glass'}
+          variant={isShareActive ? 'filled' : 'glass'}
           size="sm"
           pill
           iconOnly
           toggleable
-          pressed={isScreenSharing}
+          pressed={isShareActive}
           onPressedChange={onToggleScreenShare}
+          disabled={!canShareScreen}
           aria-label={shareLabel}
         >
-          {isScreenSharing ? (
+          {isShareActive ? (
             <MonitorUp size={16} aria-hidden="true" />
           ) : (
             <MonitorOff size={16} aria-hidden="true" />
