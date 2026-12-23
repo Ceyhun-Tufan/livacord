@@ -6,6 +6,7 @@ import { useAppRoute } from '@presentation/hooks/useAppRoute';
 import { BootstrapPreviewPage } from '@presentation/pages/BootstrapPreviewPage';
 import { LoginPage } from '@presentation/pages/LoginPage';
 import { RegisterPage } from '@presentation/pages/RegisterPage';
+import { requiresAuthentication } from '@presentation/routing/appRoutes';
 
 export function App() {
   const { route, navigate } = useAppRoute();
@@ -21,17 +22,17 @@ export function App() {
   const goToLogin = useCallback(() => navigate('login'), [navigate]);
   const goToRegister = useCallback(() => navigate('register'), [navigate]);
 
-  if (route === 'login') {
-    return <LoginPage onSignedIn={enterWorkspace} onRequestRegister={goToRegister} />;
+  if (requiresAuthentication(route)) {
+    return (
+      <AuthGuard isAuthenticated={isAuthenticated} onUnauthenticated={goToLogin}>
+        <BootstrapPreviewPage />
+      </AuthGuard>
+    );
   }
 
   if (route === 'register') {
     return <RegisterPage onRegistered={enterWorkspace} onRequestLogin={goToLogin} />;
   }
 
-  return (
-    <AuthGuard isAuthenticated={isAuthenticated} onUnauthenticated={goToLogin}>
-      <BootstrapPreviewPage />
-    </AuthGuard>
-  );
+  return <LoginPage onSignedIn={enterWorkspace} onRequestRegister={goToRegister} />;
 }
