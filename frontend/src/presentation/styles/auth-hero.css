@@ -27,12 +27,8 @@
 .lc-auth-hero {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
   max-width: 640px;
-}
-
-.lc-auth-hero > .lc-brand-logo {
-  align-self: flex-start;
 }
 
 .lc-auth-hero__intro {
@@ -46,7 +42,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: 24px;
+  min-width: 0;
 }
 
 .lc-auth-hero__badge {
@@ -72,10 +69,14 @@
 
 .lc-auth-hero__title {
   margin: 0;
-  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.lc-auth-hero__title-lead {
+  white-space: nowrap;
 }
 
 .lc-auth-hero__mascot {
@@ -138,10 +139,8 @@
     text-align: center;
   }
 
-  .lc-auth-hero__copy,
-  .lc-auth-hero > .lc-brand-logo {
+  .lc-auth-hero__copy {
     align-items: center;
-    align-self: center;
   }
 
   .lc-auth-hero__mascot,
