@@ -21,6 +21,7 @@ export default defineConfig({
         'src/application/**/*.ts',
         'src/infrastructure/i18n/**/*.ts',
         'src/infrastructure/storage/**/*.ts',
+        'src/infrastructure/auth/**/*.ts',
       ],
       thresholds: {
         lines: 80,
