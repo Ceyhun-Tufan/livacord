@@ -50,6 +50,9 @@ export function MediaControlBar({
 }: MediaControlBarProps) {
   const { t } = useTranslation();
 
+  const micStateLabel = t('workspace.controls.microphone');
+  const cameraStateLabel = t('workspace.controls.camera');
+  const shareStateLabel = t('workspace.controls.screenShare');
   const micLabel = isMicOn
     ? t('workspace.controls.muteMic')
     : t('workspace.controls.unmuteMic');
@@ -76,7 +79,7 @@ export function MediaControlBar({
           toggleable
           pressed={isMicOn}
           onPressedChange={onToggleMic}
-          aria-label={micLabel}
+          aria-label={micStateLabel}
         >
           {isMicOn ? <Mic size={16} aria-hidden="true" /> : <MicOff size={16} aria-hidden="true" />}
         </Button>
@@ -92,7 +95,7 @@ export function MediaControlBar({
           toggleable
           pressed={isCameraOn}
           onPressedChange={onToggleCamera}
-          aria-label={cameraLabel}
+          aria-label={cameraStateLabel}
         >
           {isCameraOn ? (
             <Video size={16} aria-hidden="true" />
@@ -113,7 +116,7 @@ export function MediaControlBar({
           pressed={isShareActive}
           onPressedChange={onToggleScreenShare}
           disabled={!canShareScreen}
-          aria-label={shareLabel}
+          aria-label={shareStateLabel}
         >
           {isShareActive ? (
             <MonitorUp size={16} aria-hidden="true" />

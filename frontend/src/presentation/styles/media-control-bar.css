@@ -12,11 +12,17 @@
   display: none;
 }
 
+.lc-device-selector {
+  display: inline-flex;
+}
+
 .lc-device-popover {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 220px;
+  max-height: min(320px, 55vh);
+  overflow-y: auto;
 }
 
 .lc-device-popover__title {

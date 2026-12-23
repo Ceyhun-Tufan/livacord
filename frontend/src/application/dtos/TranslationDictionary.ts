@@ -44,6 +44,9 @@ export interface TranslationDictionary {
   readonly 'workspace.stage.textChannelDescription': string;
   readonly 'workspace.stage.sharingNow': string;
   readonly 'workspace.stage.screenSharePreview': string;
+  readonly 'workspace.controls.microphone': string;
+  readonly 'workspace.controls.camera': string;
+  readonly 'workspace.controls.screenShare': string;
   readonly 'workspace.controls.muteMic': string;
   readonly 'workspace.controls.unmuteMic': string;
   readonly 'workspace.controls.turnOffCamera': string;
