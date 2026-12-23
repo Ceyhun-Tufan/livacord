@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   APP_ROUTE_HASHES,
   DEFAULT_APP_ROUTE,
+  requiresAuthentication,
   resolveAppRoute,
 } from '@presentation/routing/appRoutes';
 
@@ -20,5 +21,15 @@ describe('resolveAppRoute', () => {
 
   it('uses the login screen as the default route', () => {
     expect(DEFAULT_APP_ROUTE).toBe('login');
+  });
+});
+
+describe('requiresAuthentication', () => {
+  it('protects the workspace route', () => {
+    expect(requiresAuthentication('workspace')).toBe(true);
+  });
+
+  it('keeps the login route public', () => {
+    expect(requiresAuthentication('login')).toBe(false);
   });
 });
