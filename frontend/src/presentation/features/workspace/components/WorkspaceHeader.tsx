@@ -1,7 +1,20 @@
-import { Hash, Volume2 } from 'lucide-react';
+import { Hash, Phone, Volume2 } from 'lucide-react';
 import type { RoomKind } from '@domain/entities/Room';
 import { LocaleToggle, StatusBadge, ThemeToggle } from '@presentation/components/common';
 import { useTranslation } from '@presentation/hooks/useTranslation';
+
+function RoomHeaderIcon({ roomKind }: { readonly roomKind?: RoomKind | null }) {
+  if (roomKind === 'text') {
+    return <Hash size={17} className="lc-stage-icon" aria-hidden="true" />;
+  }
+  if (roomKind === 'p2p') {
+    return <Phone size={17} className="lc-stage-icon" aria-hidden="true" />;
+  }
+  if (roomKind === 'voice' || roomKind === 'video') {
+    return <Volume2 size={17} className="lc-stage-icon" aria-hidden="true" />;
+  }
+  return null;
+}
 
 export interface WorkspaceHeaderProps {
   readonly roomLabel?: string;
@@ -32,13 +45,9 @@ export function WorkspaceHeader({
   return (
     <div className="lc-header-bar">
       <div className="lc-header-title-group">
-        {isTextChannel ? (
-          <Hash size={17} className="lc-stage-icon" aria-hidden="true" />
-        ) : (
-          <Volume2 size={17} className="lc-stage-icon" aria-hidden="true" />
-        )}
+        <RoomHeaderIcon roomKind={roomKind} />
         <div className="lc-stage-heading">
-          <div className="lc-stage-title">{title}</div>
+          <h1 className="lc-stage-title">{title}</h1>
           <div className="lc-stage-subtitle">{subtitle}</div>
         </div>
       </div>

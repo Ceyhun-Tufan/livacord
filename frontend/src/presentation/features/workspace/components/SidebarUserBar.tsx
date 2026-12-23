@@ -1,12 +1,13 @@
-import { Headphones, Mic, Settings } from 'lucide-react';
+import { Headphones, Mic, MicOff, Settings } from 'lucide-react';
 import { AvatarWithPresence, StatusBadge } from '@presentation/components/common';
 import type { WorkspaceLocalUser } from '../workspaceTypes';
 
 export interface SidebarUserBarProps {
   readonly localUser: WorkspaceLocalUser;
+  readonly isMuted?: boolean;
 }
 
-export function SidebarUserBar({ localUser }: SidebarUserBarProps) {
+export function SidebarUserBar({ localUser, isMuted = localUser.isMuted }: SidebarUserBarProps) {
   return (
     <>
       <div className="lc-connection-strip">
@@ -18,7 +19,7 @@ export function SidebarUserBar({ localUser }: SidebarUserBarProps) {
             name={localUser.displayName}
             size="sm"
             status={localUser.presence}
-            isMuted={localUser.isMuted}
+            isMuted={isMuted}
           />
           <div>
             <div className="lc-user-bar__name">{localUser.displayName}</div>
@@ -26,7 +27,11 @@ export function SidebarUserBar({ localUser }: SidebarUserBarProps) {
           </div>
         </div>
         <div className="lc-icon-cluster" aria-hidden="true">
-          <Mic size={15} />
+          {isMuted ? (
+            <MicOff size={15} className="lc-user-bar__mic-muted" />
+          ) : (
+            <Mic size={15} />
+          )}
           <Headphones size={15} />
           <Settings size={15} />
         </div>

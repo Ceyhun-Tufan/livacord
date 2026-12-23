@@ -112,6 +112,7 @@
 }
 
 .lc-stage-title {
+  margin: 0;
   font-weight: 700;
   font-size: 15px;
   line-height: 1.25;
@@ -138,6 +139,10 @@
   align-items: center;
   gap: 6px;
   color: var(--lc-text-secondary);
+}
+
+.lc-user-bar__mic-muted {
+  color: var(--lc-magenta);
 }
 
 /* Workspace Drawer Placeholder (replaced by #13 ChatDrawer) */

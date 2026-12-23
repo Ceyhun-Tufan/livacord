@@ -86,7 +86,9 @@ export function WorkspacePage() {
           onSelectRoom={state.selectRoom}
         />
       }
-      sidebarFooter={<SidebarUserBar localUser={workspaceFixtures.localUser} />}
+      sidebarFooter={
+        <SidebarUserBar localUser={workspaceFixtures.localUser} isMuted={!state.isMicOn} />
+      }
       header={
         <WorkspaceHeader
           roomLabel={roomLabel}
