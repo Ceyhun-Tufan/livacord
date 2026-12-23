@@ -115,10 +115,6 @@
   .lc-stage-title {
     font-size: 14px;
   }
-
-  .lc-stage-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
