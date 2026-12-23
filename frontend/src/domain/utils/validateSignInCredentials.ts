@@ -17,14 +17,14 @@ export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-function validateEmail(email: string): EmailValidationError | undefined {
+export function validateEmail(email: string): EmailValidationError | undefined {
   if (email.length === 0) {
     return 'emailRequired';
   }
   return EMAIL_PATTERN.test(email) ? undefined : 'emailInvalid';
 }
 
-function validatePassword(password: string): PasswordValidationError | undefined {
+export function validatePassword(password: string): PasswordValidationError | undefined {
   if (password.length === 0) {
     return 'passwordRequired';
   }
