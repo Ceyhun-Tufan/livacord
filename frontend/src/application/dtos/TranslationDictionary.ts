@@ -38,8 +38,11 @@ export interface TranslationDictionary {
   readonly 'workspace.header.emptySubtitle': string;
   readonly 'workspace.header.participants': string;
   readonly 'workspace.header.participantsOne': string;
+  readonly 'workspace.header.textChannel': string;
   readonly 'workspace.stage.emptyTitle': string;
   readonly 'workspace.stage.emptyDescription': string;
+  readonly 'workspace.stage.textChannelTitle': string;
+  readonly 'workspace.stage.textChannelDescription': string;
   readonly 'workspace.stage.sharingNow': string;
   readonly 'workspace.stage.screenSharePreview': string;
   readonly 'workspace.controls.muteMic': string;
