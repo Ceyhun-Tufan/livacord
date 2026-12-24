@@ -25,7 +25,7 @@ export function CallStage({
 
   if (!activeRoomId) {
     return (
-      <section className="lc-call-stage lc-call-stage--empty">
+      <section className="lc-call-stage lc-call-stage--empty" data-stage-layout="empty">
         <div className="lc-empty-stage lc-surface-card">
           <span className="lc-empty-stage__icon" aria-hidden="true">
             <MonitorPlay size={22} />
