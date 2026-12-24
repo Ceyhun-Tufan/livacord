@@ -54,9 +54,14 @@
 }
 
 .lc-avatar-grid {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
 }
 
 .lc-avatar-grid__tile {
@@ -65,8 +70,8 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 150px;
-  padding: 16px;
+  min-height: 190px;
+  padding: 20px;
   border-radius: var(--lc-radius-md);
   border: 1px solid var(--lc-border-subtle);
   background: linear-gradient(160deg, var(--lc-bg-elevated), var(--lc-bg-surface));
@@ -91,7 +96,9 @@
 @media (max-width: 560px) {
   .lc-avatar-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
     gap: 8px;
+    max-width: none;
   }
 
   .lc-avatar-grid__tile {
