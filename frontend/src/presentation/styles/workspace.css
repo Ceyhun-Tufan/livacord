@@ -1,4 +1,4 @@
-/* Flat Sidebar List & Footer Helpers (Mockup 02) */
+/* Sidebar List & Footer Helpers (Mockup 02) */
 .lc-section-label {
   margin: 0 0 6px;
   padding: 0 6px;
@@ -7,31 +7,6 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--lc-text-muted);
-}
-
-.lc-channel-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: var(--lc-radius-sm);
-  color: var(--lc-text-secondary);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.lc-channel-row--active {
-  background: var(--lc-bg-channel-active);
-  color: var(--lc-text-primary);
-  font-weight: 600;
-}
-
-.lc-channel-row__name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
 }
 
 .lc-member-list {
@@ -61,11 +36,6 @@
   color: var(--lc-text-muted);
 }
 
-.lc-connection-strip__meta {
-  border-left: 1px solid var(--lc-border-default);
-  padding-left: 8px;
-}
-
 .lc-user-bar {
   display: flex;
   align-items: center;
@@ -93,54 +63,7 @@
   font-family: var(--lc-font-mono);
 }
 
-/* Preview Stage & Composer Helpers */
-.lc-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.lc-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-}
-
-.lc-stage-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.lc-preview-box {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.lc-token-swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 9px;
-  border-radius: var(--lc-radius-xs);
-  border: 1px solid var(--lc-border-subtle);
-  background: var(--lc-bg-elevated);
-  font-family: var(--lc-font-mono);
-  font-size: 11px;
-}
-
-.lc-token-swatch__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
+/* Drawer Composer Placeholder (replaced by #13 ChatDrawer) */
 .lc-composer-placeholder {
   display: flex;
   align-items: center;
@@ -154,6 +77,7 @@
   font-size: 13px;
 }
 
+/* Workspace Header Bar */
 .lc-header-bar {
   display: flex;
   align-items: center;
@@ -188,6 +112,7 @@
 }
 
 .lc-stage-title {
+  margin: 0;
   font-weight: 700;
   font-size: 15px;
   line-height: 1.25;
@@ -205,45 +130,39 @@
   text-overflow: ellipsis;
 }
 
-.lc-hero-title {
-  margin: 0;
-  font-size: 20px;
-}
-
-.lc-hero-subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: var(--lc-text-secondary);
-}
-
-.lc-pinned-card__title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.lc-pinned-card__list {
-  font-size: 12px;
-  color: var(--lc-text-secondary);
-  line-height: 1.6;
-}
-
 .lc-drawer-title {
   font-size: 15px;
-}
-
-.lc-drawer-hint {
-  margin: 0;
-  font-size: 13px;
-  color: var(--lc-text-muted);
 }
 
 .lc-icon-cluster {
   display: flex;
   align-items: center;
   gap: 6px;
+  color: var(--lc-text-secondary);
+}
+
+.lc-user-bar__mic-muted {
+  color: var(--lc-magenta);
+}
+
+/* Workspace Drawer Placeholder (replaced by #13 ChatDrawer) */
+.lc-drawer-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.lc-drawer-placeholder__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lc-text-primary);
+}
+
+.lc-drawer-placeholder__body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--lc-text-secondary);
 }

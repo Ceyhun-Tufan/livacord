@@ -55,8 +55,8 @@ export function AvatarWithPresence({
       {isMuted ? (
         <span
           className="lc-avatar-presence__flag lc-avatar-presence__flag--muted"
-          title={t('workspace.preview.mutedLabel')}
-          aria-label={t('workspace.preview.mutedLabel')}
+          title={t('common.status.muted')}
+          aria-label={t('common.status.muted')}
         >
           <MicOff size={10} aria-hidden="true" />
         </span>

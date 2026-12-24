@@ -3,6 +3,10 @@ import { ThemeProvider, ToastProvider, useOptionalTheme } from 'truncgil-uxigl/c
 import type { TranslationKey } from '@application/dtos/TranslationDictionary';
 import type { LocaleCode, ThemeMode, ThemePreference } from '@domain/entities/Preferences';
 import { type AppContainer, appContainer } from '@infrastructure/di/container';
+import {
+  interpolateMessage,
+  type TranslationParams,
+} from '@infrastructure/i18n/interpolateMessage';
 import { LIVACORD_PALETTE, LIVACORD_PALETTE_ID } from '@infrastructure/theme/livacordPalette';
 import { WorkspaceContext, type WorkspaceContextValue } from './WorkspaceContext';
 
@@ -101,7 +105,11 @@ function WorkspaceStateBridge({
     setLocaleState((prev) => resolvedContainer.switchLocaleUseCase.toggle(prev));
   }, [resolvedContainer]);
 
-  const t = useCallback((key: TranslationKey) => dictionary[key], [dictionary]);
+  const t = useCallback(
+    (key: TranslationKey, params?: TranslationParams) =>
+      interpolateMessage(dictionary[key], params),
+    [dictionary],
+  );
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({

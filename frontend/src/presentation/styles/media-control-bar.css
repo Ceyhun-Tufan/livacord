@@ -1,0 +1,83 @@
+/* Media Control Bar & Device Selector Popover */
+.lc-media-control-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* uxigl toggleable buttons inject a status dot that pushes icon-only glyphs off-center. */
+.lc-media-control-bar .uxu-btn__status-dot {
+  display: none;
+}
+
+.lc-device-selector {
+  display: inline-flex;
+}
+
+.lc-device-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+  max-height: min(320px, 55vh);
+  overflow-y: auto;
+}
+
+.lc-device-popover__title {
+  color: var(--lc-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lc-device-popover__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lc-device-popover__label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lc-text-muted);
+}
+
+.lc-device-popover__options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lc-device-popover__option {
+  justify-content: flex-start;
+}
+
+.lc-device-popover__option .uxu-btn__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .lc-media-control-bar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 380px) {
+  .lc-media-control-bar__leave.uxu-btn--sm {
+    width: 34px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .lc-media-control-bar__leave .uxu-btn__label {
+    display: none;
+  }
+}
