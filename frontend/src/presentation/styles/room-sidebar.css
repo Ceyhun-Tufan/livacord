@@ -75,9 +75,32 @@
 }
 
 .lc-member-row__name {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.lc-member-row__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.lc-member-row__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lc-member-row__badge--admin {
+  color: var(--lc-badge-violet-fg);
+}
+
+.lc-member-row__badge--muted {
+  color: var(--lc-magenta);
 }
 
 .lc-rail-item--dashed {

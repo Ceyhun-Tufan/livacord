@@ -1,4 +1,4 @@
-import { Hash, Lock, Video, Volume2 } from 'lucide-react';
+import { Hash, Lock, MicOff, Shield, Video, Volume2 } from 'lucide-react';
 import type { Participant } from '@domain/entities/Participant';
 import type { Room, RoomKind } from '@domain/entities/Room';
 import { AvatarWithPresence, StatusBadge } from '@presentation/components/common';
@@ -53,8 +53,6 @@ export function RoomRow({ room, label, isActive, participants, onSelect }: RoomR
               size="xs"
               status={peer.presence}
               isSpeaking={peer.isSpeaking}
-              isMuted={peer.isMuted}
-              isAdmin={peer.isAdmin}
             />
           ) : (
             <RoomKindIcon kind={room.kind} />
@@ -87,10 +85,30 @@ export function RoomRow({ room, label, isActive, participants, onSelect }: RoomR
                 size="xs"
                 status={participant.presence}
                 isSpeaking={participant.isSpeaking}
-                isMuted={participant.isMuted}
-                isAdmin={participant.isAdmin}
               />
               <span className="lc-member-row__name">{participant.displayName}</span>
+              {participant.isAdmin || participant.isMuted ? (
+                <span className="lc-member-row__badges">
+                  {participant.isAdmin ? (
+                    <span
+                      className="lc-member-row__badge lc-member-row__badge--admin"
+                      title={t('common.status.admin')}
+                      aria-label={t('common.status.admin')}
+                    >
+                      <Shield size={12} aria-hidden="true" />
+                    </span>
+                  ) : null}
+                  {participant.isMuted ? (
+                    <span
+                      className="lc-member-row__badge lc-member-row__badge--muted"
+                      title={t('common.status.muted')}
+                      aria-label={t('common.status.muted')}
+                    >
+                      <MicOff size={12} aria-hidden="true" />
+                    </span>
+                  ) : null}
+                </span>
+              ) : null}
             </div>
           ))}
         </div>
