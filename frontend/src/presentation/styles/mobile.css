@@ -95,11 +95,11 @@
   }
 
   .lc-shell__control-wrap {
-    padding: 4px 10px 12px;
+    padding: 4px 10px max(12px, env(safe-area-inset-bottom));
   }
 
   .lc-shell__control-dock {
-    max-width: 100%;
+    max-width: calc(100vw - 20px);
     flex-wrap: wrap;
     justify-content: center;
     padding: 6px 10px;
@@ -116,6 +116,12 @@
 
   .lc-stage-title {
     font-size: 14px;
+  }
+
+  .lc-shell__control-dock {
+    flex-wrap: nowrap;
+    max-width: calc(100vw - 24px);
+    padding: 6px 8px;
   }
 }
 

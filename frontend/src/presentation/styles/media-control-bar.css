@@ -61,3 +61,23 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+@media (max-width: 480px) {
+  .lc-media-control-bar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 380px) {
+  .lc-media-control-bar__leave.uxu-btn--sm {
+    width: 34px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .lc-media-control-bar__leave .uxu-btn__label {
+    display: none;
+  }
+}

@@ -66,6 +66,7 @@ export function MediaControlBar({
   const chatLabel = isDrawerOpen
     ? t('workspace.controls.closeChat')
     : t('workspace.controls.openChat');
+  const leaveLabel = t('workspace.controls.leave');
 
   return (
     <div className="lc-media-control-bar" role="toolbar">
@@ -147,16 +148,20 @@ export function MediaControlBar({
         </Button>
       </Tooltip>
 
-      <Button
-        type="button"
-        variant="danger"
-        size="sm"
-        pill
-        leadingIcon={<PhoneOff size={14} aria-hidden="true" />}
-        onClick={onLeave}
-      >
-        {t('workspace.controls.leave')}
-      </Button>
+      <Tooltip content={leaveLabel}>
+        <Button
+          type="button"
+          variant="danger"
+          size="sm"
+          pill
+          className="lc-media-control-bar__leave"
+          leadingIcon={<PhoneOff size={14} aria-hidden="true" />}
+          onClick={onLeave}
+          aria-label={leaveLabel}
+        >
+          {leaveLabel}
+        </Button>
+      </Tooltip>
     </div>
   );
 }
