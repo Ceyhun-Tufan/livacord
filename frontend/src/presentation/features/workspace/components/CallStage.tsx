@@ -21,7 +21,7 @@ export function CallStage({
   screenShares,
 }: CallStageProps) {
   const { t } = useTranslation();
-  const { layout, spotlightSession } = useScreenShareSpotlight(screenShares);
+  const spotlight = useScreenShareSpotlight(screenShares, participants);
 
   if (!activeRoomId) {
     return (
@@ -53,22 +53,16 @@ export function CallStage({
     );
   }
 
-  if (layout.mode === 'spotlight' && spotlightSession) {
-    const presenter = participants.find(
-      (participant) => participant.id === spotlightSession.participantId,
+  if (spotlight.isSpotlight) {
+    return (
+      <section className="lc-call-stage" data-stage-layout="spotlight">
+        <ScreenShareView
+          session={spotlight.spotlightSession}
+          presenter={spotlight.presenter}
+          participants={participants}
+        />
+      </section>
     );
-
-    if (presenter) {
-      return (
-        <section className="lc-call-stage" data-stage-layout="spotlight">
-          <ScreenShareView
-            session={spotlightSession}
-            presenter={presenter}
-            participants={participants}
-          />
-        </section>
-      );
-    }
   }
 
   return (

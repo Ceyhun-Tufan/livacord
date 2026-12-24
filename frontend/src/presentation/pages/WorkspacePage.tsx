@@ -1,7 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { Send } from 'lucide-react';
 import { useToast } from 'truncgil-uxigl/core';
-import { selectStageLayout } from '@domain/utils/selectStageLayout';
 import { WorkspaceShell } from '@presentation/components/layout/WorkspaceShell';
 import { CallStage } from '@presentation/features/workspace/components/CallStage';
 import { MediaControlBar } from '@presentation/features/workspace/components/MediaControlBar';
@@ -11,6 +10,7 @@ import { SidebarUserBar } from '@presentation/features/workspace/components/Side
 import { WorkspaceDrawerPlaceholder } from '@presentation/features/workspace/components/WorkspaceDrawerPlaceholder';
 import { WorkspaceHeader } from '@presentation/features/workspace/components/WorkspaceHeader';
 import { WorkspaceRail } from '@presentation/features/workspace/components/WorkspaceRail';
+import { useScreenShareSpotlight } from '@presentation/features/workspace/hooks/useScreenShareSpotlight';
 import { useWorkspaceMockState } from '@presentation/features/workspace/hooks/useWorkspaceMockState';
 import { workspaceFixtures } from '@presentation/features/workspace/mocks/workspaceFixtures';
 import { resolveRoomLabel } from '@presentation/features/workspace/utils/resolveRoomLabel';
@@ -39,7 +39,8 @@ export function WorkspacePage() {
   const activeRoomKind = activeRoom?.kind ?? null;
   const isCallRoom = activeRoom !== undefined && activeRoom.kind !== 'text';
   const canShareScreen = isCallRoom;
-  const isSpotlight = selectStageLayout(state.screenShares).mode === 'spotlight';
+  const spotlight = useScreenShareSpotlight(state.screenShares, state.activeParticipants);
+  const isSpotlight = isCallRoom && spotlight.isSpotlight;
 
   const handleCreateRoom = useCallback(() => {
     notify({
