@@ -21,6 +21,7 @@ export function WorkspacePage() {
   const { t } = useTranslation();
   const { notify } = useToast();
   const state = useWorkspaceMockState();
+  const { selectDevice, leaveRoom } = state;
 
   const activeRoom = useMemo(
     () => workspaceFixtures.rooms.find((room) => room.id === state.activeRoomId),
@@ -52,7 +53,7 @@ export function WorkspacePage() {
 
   const handleSelectDevice = useCallback(
     (category: DeviceCategory, deviceId: string) => {
-      state.selectDevice(category, deviceId);
+      selectDevice(category, deviceId);
       const device = workspaceFixtures.devices[category].find((item) => item.id === deviceId);
       if (device) {
         notify({
@@ -62,17 +63,17 @@ export function WorkspacePage() {
         });
       }
     },
-    [notify, state, t],
+    [notify, selectDevice, t],
   );
 
   const handleLeave = useCallback(() => {
-    state.leaveRoom();
+    leaveRoom();
     notify({
       title: t('workspace.toast.leftTitle'),
       description: t('workspace.toast.leftMessage'),
       tone: 'success',
     });
-  }, [notify, state, t]);
+  }, [notify, leaveRoom, t]);
 
   return (
     <WorkspaceShell
