@@ -3,6 +3,13 @@
   display: inline-flex;
 }
 
+.uxu-popover.lc-moderation-popover {
+  background: var(--lc-bg-surface);
+  border-color: var(--lc-border-default);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--lc-shadow-floating);
+}
+
 .lc-moderation-menu__list {
   display: flex;
   flex-direction: column;
