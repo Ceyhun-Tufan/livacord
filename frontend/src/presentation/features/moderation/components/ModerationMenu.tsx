@@ -191,9 +191,10 @@ export function ModerationMenu({
           onOpenChange={setIsOpen}
           placement="bottom-end"
           triggerMode="click"
-          variant="glass"
+          variant="elevated"
           size="sm"
           role="menu"
+          className="lc-moderation-popover"
           width={236}
         />
       </div>

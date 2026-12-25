@@ -140,7 +140,7 @@ export function DirectCallModal({
         >
           <AvatarWithPresence
             name={session.peerName}
-            size="xl"
+            size="lg"
             status="online"
             isSpeaking={isConnected}
           />
