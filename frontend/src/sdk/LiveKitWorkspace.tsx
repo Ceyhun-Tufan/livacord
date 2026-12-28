@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import type { TranslationKey } from '@application/dtos/TranslationDictionary';
 import { resolveEmbeddedTheme } from '@domain/utils/resolveEmbeddedTheme';
 import {
@@ -6,31 +6,11 @@ import {
   type TranslationParams,
 } from '@infrastructure/i18n/interpolateMessage';
 import { EmbeddedWorkspaceTopbar } from '@presentation/features/embedded/components/EmbeddedWorkspaceTopbar';
+import { useSystemPrefersDark } from '@presentation/hooks/useSystemPrefersDark';
 import { useWorkspaceContext } from '@presentation/hooks/useWorkspaceContext';
 import { WorkspacePage } from '@presentation/pages/WorkspacePage';
 import { WorkspaceContext, type WorkspaceContextValue } from '@presentation/providers/WorkspaceContext';
 import type { LiveKitWorkspaceProps } from './sdkTypes';
-
-function useSystemPrefersDark(): boolean {
-  const [prefersDark, setPrefersDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return true;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return;
-    }
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (event: MediaQueryListEvent) => setPrefersDark(event.matches);
-    media.addEventListener('change', handleChange);
-    return () => media.removeEventListener('change', handleChange);
-  }, []);
-
-  return prefersDark;
-}
 
 /**
  * Native React embeddable Livacord workspace (FR-10, Mockup 04).
@@ -87,7 +67,10 @@ export function LiveKitWorkspace({
         aria-label={t('embedded.portal.ariaWorkspaceHost')}
       >
         {showBrandBar ? (
-          <EmbeddedWorkspaceTopbar rbacScope={rbacScope ?? parent.hostUser?.rbacScope} />
+          <EmbeddedWorkspaceTopbar
+            rbacScope={rbacScope ?? parent.hostUser?.rbacScope}
+            hostDisplayName={parent.hostUser?.displayName}
+          />
         ) : null}
         <div className="lc-sdk-workspace__body">
           <WorkspacePage />
