@@ -2,6 +2,7 @@ import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { ChevronRight, Menu, PanelRightOpen, X } from 'lucide-react';
 import { Button } from 'truncgil-uxigl/core';
 import { useTranslation } from '@presentation/hooks/useTranslation';
+import { useWorkspaceContext } from '@presentation/hooks/useWorkspaceContext';
 
 export interface WorkspaceShellProps {
   readonly rail?: ReactNode;
@@ -43,6 +44,10 @@ export function WorkspaceShell({
   className,
 }: WorkspaceShellProps) {
   const { t } = useTranslation();
+  const workspace = useWorkspaceContext();
+  const resolvedEmbedded = isEmbedded || workspace.isEmbedded;
+  const resolvedRail = resolvedEmbedded ? undefined : rail;
+  const resolvedSidebarFooter = resolvedEmbedded ? undefined : sidebarFooter;
   const [internalMobileSidebarOpen, setInternalMobileSidebarOpen] = useState(false);
   const isMobileSidebarControlled = controlledMobileSidebarOpen !== undefined;
   const isMobileSidebarOpen = controlledMobileSidebarOpen ?? internalMobileSidebarOpen;
@@ -84,7 +89,7 @@ export function WorkspaceShell({
     onToggleDrawer,
   ]);
 
-  const shellClasses = ['lc-shell', isEmbedded ? 'lc-shell--embedded' : '', className ?? '']
+  const shellClasses = ['lc-shell', resolvedEmbedded ? 'lc-shell--embedded' : '', className ?? '']
     .filter(Boolean)
     .join(' ');
   const sidebarClasses = [
@@ -98,10 +103,10 @@ export function WorkspaceShell({
     .join(' ');
 
   return (
-    <div className={shellClasses}>
-      {rail ? (
+    <div className={shellClasses} data-embedded={resolvedEmbedded ? 'true' : undefined}>
+      {resolvedRail ? (
         <nav className="lc-shell__rail" aria-label={t('common.aria.workspaceRail')}>
-          {rail}
+          {resolvedRail}
         </nav>
       ) : null}
 
@@ -116,7 +121,9 @@ export function WorkspaceShell({
       <aside className={sidebarClasses} aria-label={t('common.aria.sidebarNav')}>
         {sidebarHeader ? <div className="lc-shell__col-header">{sidebarHeader}</div> : null}
         <div className="lc-shell__sidebar-body">{sidebar}</div>
-        {sidebarFooter ? <div className="lc-shell__col-footer">{sidebarFooter}</div> : null}
+        {resolvedSidebarFooter ? (
+          <div className="lc-shell__col-footer">{resolvedSidebarFooter}</div>
+        ) : null}
       </aside>
 
       <div className="lc-shell__center">
