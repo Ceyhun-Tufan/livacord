@@ -9,6 +9,8 @@ import { commonMessagesEn } from './common.en';
 import { commonMessagesTr } from './common.tr';
 import { directCallMessagesEn } from './directCall.en';
 import { directCallMessagesTr } from './directCall.tr';
+import { embeddedMessagesEn } from './embedded.en';
+import { embeddedMessagesTr } from './embedded.tr';
 import { moderationMessagesEn } from './moderation.en';
 import { moderationMessagesTr } from './moderation.tr';
 import { workspaceMessagesEn } from './workspace.en';
@@ -21,6 +23,7 @@ const trDictionary: TranslationDictionary = {
   ...directCallMessagesTr,
   ...authMessagesTr,
   ...chatMessagesTr,
+  ...embeddedMessagesTr,
 };
 
 const enDictionary: TranslationDictionary = {
@@ -30,6 +33,7 @@ const enDictionary: TranslationDictionary = {
   ...directCallMessagesEn,
   ...authMessagesEn,
   ...chatMessagesEn,
+  ...embeddedMessagesEn,
 };
 
 export class LocalizedTranslationRepository

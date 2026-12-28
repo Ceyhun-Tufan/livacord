@@ -197,6 +197,35 @@ export interface TranslationDictionary {
   readonly 'chat.error.messageTooLong': string;
   readonly 'chat.aria.messageList': string;
   readonly 'chat.aria.pinnedNotes': string;
+  readonly 'embedded.portal.brandTitle': string;
+  readonly 'embedded.portal.breadcrumbRoot': string;
+  readonly 'embedded.portal.breadcrumbRooms': string;
+  readonly 'embedded.portal.nativeBadge': string;
+  readonly 'embedded.portal.roleIntern': string;
+  readonly 'embedded.portal.roleMentor': string;
+  readonly 'embedded.portal.roleAdmin': string;
+  readonly 'embedded.portal.userRoleChip': string;
+  readonly 'embedded.portal.nav.dashboard': string;
+  readonly 'embedded.portal.nav.projects': string;
+  readonly 'embedded.portal.nav.tasks': string;
+  readonly 'embedded.portal.nav.rooms': string;
+  readonly 'embedded.portal.nav.reports': string;
+  readonly 'embedded.portal.nav.live': string;
+  readonly 'embedded.portal.openStandalone': string;
+  readonly 'embedded.portal.openEmbedded': string;
+  readonly 'embedded.portal.menuToggle': string;
+  readonly 'embedded.portal.ariaSidebar': string;
+  readonly 'embedded.portal.ariaBreadcrumb': string;
+  readonly 'embedded.portal.ariaWorkspaceHost': string;
+  readonly 'embedded.portal.navToastTitle': string;
+  readonly 'embedded.portal.navToastMessage': string;
+  readonly 'embedded.topbar.activeCall': string;
+  readonly 'embedded.topbar.rbacScope': string;
+  readonly 'embedded.topbar.defaultScope': string;
+  readonly 'embedded.topbar.participants': string;
+  readonly 'embedded.topbar.duration': string;
+  readonly 'embedded.topbar.signalAria': string;
+  readonly 'embedded.topbar.regionAria': string;
 }
 
 export type TranslationKey = keyof TranslationDictionary;
