@@ -42,4 +42,10 @@ export const workspaceMessagesEn = {
   'workspace.toast.deviceChangedTitle': 'Device changed',
   'workspace.toast.deviceChanged': '{device} is now in use.',
   'workspace.drawer.title': 'Chat & Notes',
+  'workspace.header.roomLocked': 'Locked',
+  'workspace.grid.speaking': 'Speaking',
+  'workspace.grid.cameraOff': 'Camera off',
+  'workspace.grid.overflow': '+{count} more',
+  'workspace.grid.ariaLabel': 'Participant grid',
+  'workspace.sidebar.p2pBadge': 'P2P',
 } as const;

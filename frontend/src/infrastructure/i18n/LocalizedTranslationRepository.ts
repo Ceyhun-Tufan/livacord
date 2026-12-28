@@ -7,12 +7,18 @@ import { chatMessagesEn } from './chat.en';
 import { chatMessagesTr } from './chat.tr';
 import { commonMessagesEn } from './common.en';
 import { commonMessagesTr } from './common.tr';
+import { directCallMessagesEn } from './directCall.en';
+import { directCallMessagesTr } from './directCall.tr';
+import { moderationMessagesEn } from './moderation.en';
+import { moderationMessagesTr } from './moderation.tr';
 import { workspaceMessagesEn } from './workspace.en';
 import { workspaceMessagesTr } from './workspace.tr';
 
 const trDictionary: TranslationDictionary = {
   ...commonMessagesTr,
   ...workspaceMessagesTr,
+  ...moderationMessagesTr,
+  ...directCallMessagesTr,
   ...authMessagesTr,
   ...chatMessagesTr,
 };
@@ -20,6 +26,8 @@ const trDictionary: TranslationDictionary = {
 const enDictionary: TranslationDictionary = {
   ...commonMessagesEn,
   ...workspaceMessagesEn,
+  ...moderationMessagesEn,
+  ...directCallMessagesEn,
   ...authMessagesEn,
   ...chatMessagesEn,
 };

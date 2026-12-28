@@ -42,4 +42,10 @@ export const workspaceMessagesTr = {
   'workspace.toast.deviceChangedTitle': 'Cihaz değiştirildi',
   'workspace.toast.deviceChanged': '{device} artık kullanılıyor.',
   'workspace.drawer.title': 'Sohbet & Notlar',
+  'workspace.header.roomLocked': 'Kilitli',
+  'workspace.grid.speaking': 'Konuşuyor',
+  'workspace.grid.cameraOff': 'Kamera kapalı',
+  'workspace.grid.overflow': '+{count} kişi daha',
+  'workspace.grid.ariaLabel': 'Katılımcı ızgarası',
+  'workspace.sidebar.p2pBadge': 'P2P',
 } as const;
