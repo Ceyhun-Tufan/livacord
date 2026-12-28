@@ -92,6 +92,15 @@
   display: none;
 }
 
+/* Embedded topbar already renders the Livacord wordmark above the sidebar */
+.lc-shell--embedded .lc-shell__sidebar > .lc-shell__col-header .lc-brand-logo {
+  display: none;
+}
+
+.lc-shell--embedded .lc-shell__sidebar > .lc-shell__col-header > button {
+  width: 100%;
+}
+
 /* Container-aware embedded responsiveness (adapts to host slot width, not viewport) */
 @container lc-embedded-shell (max-width: 960px) {
   .lc-shell--embedded .lc-shell__drawer {
