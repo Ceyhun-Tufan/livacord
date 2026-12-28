@@ -3,6 +3,7 @@ import type { UserSession } from '@domain/entities/UserSession';
 import { AuthGuard } from '@presentation/features/auth/components/AuthGuard';
 import { useAuthSession } from '@presentation/features/auth/hooks/useAuthSession';
 import { useAppRoute } from '@presentation/hooks/useAppRoute';
+import { EmbeddedPreviewPage } from '@presentation/pages/EmbeddedPreviewPage';
 import { LoginPage } from '@presentation/pages/LoginPage';
 import { RegisterPage } from '@presentation/pages/RegisterPage';
 import { WorkspacePage } from '@presentation/pages/WorkspacePage';
@@ -21,6 +22,11 @@ export function App() {
   );
   const goToLogin = useCallback(() => navigate('login'), [navigate]);
   const goToRegister = useCallback(() => navigate('register'), [navigate]);
+  const goToWorkspace = useCallback(() => navigate('workspace'), [navigate]);
+
+  if (route === 'embedded') {
+    return <EmbeddedPreviewPage onOpenStandalone={goToWorkspace} />;
+  }
 
   if (requiresAuthentication(route)) {
     return (

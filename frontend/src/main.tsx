@@ -15,6 +15,8 @@ import '@presentation/styles/media-control-bar.css';
 import '@presentation/styles/chat-drawer.css';
 import '@presentation/styles/auth-hero.css';
 import '@presentation/styles/auth-card.css';
+import '@presentation/styles/embedded-host.css';
+import '@presentation/styles/embedded-sdk.css';
 import '@presentation/styles/mobile.css';
 import { WorkspaceProvider } from '@presentation/providers/WorkspaceProvider';
 import { App } from './App';

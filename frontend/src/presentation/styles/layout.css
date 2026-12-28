@@ -202,6 +202,16 @@
   color: var(--lc-cyan);
 }
 
+.lc-rail-item--button {
+  cursor: pointer;
+}
+
+.lc-rail-item--button:hover {
+  border-color: var(--lc-border-accent);
+  color: var(--lc-cyan);
+  background: var(--lc-bg-elevated);
+}
+
 .lc-rail-item--active::before {
   content: '';
   position: absolute;

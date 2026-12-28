@@ -1,4 +1,4 @@
-export type AppRoute = 'login' | 'register' | 'workspace';
+export type AppRoute = 'login' | 'register' | 'workspace' | 'embedded';
 
 export const DEFAULT_APP_ROUTE: AppRoute = 'login';
 
@@ -6,6 +6,7 @@ export const APP_ROUTE_HASHES: Record<AppRoute, string> = {
   login: '#/login',
   register: '#/register',
   workspace: '#/workspace',
+  embedded: '#/embedded',
 };
 
 /** Routes that are only reachable with an active session (guarded by `AuthGuard`). */
