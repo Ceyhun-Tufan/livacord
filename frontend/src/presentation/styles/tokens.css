@@ -41,7 +41,7 @@
   /* Typography Colors */
   --lc-text-primary: #f4f7ff;
   --lc-text-secondary: #a4b2d0;
-  --lc-text-muted: #6e7c9e;
+  --lc-text-muted: #8090b0;
 
   /* Semantic Badges */
   --lc-badge-live-bg: #ff2e7e;
@@ -106,7 +106,7 @@
 
   --lc-text-primary: #0f172a;
   --lc-text-secondary: #475569;
-  --lc-text-muted: #64748b;
+  --lc-text-muted: #5b6b82;
 
   --lc-badge-live-bg: #ff2e7e;
   --lc-badge-live-fg: #ffffff;
