@@ -11,6 +11,7 @@ describe('resolveAppRoute', () => {
     expect(resolveAppRoute(APP_ROUTE_HASHES.login)).toBe('login');
     expect(resolveAppRoute(APP_ROUTE_HASHES.register)).toBe('register');
     expect(resolveAppRoute(APP_ROUTE_HASHES.workspace)).toBe('workspace');
+    expect(resolveAppRoute(APP_ROUTE_HASHES.embedded)).toBe('embedded');
   });
 
   it.each(['', '#', '#/', '#/unknown', '#/workspace/extra'])(
@@ -30,8 +31,9 @@ describe('requiresAuthentication', () => {
     expect(requiresAuthentication('workspace')).toBe(true);
   });
 
-  it('keeps the login and register routes public', () => {
+  it('keeps the login, register and embedded preview routes public', () => {
     expect(requiresAuthentication('login')).toBe(false);
     expect(requiresAuthentication('register')).toBe(false);
+    expect(requiresAuthentication('embedded')).toBe(false);
   });
 });
