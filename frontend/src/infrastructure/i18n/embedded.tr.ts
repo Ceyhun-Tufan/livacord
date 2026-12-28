@@ -21,11 +21,8 @@ export const embeddedMessagesTr = {
   'embedded.portal.ariaWorkspaceHost': 'Gömülü Livacord çalışma alanı',
   'embedded.portal.navToastTitle': 'Host Portal Önizlemesi',
   'embedded.portal.navToastMessage': '{section} bölümü host uygulama örneğidir; aktif gömülü iletişim alanı İletişim Odaları altında çalışır.',
-  'embedded.topbar.activeCall': '{room} · Aktif Çağrı',
   'embedded.topbar.rbacScope': 'RBAC: {scope}',
   'embedded.topbar.defaultScope': 'Stajyer & Mentor',
-  'embedded.topbar.participants': '{count} Katılımcı',
-  'embedded.topbar.duration': 'Süre: {time}',
   'embedded.topbar.signalAria': 'Bağlantı kalitesi mükemmel',
   'embedded.topbar.regionAria': 'Gömülü Livacord SDK başlığı',
 } as const;

@@ -58,19 +58,11 @@
   white-space: nowrap;
 }
 
-.lc-embedded-topbar__avatars {
-  display: flex;
+.lc-embedded-topbar__host-user {
+  display: inline-flex;
   align-items: center;
-}
-
-.lc-embedded-topbar__avatar-item {
-  margin-left: -6px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--lc-bg-sidebar);
-}
-
-.lc-embedded-topbar__avatar-item:first-child {
-  margin-left: 0;
+  gap: 8px;
+  min-width: 0;
 }
 
 .lc-embedded-topbar__meta {
@@ -78,10 +70,6 @@
   font-weight: 600;
   color: var(--lc-text-secondary);
   white-space: nowrap;
-}
-
-.lc-embedded-topbar__duration {
-  font-family: var(--lc-font-mono);
 }
 
 .lc-embedded-topbar__signal {
@@ -96,6 +84,12 @@
   min-height: 0;
   display: flex;
   overflow: hidden;
+}
+
+/* Host portal owns global theme & locale controls in embedded mode */
+.lc-shell--embedded .lc-header-actions .lc-theme-toggle,
+.lc-shell--embedded .lc-header-actions .lc-locale-toggle {
+  display: none;
 }
 
 /* Container-aware embedded responsiveness (adapts to host slot width, not viewport) */
@@ -162,8 +156,7 @@
 }
 
 @media (max-width: 900px) {
-  .lc-embedded-topbar__avatars,
-  .lc-embedded-topbar__duration,
+  .lc-embedded-topbar__host-user,
   .lc-embedded-topbar__right .lc-embedded-topbar__divider {
     display: none;
   }
@@ -172,9 +165,16 @@
 @media (max-width: 640px) {
   .lc-embedded-topbar {
     padding: 8px 12px;
+    gap: 8px;
   }
 
-  .lc-embedded-topbar__rbac {
+  .lc-embedded-topbar__right {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .lc-embedded-topbar__rbac,
+  .lc-embedded-topbar__left .lc-embedded-topbar__divider {
     display: none;
   }
 }

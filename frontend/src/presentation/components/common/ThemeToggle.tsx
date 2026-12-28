@@ -22,6 +22,7 @@ export function ThemeToggle({ size = 'sm' }: ThemeToggleProps) {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
+      className="lc-theme-toggle"
     >
       {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
     </Button>

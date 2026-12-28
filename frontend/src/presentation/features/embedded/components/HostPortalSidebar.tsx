@@ -61,7 +61,7 @@ export function HostPortalSidebar({
         />
       ) : null}
 
-      <aside className={sidebarClasses} aria-label={t('embedded.portal.ariaSidebar')}>
+      <aside className={sidebarClasses}>
         <div className="lc-host-sidebar__brand">
           <span className="lc-host-sidebar__logo" aria-hidden="true">
             <Box size={18} />

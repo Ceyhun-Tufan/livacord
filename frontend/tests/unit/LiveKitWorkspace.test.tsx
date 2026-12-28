@@ -99,10 +99,10 @@ describe('LiveKitWorkspace SDK', () => {
     expect(updatedRoot?.getAttribute('data-theme')).toBe('dark');
     expect(updatedRoot?.style.colorScheme).toBe('dark');
     expect(container.textContent).toContain('RBAC: Intern & Mentor');
-    expect(container.textContent).toContain('Active Call');
+    expect(container.textContent).toContain('Connected');
   });
 
-  it('renders EmbeddedPreviewPage with Host Portal chrome and zero iframes', () => {
+  it('renders EmbeddedPreviewPage with Host Portal chrome, Escape drawer close, and zero iframes', () => {
     const onOpenStandalone = vi.fn();
     const container = mount(
       <WorkspaceProvider defaultTheme="dark" defaultLocale="tr">
@@ -115,5 +115,18 @@ describe('LiveKitWorkspace SDK', () => {
     expect(container.querySelectorAll('iframe')).toHaveLength(0);
     expect(container.textContent).toContain('Truncgil Stajyer Portalı');
     expect(container.textContent).toContain('Ahmet Yılmaz');
+
+    const menuTrigger = container.querySelector<HTMLButtonElement>(
+      '.lc-host-header__menu-trigger button',
+    );
+    act(() => {
+      menuTrigger?.click();
+    });
+    expect(container.querySelector('.lc-host-sidebar--open')).not.toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    });
+    expect(container.querySelector('.lc-host-sidebar--open')).toBeNull();
   });
 });

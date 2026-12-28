@@ -22,6 +22,7 @@ export function LocaleToggle({ size = 'sm' }: LocaleToggleProps) {
       onClick={toggleLocale}
       aria-label={label}
       title={label}
+      className="lc-locale-toggle"
     >
       {t('common.locale.code')}
     </Button>

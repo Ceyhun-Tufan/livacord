@@ -219,11 +219,8 @@ export interface TranslationDictionary {
   readonly 'embedded.portal.ariaWorkspaceHost': string;
   readonly 'embedded.portal.navToastTitle': string;
   readonly 'embedded.portal.navToastMessage': string;
-  readonly 'embedded.topbar.activeCall': string;
   readonly 'embedded.topbar.rbacScope': string;
   readonly 'embedded.topbar.defaultScope': string;
-  readonly 'embedded.topbar.participants': string;
-  readonly 'embedded.topbar.duration': string;
   readonly 'embedded.topbar.signalAria': string;
   readonly 'embedded.topbar.regionAria': string;
 }

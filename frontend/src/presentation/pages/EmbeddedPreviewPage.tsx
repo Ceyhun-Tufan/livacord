@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useToast } from 'truncgil-uxigl/core';
 import { HostPortalHeader } from '@presentation/features/embedded/components/HostPortalHeader';
 import { HostPortalSidebar } from '@presentation/features/embedded/components/HostPortalSidebar';
@@ -67,6 +67,19 @@ export function EmbeddedPreviewPage({ onOpenStandalone }: EmbeddedPreviewPagePro
   const closeMobileMenu = useCallback(() => {
     setIsMobileMenuOpen(false);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileMenuOpen]);
 
   return (
     <div className="lc-host-portal" data-host-portal="true">

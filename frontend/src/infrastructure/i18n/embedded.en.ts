@@ -21,11 +21,8 @@ export const embeddedMessagesEn = {
   'embedded.portal.ariaWorkspaceHost': 'Embedded Livacord workspace host',
   'embedded.portal.navToastTitle': 'Host Portal Preview',
   'embedded.portal.navToastMessage': '{section} is a host application stub; the embedded workspace runs natively inside Communication Rooms.',
-  'embedded.topbar.activeCall': '{room} · Active Call',
   'embedded.topbar.rbacScope': 'RBAC: {scope}',
   'embedded.topbar.defaultScope': 'Intern & Mentor',
-  'embedded.topbar.participants': '{count} Participants',
-  'embedded.topbar.duration': 'Duration: {time}',
   'embedded.topbar.signalAria': 'Connection quality excellent',
   'embedded.topbar.regionAria': 'Embedded Livacord SDK header',
 } as const;
